@@ -7,7 +7,7 @@ on:
       - 'update.py'
       - 'update_other_charts.py'
   schedule:
-    - cron: '23 3 * * 1,4'
+    - cron: '23 3 * * *'
 permissions:
   contents: write
 concurrency:
