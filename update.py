@@ -33,6 +33,8 @@ VERIFIED_COVERS = {
     328491: "https://assets.hardcover.app/edition/12295826/e51fb38d185340f42f1b3f6eea1b6866991a8818.jpeg",
     379760: "https://fantlab.ru/images/editions/big/315021",
 }
+# Hardcover edition 33199127 mixes an unrelated title with Orwell metadata.
+REJECTED_HARDCOVER_EDITION_IDS = {33199127}
 CORRECTED_EDITIONS = {379760: ("1984", "9785041118655")}
 PUBLISHED_RUSSIAN_EDITIONS = {
     524963: ("Переломный момент", "https://heatedrivalry.kz/product/moment"),
@@ -165,7 +167,7 @@ def fantlab_russian_edition(work):
         for group in work.get("translations") or [] if group.get("lang_code") == "ru"
         for translation in group.get("translations") or []
         for entry in translation.get("titles") or []
-        if entry.get("count", 0) and russian_text(entry.get("title"))
+        if entry.get("count", 0) and (entry.get("title") or "").strip()
     ))
     if not titles:
         return None
@@ -221,7 +223,7 @@ def open_library_russian_edition(original_isbns, title, authors):
             continue
         for edition in (work.get("editions") or {}).get("docs") or []:
             title = edition.get("title")
-            if "rus" in edition.get("language", []) and russian_text(title):
+            if "rus" in edition.get("language", []) and (title or "").strip():
                 return {"title": title, "isbns": edition.get("isbn") or []}, True
     return None, isbn_verified and not result.get("docs")
 
@@ -393,12 +395,37 @@ def better_cover(current, alternatives):
     return current
 
 
+def hardcover_russian_editions(book, work):
+    titles_by_isbn = {}
+    for group in ((work or {}).get("editions_blocks") or {}).values():
+        for row in group.get("list") or []:
+            title = compact(row.get("name"))
+            if title and row.get("lang_code") == "ru":
+                for isbn in isbn_keys((row.get("isbn") or "").split(",")):
+                    titles_by_isbn.setdefault(isbn, set()).add(title)
+
+    editions = []
+    for row in book["editions"]:
+        title = compact(row.get("title"))
+        if not title or row.get("id") in REJECTED_HARDCOVER_EDITION_IDS:
+            continue
+        catalogue_titles = set().union(*(titles_by_isbn.get(isbn, set()) for isbn in isbn_keys(isbns(row))))
+        if not catalogue_titles or title in catalogue_titles:
+            editions.append(row)
+    return editions
+
+
 def card(book, previous=None):
     authors = book_authors(book)
     original_isbns = isbn_keys(isbns(book.get("default_physical_edition")) +
                               isbns(book.get("default_ebook_edition")))
     corrected_edition = CORRECTED_EDITIONS.get(book["id"])
-    russian_editions = [] if corrected_edition else [row for row in book["editions"] if russian_text(row.get("title"))]
+    work = None
+    try:
+        work = find_fantlab_work(book, original_isbns, authors)
+    except CATALOGUE_ERRORS:
+        pass
+    russian_editions = hardcover_russian_editions(book, work)
     edition = next(iter(russian_editions), None)
     description = book.get("description")
     localized_title = edition["title"] if edition else None
@@ -409,13 +436,12 @@ def card(book, previous=None):
     description_source = "Hardcover" if russian_text(description) else None
     fantlab_checked = False
     match = None
-    if corrected_edition:
-        # Hardcover associates an unrelated Russian book with this work.
+    if corrected_edition and not edition:
+        # Keep the verified edition available if Hardcover has no usable result.
         localized_title, isbn = corrected_edition
         localized_isbns = [isbn]
         status, edition_source = "russian_found", "Фантлаб"
     try:
-        work = find_fantlab_work(book, original_isbns, authors)
         match = fantlab_russian_edition(work)
         if corrected_edition and work and not description_source and russian_text(work.get("work_description")):
             description, description_source = work["work_description"], "Фантлаб"
@@ -476,7 +502,7 @@ def card(book, previous=None):
                     description, description_source = found, "Лабиринт"
     if status == "russian_found" and not description_source:
         description = None
-    if localized_title and book["id"] in VERIFIED_COVERS:
+    if localized_title and book["id"] in VERIFIED_COVERS and (not corrected_edition or not edition):
         localized_cover = VERIFIED_COVERS[book["id"]]
     elif localized_title:
         previous_cover = previous.get("cover_url") if previous.get("russian_cover") else None
