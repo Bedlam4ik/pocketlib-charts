@@ -125,13 +125,18 @@ def cards(books, aliases, previous):
 
 def main():
     aliases = tag_aliases()
-    tags = graphql('''{
+    tags = graphql('''query($slugs: [String!]!, $names: [String!]!) {
       tag_categories(where: {slug: {_in: ["genre", "mood"]}}) {
         slug
         tags(where: {count: {_gt: 0}}, order_by: {count: desc}, limit: 500) { slug }
       }
+      exact: tags(where: {count: {_gt: 0}, tag_category: {slug: {_in: ["genre", "mood"]}},
+                 _or: [{slug: {_in: $slugs}}, {tag: {_in: $names}}]}) { slug tag tag_category { slug } }
       languages(where: {language: {_eq: "Russian"}}) { id }
-    }''')
+    }''', {
+        "slugs": sorted({slug for _, slug in aliases}),
+        "names": ["True Crime", "True crime", "true crime", "Graphic Novel", "Children's"],
+    })
     filters = {}
     for category in tags["tag_categories"]:
         for row in category["tags"]:
@@ -139,6 +144,12 @@ def main():
             key = aliases.get((category["slug"], UUID_SUFFIX.sub("", slug)))
             if key:
                 filters[category["slug"], slug] = key
+    for row in tags["exact"]:
+        category, slug = row["tag_category"]["slug"], row["slug"]
+        key = aliases.get((category, UUID_SUFFIX.sub("", slug))) or aliases.get(
+            (category, row["tag"].lower().replace(" ", "-")))
+        if key:
+            filters[category, slug] = key
     if len(tags["languages"]) != 1 or not filters:
         raise ValueError("Could not resolve Hardcover filters and the Russian language")
     ids = candidates(filters)
