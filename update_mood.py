@@ -91,7 +91,14 @@ def cards(books, aliases, previous):
                                        if ("mood", row["tagSlug"]) in aliases))
         if not genres and not moods:
             continue
-        edition = next(iter(hardcover_russian_editions(book, None)), None)
+        editions = hardcover_russian_editions(book, None)
+        edition = next(iter(editions), None)
+        def readable_title(title):
+            return bool(title and (russian_text(title) or compact(title) == compact(book["title"])
+                                   or not any(c.isalpha() for c in title)))
+        if edition and not readable_title(edition["title"]):
+            more = hardcover_russian_editions({"editions": book.get("cyrillic_editions", [])}, None)
+            edition = next((row for row in editions + more if readable_title(row["title"])), edition)
         correction = CORRECTED_EDITIONS.get(book["id"])
         if correction:
             edition = next((row for row in hardcover_russian_editions(book, None)
@@ -100,8 +107,10 @@ def cards(books, aliases, previous):
         local_title = (edition or {}).get("title")
         if not local_title and correction:
             local_title = correction[0]
-        if not local_title and old.get("edition_status") == "russian_found":
+        if (not correction and not readable_title(local_title) and old.get("edition_status") == "russian_found"
+                and (not local_title or readable_title(old.get("title")))):
             local_title = old.get("title")
+            edition = None
         description = old.get("description") if old.get("description_language") == "ru" else None
         if not description and russian_text(book.get("description")):
             description = book["description"]
@@ -155,6 +164,10 @@ def main():
     ids = candidates(filters)
     books = []
     query = BOOKS.replace("id slug title", "id slug title cached_tags users_count")
+    query = query.replace("    editions(where:", """
+    cyrillic_editions: editions(where: {language_id: {_eq: $russian}, title: {_iregex: "[А-Яа-яЁё]"}},
+      order_by: [{users_count: desc}, {id: asc}], limit: 8) { id title isbn_10 isbn_13 cached_image }
+    editions(where:""")
     for offset in range(0, len(ids), 50):
         batch = graphql(query, {"ids": ids[offset:offset + 50], "russian": tags["languages"][0]["id"]})
         books.extend(batch["books"])
