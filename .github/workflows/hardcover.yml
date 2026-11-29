@@ -6,6 +6,7 @@ on:
       - '.github/workflows/hardcover.yml'
       - 'update.py'
       - 'update_other_charts.py'
+      - 'update_mood.py'
   schedule:
     - cron: '0 6 * * *'
 permissions:
@@ -27,9 +28,15 @@ jobs:
         id: other
         continue-on-error: true
         run: python3 update_other_charts.py
+      - name: Build genre and mood catalogue
+        id: mood
+        continue-on-error: true
+        env:
+          HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
+        run: python3 update_mood.py
       - name: Publish charts
         run: |
-          for chart in hardcover-month.json hardcover-year.json nyt.json yandex-week.json; do
+          for chart in hardcover-month.json hardcover-year.json nyt.json yandex-week.json hardcover-mood.json.gz; do
             if [ -f "$chart" ]; then git add "$chart"; fi
           done
           if git diff --cached --quiet; then exit 0; fi
@@ -38,5 +45,5 @@ jobs:
           git commit -m "Update book charts"
           git push
       - name: Report incomplete refresh
-        if: steps.hardcover.outcome == 'failure' || steps.other.outcome == 'failure'
+        if: steps.hardcover.outcome == 'failure' || steps.other.outcome == 'failure' || steps.mood.outcome == 'failure'
         run: exit 1
