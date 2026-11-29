@@ -417,14 +417,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32720645/91d910bf-e696-4366-aa09-14f0a6a6cea9.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": "Natalie lives a traditional lifestyle. Her charming farmhouse is rustic, her husband a handsome cowboy, her six children each more delightful than the last. So what if there are nannies and producers behind the scenes, her kitchen hiding industrial-grade fridges and ovens, her husband the heir to a political dynasty? What Natalie’s followers—all 8 million of them—don’t know won’t hurt them. And The Angry Women? The privileged, Ivy League, coastal elite haters who call her an antifeminist iconoclast? They’re sick with jealousy. Because Natalie isn’t simply living the good life, she’s living the ideal—and just so happens to be building an empire from it.\n\nUntil one morning she wakes up in a life that isn’t hers. Her home, her husband, her children—they’re all familiar, but something’s off. Her kitchen is warmed by a sputtering fire rather than electricity, her children are dirty and strange, and her soft-handed husband is suddenly a competent farmer. Just yesterday Natalie was curating photos of homemade jam for her Instagram, and now she’s expected to haul firewood and handwash clothes until her fingers bleed. Has she become the unwitting star of a ruthless reality show? Could it really be time travel? Is she being tested by God? By Satan? When Natalie suffers a brutal injury in the woods, she realizes two things: This is not her beautiful life, and she must escape by any means possible.\n\nA gripping, electrifying novel that is as darkly funny as it is frightening, Yesteryear is a gimlet-eyed look at tradition, fame, faith, and the grand performance of womanhood.",
+      "description": null,
       "description_language": null,
       "rank": 14
     },
@@ -467,8 +467,8 @@
         "J.K. Rowling"
       ],
       "published": "1997-06-26",
-      "rating": 4.278163862472567,
-      "rating_count": 10936,
+      "rating": 4.278138429185335,
+      "rating_count": 10937,
       "isbns": [
         "9781408855652",
         "1408855658",
@@ -690,8 +690,8 @@
         "J.K. Rowling"
       ],
       "published": "1998-07-02",
-      "rating": 4.184200310559006,
-      "rating_count": 7728,
+      "rating": 4.1841764781989905,
+      "rating_count": 7729,
       "isbns": [
         "9780439064866",
         "0439064864",
@@ -819,8 +819,8 @@
         "J.K. Rowling"
       ],
       "published": "1999-07-08",
-      "rating": 4.4083540332069555,
-      "rating_count": 7649,
+      "rating": 4.408300653594771,
+      "rating_count": 7650,
       "isbns": [
         "9780439655484",
         "043965548X"
@@ -1070,8 +1070,8 @@
         "J.K. Rowling"
       ],
       "published": "2000-07-08",
-      "rating": 4.3735100266442295,
-      "rating_count": 7131,
+      "rating": 4.373457655636567,
+      "rating_count": 7132,
       "isbns": [
         "9780439139595",
         "0439139597",
@@ -1291,8 +1291,8 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296849457571705,
-      "rating_count": 6729,
+      "rating": 4.296805349182764,
+      "rating_count": 6730,
       "isbns": [
         "9780439358064",
         "043935806X",
@@ -1451,8 +1451,8 @@
         "J.K. Rowling"
       ],
       "published": "2005-07-16",
-      "rating": 4.387503823799327,
-      "rating_count": 6538,
+      "rating": 4.387444563388898,
+      "rating_count": 6539,
       "isbns": [
         "9780439784542",
         "0439784549",
@@ -1494,9 +1494,9 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32076091/1fb38c39-58fb-4af1-8960-5b0ff1b9cbb4.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": "fan",
       "translation_url": "https://www.rulit.me/books/korotkoe-prebyvanie-v-adu-download-1137434.html",
       "edition_source": null,
@@ -1514,8 +1514,8 @@
         "J.K. Rowling"
       ],
       "published": "2007-07-21",
-      "rating": 4.433158682634731,
-      "rating_count": 6680,
+      "rating": 4.433093848226314,
+      "rating_count": 6681,
       "isbns": [
         "9780545010221",
         "0545010225",
@@ -2254,8 +2254,8 @@
         "Sarah J. Maas"
       ],
       "published": "2012-08-07",
-      "rating": 3.877665995975855,
-      "rating_count": 2485,
+      "rating": 3.8773129525341914,
+      "rating_count": 2486,
       "isbns": [
         "9781639730940",
         "163973094X"
@@ -2474,8 +2474,8 @@
         "Suzanne Collins"
       ],
       "published": "2010-08-24",
-      "rating": 3.827060113283391,
-      "rating_count": 5473,
+      "rating": 3.8270917062477166,
+      "rating_count": 5474,
       "isbns": [
         "9780439023511",
         "0439023513",
@@ -2762,8 +2762,8 @@
         "Colleen Hoover"
       ],
       "published": "2018-01-01",
-      "rating": 3.766155531215772,
-      "rating_count": 1826,
+      "rating": 3.765736179529283,
+      "rating_count": 1827,
       "isbns": [
         "9789896687403",
         "9896687404",
@@ -2792,8 +2792,8 @@
         "Sarah J. Maas"
       ],
       "published": "2018-05-01",
-      "rating": 3.465580662112454,
-      "rating_count": 1903,
+      "rating": 3.4653361344537816,
+      "rating_count": 1904,
       "isbns": [
         "9781635575620",
         "1635575621"
@@ -2861,14 +2861,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/33089282/bab991f2-9488-40a2-97e5-e01ef962fe90.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": "Welcome to Threshing Day, the brutal, high-stakes trial where would-be riders at Basgiath War College fight to earn the bond of a dragon or die trying. Amid ruthless competition and dragon fire, these thirteen cadets must survive a battlefield where desperate rivals will do anything to gain an advantage and dragons decide one’s ultimate fate―and where a single choice can forge a rider…or destroy them.\n\nXaden Riorson, the powerful leader. Rhiannon Matthias, the clever friend. Dain Aetos, the dutiful rule-follower. Liam Mairi, the kindhearted protector. Ridoc Gamlyn, the jokester. Sawyer Henrick, the underdog. Garrick Tavis, the dependable aide. Imogen Cardulo, the impulsive fighter. Bodhi Durran, the second-in-command. Mira Sorrengail, the fearless rider. Brennan Sorrengail, the brilliant tactician. Aaric Graycastle, the restless royal. Sloane Mairi, the determined sister.",
+      "description": null,
       "description_language": null,
       "rank": 91
     },
@@ -2980,8 +2980,8 @@
         "Sarah J. Maas"
       ],
       "published": "2013-08-15",
-      "rating": 4.156720290607161,
-      "rating_count": 1927,
+      "rating": 4.156120331950207,
+      "rating_count": 1928,
       "isbns": [
         "9781526635211",
         "1526635216",

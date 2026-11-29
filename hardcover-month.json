@@ -142,14 +142,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/30390459/ee9f70bd-d62e-4636-a0b6-ad98746d065a.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": "What was broken will be remade.\n\nDeep in the heart of the continent, Koschei the Deathless is stirring. Though he's been bound to a mountain lake for millennia, the insidious threat of his return now spreads across the Fae territories, attracting powerful allies hell-bent on reclaiming what was once theirs: the human lands.\n\nThe Night Court will not stand idly by while innocents are attacked. But with Prythian still piecing itself together in the wake of the devastating Hybern War, the task of uniting is proving more difficult by the day.\n\nTo make matters worse, those who rule and protect the Night Court are reeling from recent betrayals and revealed truths. The rifts dividing them seem insurmountable.\n\nBut to defeat Koschei's creeping shadow, they must find a way back to each other and resurrect their former alliances. To survive, they must find a way to repair the splintered harmony all around them.",
+      "description": null,
       "description_language": null,
       "rank": 5
     },
@@ -404,8 +404,8 @@
         "J.K. Rowling"
       ],
       "published": "1997-06-26",
-      "rating": 4.278163862472567,
-      "rating_count": 10936,
+      "rating": 4.278138429185335,
+      "rating_count": 10937,
       "isbns": [
         "9781408855652",
         "1408855658",
@@ -596,8 +596,8 @@
         "J.K. Rowling"
       ],
       "published": "1998-07-02",
-      "rating": 4.184200310559006,
-      "rating_count": 7728,
+      "rating": 4.1841764781989905,
+      "rating_count": 7729,
       "isbns": [
         "9780439064866",
         "0439064864",
@@ -629,8 +629,8 @@
         "J.K. Rowling"
       ],
       "published": "1999-07-08",
-      "rating": 4.4083540332069555,
-      "rating_count": 7649,
+      "rating": 4.408300653594771,
+      "rating_count": 7650,
       "isbns": [
         "9780439655484",
         "043965548X"
@@ -789,8 +789,8 @@
         "J.K. Rowling"
       ],
       "published": "2000-07-08",
-      "rating": 4.3735100266442295,
-      "rating_count": 7131,
+      "rating": 4.373457655636567,
+      "rating_count": 7132,
       "isbns": [
         "9780439139595",
         "0439139597",
@@ -863,14 +863,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": null,
+      "cover_url": "https://assets.hardcover.app/edition/32409522/5562a0b7-5a80-4b2e-b8a2-cc8f4780b904.png",
       "russian_cover": false,
-      "edition_status": "unconfirmed",
+      "edition_status": "no_russian_in_catalog",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": null,
+      "description": "In the next Cosmere standalone novel, Hoid has an epic tale to share: In a forgotten land sustained by colorful rivers of demon blood, a young woman named December learns a devastating plague is on its way. But who will believe her? Against impossible odds, she sets sail up the River Violet to warn the king's court, determination—and wisdom beyond her years—burning in her eyes. Along the way she’ll navigate incredulous royal officials, twisted court intrigue, and a roguish count with only her wits and her new friends: a talkative priestess and a fledgling fashion designer.",
       "description_language": null,
       "rank": 28
     },
@@ -883,8 +883,8 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296849457571705,
-      "rating_count": 6729,
+      "rating": 4.296805349182764,
+      "rating_count": 6730,
       "isbns": [
         "9780439358064",
         "043935806X",
