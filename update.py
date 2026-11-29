@@ -18,7 +18,7 @@ query Books($ids: [Int!]!, $russian: Int!) {
     id slug title description release_date rating ratings_count cached_contributors cached_image
     default_physical_edition { isbn_10 isbn_13 }
     default_ebook_edition { isbn_10 isbn_13 }
-    editions(where: {language_id: {_eq: $russian}}, order_by: {score: desc_nulls_last}, limit: 8) {
+    editions(where: {language_id: {_eq: $russian}}, order_by: [{users_count: desc}, {id: asc}], limit: 8) {
       id title isbn_10 isbn_13 cached_image
     }
   }
