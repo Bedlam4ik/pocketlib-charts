@@ -365,7 +365,7 @@
     {
       "id": 356467,
       "url": "https://hardcover.app/books/animal-farm",
-      "title": "Ферма животных",
+      "title": "Скотный двор",
       "original_title": "Animal Farm",
       "authors": [
         "George Orwell"
@@ -379,10 +379,10 @@
         "9789897785962",
         "9897785965"
       ],
-      "russian_edition_id": 32144772,
+      "russian_edition_id": 31483679,
       "russian_isbns": [
-        "9785965000661",
-        "5965000669"
+        "9785171126049",
+        "5171126046"
       ],
       "cover_url": "https://assets.hardcover.app/edition/32596598/293d4bcb5128fcf04abf2abdd18cbd8912ac7e65.jpeg",
       "russian_cover": true,
@@ -412,10 +412,10 @@
         "9781781100486",
         "1781100489"
       ],
-      "russian_edition_id": 12295826,
+      "russian_edition_id": 7487162,
       "russian_isbns": [
-        "9785353003083",
-        "535300308X"
+        "9785353002130",
+        "535300213X"
       ],
       "cover_url": "https://assets.hardcover.app/edition/12295826/e51fb38d185340f42f1b3f6eea1b6866991a8818.jpeg",
       "russian_cover": true,
@@ -476,10 +476,10 @@
         "9780439023481",
         "0439023483"
       ],
-      "russian_edition_id": 32669473,
+      "russian_edition_id": 32272888,
       "russian_isbns": [
-        "9785271257940",
-        "5271257940"
+        "9785170769780",
+        "5170769784"
       ],
       "cover_url": "https://assets.hardcover.app/edition/31900151/8f98461d08f67379c2385d620be66a909610574c.jpeg",
       "russian_cover": true,
@@ -540,10 +540,10 @@
         "9780441172719",
         "3423026189"
       ],
-      "russian_edition_id": 31019408,
+      "russian_edition_id": 31643357,
       "russian_isbns": [
-        "9785170897810",
-        "5170231342"
+        "9785170103560",
+        "5170103565"
       ],
       "cover_url": "https://assets.hardcover.app/edition/31019408/53513389642e8f107557738a8fba321584e1b298.jpeg",
       "russian_cover": true,
@@ -590,24 +590,24 @@
     {
       "id": 429306,
       "url": "https://hardcover.app/books/harry-potter-and-the-chamber-of-secrets",
-      "title": "Гарри Поттер и тайная комната",
+      "title": "Гарри Поттер и Тайная комната",
       "original_title": "Harry Potter and the Chamber of Secrets",
       "authors": [
         "J.K. Rowling"
       ],
       "published": "1998-07-02",
-      "rating": 4.1841764781989905,
-      "rating_count": 7729,
+      "rating": 4.184282018111255,
+      "rating_count": 7730,
       "isbns": [
         "9780439064866",
         "0439064864",
         "9781781100226",
         "1781100225"
       ],
-      "russian_edition_id": 29904618,
+      "russian_edition_id": 31521173,
       "russian_isbns": [
-        "9785845109477",
-        "5845109477"
+        "9785389077812",
+        "5389077814"
       ],
       "cover_url": "https://assets.hardcover.app/external_data/23351478/e02e057ecd35cf65a8ce243d6af27c523600543d.jpeg",
       "russian_cover": true,
@@ -635,10 +635,10 @@
         "9780439655484",
         "043965548X"
       ],
-      "russian_edition_id": 14778609,
+      "russian_edition_id": 22791881,
       "russian_isbns": [
-        "9785353004325",
-        "5353004329"
+        "9785389077881",
+        "5389077881"
       ],
       "cover_url": "https://assets.hardcover.app/edition/14778609/8ce5f0d38fd53554b2e693de33785e4017107ac2.jpeg",
       "russian_cover": true,
@@ -668,10 +668,10 @@
         "9781635575644",
         "1635575648"
       ],
-      "russian_edition_id": 32101409,
+      "russian_edition_id": 31197105,
       "russian_isbns": [
-        "9785389189065",
-        "538918906X"
+        "9785389179738",
+        "5389179730"
       ],
       "cover_url": "https://assets.hardcover.app/edition/31197105/56e420088c861444535309db72c4249ec4017c32.jpeg",
       "russian_cover": true,
@@ -883,18 +883,18 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296805349182764,
-      "rating_count": 6730,
+      "rating": 4.296909820234735,
+      "rating_count": 6731,
       "isbns": [
         "9780439358064",
         "043935806X",
         "9781781100240",
         "1781100241"
       ],
-      "russian_edition_id": 2596984,
+      "russian_edition_id": 31196875,
       "russian_isbns": [
-        "9785353014355",
-        "5353014359"
+        "9785353031741",
+        "5353031741"
       ],
       "cover_url": "https://assets.hardcover.app/edition/2596984/d4da93cd55b41b0f58e73404e3f86f13a1d6e5ca.jpeg",
       "russian_cover": true,

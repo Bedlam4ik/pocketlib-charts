@@ -90,7 +90,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 345
+          "count": 346
         },
         {
           "label": "Не советую",
@@ -102,7 +102,7 @@
         }
       ],
       "reactions": {
-        "recommend": 345,
+        "recommend": 346,
         "do_not_recommend": 60
       }
     },
