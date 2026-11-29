@@ -12,7 +12,7 @@
         "Matt Dinniman"
       ],
       "published": "2020-09-10",
-      "rating": 4.339296512799839,
+      "rating": 4.339498085063496,
       "rating_count": 4961,
       "isbns": [
         "9798217287161"
@@ -70,8 +70,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-06",
-      "rating": 4.370506651570903,
-      "rating_count": 3533,
+      "rating": 4.3706847764572725,
+      "rating_count": 3534,
       "isbns": [
         "9780593820278",
         "0593820274"
@@ -101,8 +101,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-01",
-      "rating": 4.419056974459725,
-      "rating_count": 2545,
+      "rating": 4.418892380204242,
+      "rating_count": 2546,
       "isbns": [
         "9780593955970",
         "0593955978"
@@ -142,14 +142,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/30390459/ee9f70bd-d62e-4636-a0b6-ad98746d065a.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": "What was broken will be remade.\n\nDeep in the heart of the continent, Koschei the Deathless is stirring. Though he's been bound to a mountain lake for millennia, the insidious threat of his return now spreads across the Fae territories, attracting powerful allies hell-bent on reclaiming what was once theirs: the human lands.\n\nThe Night Court will not stand idly by while innocents are attacked. But with Prythian still piecing itself together in the wake of the devastating Hybern War, the task of uniting is proving more difficult by the day.\n\nTo make matters worse, those who rule and protect the Night Court are reeling from recent betrayals and revealed truths. The rifts dividing them seem insurmountable.\n\nBut to defeat Koschei's creeping shadow, they must find a way back to each other and resurrect their former alliances. To survive, they must find a way to repair the splintered harmony all around them.",
+      "description": null,
       "description_language": null,
       "rank": 5
     },
@@ -197,9 +197,9 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32462067/40a20ed0-0786-4425-b775-0af66472e853.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": "unofficial",
       "translation_url": "https://www.rulit.me/books/parad-uzhasov-download-1154379.html",
       "edition_source": null,
@@ -225,9 +225,9 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/editions/30829594/3f43c2b5-94bd-4d1b-9e64-35daa4e94b42.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": "unofficial",
       "translation_url": "https://www.rulit.me/books/oko-nevesty-bedlama-download-1148010.html",
       "edition_source": null,
@@ -272,8 +272,8 @@
         "Andy Weir"
       ],
       "published": "2021-01-01",
-      "rating": 4.509417989417989,
-      "rating_count": 9450,
+      "rating": 4.509468895471858,
+      "rating_count": 9452,
       "isbns": [
         "9780593135204",
         "0593135202",
@@ -305,8 +305,8 @@
         "Suzanne Collins"
       ],
       "published": "2025-03-18",
-      "rating": 4.314359267734554,
-      "rating_count": 1748,
+      "rating": 4.314962878355225,
+      "rating_count": 1751,
       "isbns": [
         "9781546171461",
         "1546171460",
@@ -338,8 +338,8 @@
         "Pierce Brown"
       ],
       "published": "2014-01-28",
-      "rating": 4.202433396265995,
-      "rating_count": 4767,
+      "rating": 4.2021388131683794,
+      "rating_count": 4769,
       "isbns": [
         "9780345539809",
         "034553980X",
@@ -371,8 +371,8 @@
         "George Orwell"
       ],
       "published": "1945-08-17",
-      "rating": 4.100633593960636,
-      "rating_count": 7418,
+      "rating": 4.100539083557951,
+      "rating_count": 7420,
       "isbns": [
         "9780141036137",
         "0141036133",
@@ -404,8 +404,8 @@
         "J.K. Rowling"
       ],
       "published": "1997-06-26",
-      "rating": 4.278138429185335,
-      "rating_count": 10937,
+      "rating": 4.278250137136588,
+      "rating_count": 10938,
       "isbns": [
         "9781408855652",
         "1408855658",
@@ -437,8 +437,8 @@
         "George Orwell"
       ],
       "published": "1949-06-08",
-      "rating": 4.252152043144576,
-      "rating_count": 9642,
+      "rating": 4.252073183373069,
+      "rating_count": 9647,
       "isbns": [
         "9780141036144",
         "0141036141",
@@ -501,8 +501,8 @@
         "Pierce Brown"
       ],
       "published": "2015-01-01",
-      "rating": 4.4574562703824485,
-      "rating_count": 3373,
+      "rating": 4.457617071724956,
+      "rating_count": 3374,
       "isbns": [
         "9781399725569",
         "1399725564",
@@ -565,8 +565,8 @@
         "Brandon Sanderson"
       ],
       "published": "2006-07-17",
-      "rating": 4.457961246840775,
-      "rating_count": 5935,
+      "rating": 4.457638537982146,
+      "rating_count": 5937,
       "isbns": [
         "9780765311788",
         "076531178X"
@@ -596,8 +596,8 @@
         "J.K. Rowling"
       ],
       "published": "1998-07-02",
-      "rating": 4.184282018111255,
-      "rating_count": 7730,
+      "rating": 4.184387530720476,
+      "rating_count": 7731,
       "isbns": [
         "9780439064866",
         "0439064864",
@@ -629,8 +629,8 @@
         "J.K. Rowling"
       ],
       "published": "1999-07-08",
-      "rating": 4.408300653594771,
-      "rating_count": 7650,
+      "rating": 4.408508691674291,
+      "rating_count": 7651,
       "isbns": [
         "9780439655484",
         "043965548X"
@@ -660,8 +660,8 @@
         "Susanna Clarke"
       ],
       "published": "2019-04-08",
-      "rating": 4.2247072265067125,
-      "rating_count": 3501,
+      "rating": 4.224628571428571,
+      "rating_count": 3500,
       "isbns": [
         "9781635575637",
         "163557563X",
@@ -693,8 +693,8 @@
         "Pierce Brown"
       ],
       "published": "2016-09-27",
-      "rating": 4.44396847155586,
-      "rating_count": 2918,
+      "rating": 4.4439876670092495,
+      "rating_count": 2919,
       "isbns": [
         "9780345539847",
         "0345539842",
@@ -726,8 +726,8 @@
         "Suzanne Collins"
       ],
       "published": "2009-09-01",
-      "rating": 4.089264173703257,
-      "rating_count": 5803,
+      "rating": 4.089593383873191,
+      "rating_count": 5804,
       "isbns": [
         "9780439023498",
         "0439023491",
@@ -789,8 +789,8 @@
         "J.K. Rowling"
       ],
       "published": "2000-07-08",
-      "rating": 4.373457655636567,
-      "rating_count": 7132,
+      "rating": 4.37363330529857,
+      "rating_count": 7134,
       "isbns": [
         "9780439139595",
         "0439139597",
@@ -822,8 +822,8 @@
         "Martha Wells"
       ],
       "published": "2017-01-01",
-      "rating": 4.071769297484822,
-      "rating_count": 4612,
+      "rating": 4.07175373943204,
+      "rating_count": 4613,
       "isbns": [
         "9781250214713",
         "1250214718",
@@ -883,8 +883,8 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296909820234735,
-      "rating_count": 6731,
+      "rating": 4.296865715983363,
+      "rating_count": 6732,
       "isbns": [
         "9780439358064",
         "043935806X",
@@ -916,8 +916,8 @@
         "Albert Camus"
       ],
       "published": "1942-05-19",
-      "rating": 3.9719118091211114,
-      "rating_count": 3311,
+      "rating": 3.9722222222222223,
+      "rating_count": 3312,
       "isbns": [
         "9780679720201",
         "0679720200",

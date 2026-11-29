@@ -90,7 +90,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 346
+          "count": 347
         },
         {
           "label": "Не советую",
@@ -102,7 +102,7 @@
         }
       ],
       "reactions": {
-        "recommend": 346,
+        "recommend": 347,
         "do_not_recommend": 60
       }
     },
@@ -141,7 +141,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 6612
+          "count": 6620
         },
         {
           "label": "До слез",
@@ -153,7 +153,7 @@
         }
       ],
       "reactions": {
-        "recommend": 6612
+        "recommend": 6620
       }
     },
     {
@@ -166,7 +166,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 134
+          "count": 137
         },
         {
           "label": "Не оторваться",
@@ -178,7 +178,7 @@
         }
       ],
       "reactions": {
-        "recommend": 134
+        "recommend": 137
       }
     },
     {
@@ -242,7 +242,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 15673
+          "count": 15675
         },
         {
           "label": "Не оторваться",
@@ -254,7 +254,7 @@
         }
       ],
       "reactions": {
-        "recommend": 15673
+        "recommend": 15675
       }
     }
   ]

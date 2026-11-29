@@ -12,7 +12,7 @@
         "Matt Dinniman"
       ],
       "published": "2020-09-10",
-      "rating": 4.339296512799839,
+      "rating": 4.339498085063496,
       "rating_count": 4961,
       "isbns": [
         "9798217287161"
@@ -42,8 +42,8 @@
         "Andy Weir"
       ],
       "published": "2021-01-01",
-      "rating": 4.509417989417989,
-      "rating_count": 9450,
+      "rating": 4.509468895471858,
+      "rating_count": 9452,
       "isbns": [
         "9780593135204",
         "0593135202",
@@ -75,8 +75,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-06",
-      "rating": 4.370506651570903,
-      "rating_count": 3533,
+      "rating": 4.3706847764572725,
+      "rating_count": 3534,
       "isbns": [
         "9780593820278",
         "0593820274"
@@ -134,8 +134,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-01",
-      "rating": 4.419056974459725,
-      "rating_count": 2545,
+      "rating": 4.418892380204242,
+      "rating_count": 2546,
       "isbns": [
         "9780593955970",
         "0593955978"
@@ -201,9 +201,9 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/editions/30829594/3f43c2b5-94bd-4d1b-9e64-35daa4e94b42.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": "unofficial",
       "translation_url": "https://www.rulit.me/books/oko-nevesty-bedlama-download-1148010.html",
       "edition_source": null,
@@ -228,9 +228,9 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32462067/40a20ed0-0786-4425-b775-0af66472e853.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": "unofficial",
       "translation_url": "https://www.rulit.me/books/parad-uzhasov-download-1154379.html",
       "edition_source": null,
@@ -275,8 +275,8 @@
         "Pierce Brown"
       ],
       "published": "2014-01-28",
-      "rating": 4.202433396265995,
-      "rating_count": 4767,
+      "rating": 4.2021388131683794,
+      "rating_count": 4769,
       "isbns": [
         "9780345539809",
         "034553980X",
@@ -308,8 +308,8 @@
         "Pierce Brown"
       ],
       "published": "2015-01-01",
-      "rating": 4.4574562703824485,
-      "rating_count": 3373,
+      "rating": 4.457617071724956,
+      "rating_count": 3374,
       "isbns": [
         "9781399725569",
         "1399725564",
@@ -341,8 +341,8 @@
         "George Orwell"
       ],
       "published": "1949-06-08",
-      "rating": 4.252152043144576,
-      "rating_count": 9642,
+      "rating": 4.252073183373069,
+      "rating_count": 9647,
       "isbns": [
         "9780141036144",
         "0141036141",
@@ -374,8 +374,8 @@
         "Susanna Clarke"
       ],
       "published": "2019-04-08",
-      "rating": 4.2247072265067125,
-      "rating_count": 3501,
+      "rating": 4.224628571428571,
+      "rating_count": 3500,
       "isbns": [
         "9781635575637",
         "163557563X",
@@ -467,8 +467,8 @@
         "J.K. Rowling"
       ],
       "published": "1997-06-26",
-      "rating": 4.278138429185335,
-      "rating_count": 10937,
+      "rating": 4.278250137136588,
+      "rating_count": 10938,
       "isbns": [
         "9781408855652",
         "1408855658",
@@ -500,8 +500,8 @@
         "Brandon Sanderson"
       ],
       "published": "2006-07-17",
-      "rating": 4.457961246840775,
-      "rating_count": 5935,
+      "rating": 4.457638537982146,
+      "rating_count": 5937,
       "isbns": [
         "9780765311788",
         "076531178X"
@@ -531,8 +531,8 @@
         "Pierce Brown"
       ],
       "published": "2016-09-27",
-      "rating": 4.44396847155586,
-      "rating_count": 2918,
+      "rating": 4.4439876670092495,
+      "rating_count": 2919,
       "isbns": [
         "9780345539847",
         "0345539842",
@@ -564,8 +564,8 @@
         "George Orwell"
       ],
       "published": "1945-08-17",
-      "rating": 4.100633593960636,
-      "rating_count": 7418,
+      "rating": 4.100539083557951,
+      "rating_count": 7420,
       "isbns": [
         "9780141036137",
         "0141036133",
@@ -597,8 +597,8 @@
         "Martha Wells"
       ],
       "published": "2017-01-01",
-      "rating": 4.071769297484822,
-      "rating_count": 4612,
+      "rating": 4.07175373943204,
+      "rating_count": 4613,
       "isbns": [
         "9781250214713",
         "1250214718",
@@ -690,8 +690,8 @@
         "J.K. Rowling"
       ],
       "published": "1998-07-02",
-      "rating": 4.184282018111255,
-      "rating_count": 7730,
+      "rating": 4.184387530720476,
+      "rating_count": 7731,
       "isbns": [
         "9780439064866",
         "0439064864",
@@ -723,8 +723,8 @@
         "Suzanne Collins"
       ],
       "published": "2025-03-18",
-      "rating": 4.314359267734554,
-      "rating_count": 1748,
+      "rating": 4.314962878355225,
+      "rating_count": 1751,
       "isbns": [
         "9781546171461",
         "1546171460",
@@ -756,8 +756,8 @@
         "Brandon Sanderson"
       ],
       "published": "2007-08-21",
-      "rating": 4.328145407052677,
-      "rating_count": 4594,
+      "rating": 4.328073993471165,
+      "rating_count": 4595,
       "isbns": [
         "9780765356130",
         "0765356139",
@@ -789,8 +789,8 @@
         "Rebecca Yarros"
       ],
       "published": "2023-05-02",
-      "rating": 4.02542573320719,
-      "rating_count": 4228,
+      "rating": 4.0254197209742255,
+      "rating_count": 4229,
       "isbns": [
         "9781649374042",
         "1649374046",
@@ -822,8 +822,8 @@
         "J.K. Rowling"
       ],
       "published": "1999-07-08",
-      "rating": 4.408300653594771,
-      "rating_count": 7650,
+      "rating": 4.408508691674291,
+      "rating_count": 7651,
       "isbns": [
         "9780439655484",
         "043965548X"
@@ -853,8 +853,8 @@
         "Brandon Sanderson"
       ],
       "published": "2008-01-01",
-      "rating": 4.567839777726325,
-      "rating_count": 4319,
+      "rating": 4.567708333333333,
+      "rating_count": 4320,
       "isbns": [
         "9780765316899",
         "0765316897",
@@ -886,8 +886,8 @@
         "Andy Weir"
       ],
       "published": "2011-09-27",
-      "rating": 4.446748791517231,
-      "rating_count": 6413,
+      "rating": 4.44676539360873,
+      "rating_count": 6415,
       "isbns": [
         "9780804139021",
         "0804139024",
@@ -1010,8 +1010,8 @@
         "Freida McFadden"
       ],
       "published": "2022-04-26",
-      "rating": 3.8918532634587897,
-      "rating_count": 2099,
+      "rating": 3.891583452211127,
+      "rating_count": 2103,
       "isbns": [
         "9781803144382",
         "1803144386",
@@ -1040,8 +1040,8 @@
         "Sarah J. Maas"
       ],
       "published": "2015-05-05",
-      "rating": 3.678996036988111,
-      "rating_count": 3785,
+      "rating": 3.678552562070787,
+      "rating_count": 3786,
       "isbns": [
         "9781619634442",
         "1619634449",
@@ -1073,8 +1073,8 @@
         "J.K. Rowling"
       ],
       "published": "2000-07-08",
-      "rating": 4.373457655636567,
-      "rating_count": 7132,
+      "rating": 4.37363330529857,
+      "rating_count": 7134,
       "isbns": [
         "9780439139595",
         "0439139597",
@@ -1106,8 +1106,8 @@
         "Albert Camus"
       ],
       "published": "1942-05-19",
-      "rating": 3.9719118091211114,
-      "rating_count": 3311,
+      "rating": 3.9722222222222223,
+      "rating_count": 3312,
       "isbns": [
         "9780679720201",
         "0679720200",
@@ -1139,8 +1139,8 @@
         "Brandon Sanderson"
       ],
       "published": "2010-01-01",
-      "rating": 4.634034766697164,
-      "rating_count": 4372,
+      "rating": 4.633973479652492,
+      "rating_count": 4374,
       "isbns": [
         "9780765326355",
         "0765326353",
@@ -1172,8 +1172,8 @@
         "Martha Wells"
       ],
       "published": "2018-01-01",
-      "rating": 4.1745898895212585,
-      "rating_count": 2987,
+      "rating": 4.174531459170013,
+      "rating_count": 2988,
       "isbns": [
         "9781250186928",
         "1250186927"
@@ -1243,14 +1243,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32156003/e38e4f2d-41b3-44e2-a847-513056d1c43e.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": "After volunteering to run a rescue mission, Murderbot realizes that it will have to spend significant time with a bunch of humans it doesn't know.\n\nIncluding human children. Ugh.\n\nThis may well call for... eye contact!\n\n(Emotion check: Oh, for f—)",
+      "description": null,
       "description_language": null,
       "rank": 40
     },
@@ -1294,8 +1294,8 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296909820234735,
-      "rating_count": 6731,
+      "rating": 4.296865715983363,
+      "rating_count": 6732,
       "isbns": [
         "9780439358064",
         "043935806X",
@@ -1454,7 +1454,7 @@
         "J.K. Rowling"
       ],
       "published": "2005-07-16",
-      "rating": 4.387538226299694,
+      "rating": 4.387691131498471,
       "rating_count": 6540,
       "isbns": [
         "9780439784542",
@@ -1497,9 +1497,9 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32076091/1fb38c39-58fb-4af1-8960-5b0ff1b9cbb4.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": "fan",
       "translation_url": "https://www.rulit.me/books/korotkoe-prebyvanie-v-adu-download-1137434.html",
       "edition_source": null,
@@ -1517,8 +1517,8 @@
         "J.K. Rowling"
       ],
       "published": "2007-07-21",
-      "rating": 4.433093848226314,
-      "rating_count": 6681,
+      "rating": 4.433029033223586,
+      "rating_count": 6682,
       "isbns": [
         "9780545010221",
         "0545010225",
@@ -1583,8 +1583,8 @@
         "Ray Bradbury"
       ],
       "published": "1963-05-01",
-      "rating": 3.933716814159292,
-      "rating_count": 5650,
+      "rating": 3.9338404387051122,
+      "rating_count": 5653,
       "isbns": [
         "9780007491568",
         "0007491565",
@@ -1616,8 +1616,8 @@
         "Pierce Brown"
       ],
       "published": "2018-01-01",
-      "rating": 4.062410329985653,
-      "rating_count": 1394,
+      "rating": 4.0620071684587815,
+      "rating_count": 1395,
       "isbns": [
         "9781473646551",
         "1473646553",
@@ -1649,8 +1649,8 @@
         "Rebecca Yarros"
       ],
       "published": "2023-01-01",
-      "rating": 4.013001083423618,
-      "rating_count": 2769,
+      "rating": 4.012635379061372,
+      "rating_count": 2770,
       "isbns": [
         "9781649374172",
         "1649374178",
@@ -1682,8 +1682,8 @@
         "Martha Wells"
       ],
       "published": "2018-08-07",
-      "rating": 4.147620984139894,
-      "rating_count": 2459,
+      "rating": 4.147560975609756,
+      "rating_count": 2460,
       "isbns": [
         "9781250292384",
         "1250292387",
@@ -1715,8 +1715,8 @@
         "Brandon Sanderson"
       ],
       "published": "2014-03-04",
-      "rating": 4.710791165781381,
-      "rating_count": 3577,
+      "rating": 4.710952780106175,
+      "rating_count": 3579,
       "isbns": [
         "9780765326362",
         "0765326361",
@@ -1748,8 +1748,8 @@
         "Cixin Liu"
       ],
       "published": "2006-05-01",
-      "rating": 4.0071680376028205,
-      "rating_count": 4255,
+      "rating": 4.007048872180451,
+      "rating_count": 4256,
       "isbns": [
         "9780765382030",
         "0765382032",
@@ -1907,8 +1907,8 @@
         "Christopher Buehlman"
       ],
       "published": "2012-01-01",
-      "rating": 4.106002554278416,
-      "rating_count": 783,
+      "rating": 4.106505102040816,
+      "rating_count": 784,
       "isbns": [
         "9781937007867",
         "1937007863"
@@ -1935,8 +1935,8 @@
         "Alex Michaelides"
       ],
       "published": "2019-02-05",
-      "rating": 3.82064447592068,
-      "rating_count": 2824,
+      "rating": 3.820353982300885,
+      "rating_count": 2825,
       "isbns": [
         "9788858430774",
         "8858430778",
@@ -1968,8 +1968,8 @@
         "Emily Brontë"
       ],
       "published": "1847-11-24",
-      "rating": 3.6685714285714286,
-      "rating_count": 2275,
+      "rating": 3.6684973637961336,
+      "rating_count": 2276,
       "isbns": [
         "9780393978896",
         "0393978893",
@@ -2032,8 +2032,8 @@
         "Suzanne Collins"
       ],
       "published": "2009-09-01",
-      "rating": 4.089264173703257,
-      "rating_count": 5803,
+      "rating": 4.089593383873191,
+      "rating_count": 5804,
       "isbns": [
         "9780439023498",
         "0439023491",
@@ -2095,8 +2095,8 @@
         "Douglas Adams"
       ],
       "published": "1979-10-12",
-      "rating": 4.293449915631232,
-      "rating_count": 6519,
+      "rating": 4.29340490797546,
+      "rating_count": 6520,
       "isbns": [
         "9781529034523",
         "1529034523",
@@ -2161,8 +2161,8 @@
         "Adrian Tchaikovsky"
       ],
       "published": "2015-06-04",
-      "rating": 4.296860782529572,
-      "rating_count": 2198,
+      "rating": 4.297180536607549,
+      "rating_count": 2199,
       "isbns": [
         "9781447273318",
         "1447273311"
@@ -2192,8 +2192,8 @@
         "Martha Wells"
       ],
       "published": "2018-10-02",
-      "rating": 4.2810502283105025,
-      "rating_count": 2190,
+      "rating": 4.280921953445915,
+      "rating_count": 2191,
       "isbns": [
         "9781250191854",
         "1250191858",
@@ -2224,8 +2224,8 @@
         "Brandon Sanderson"
       ],
       "published": "2017-01-01",
-      "rating": 4.566885585896992,
-      "rating_count": 2893,
+      "rating": 4.566839378238342,
+      "rating_count": 2895,
       "isbns": [
         "9780765326379",
         "076532637X",
@@ -2288,7 +2288,7 @@
         "Matt Haig"
       ],
       "published": "2020-08-13",
-      "rating": 3.790911513859275,
+      "rating": 3.791178038379531,
       "rating_count": 3752,
       "isbns": [
         "9781786892720",
@@ -2351,8 +2351,8 @@
         "Madeline Miller"
       ],
       "published": "2011-01-01",
-      "rating": 4.249843652282677,
-      "rating_count": 3198,
+      "rating": 4.250703344795249,
+      "rating_count": 3199,
       "isbns": [
         "9780062060617",
         "0062060619",
@@ -2447,8 +2447,8 @@
         "Pierce Brown"
       ],
       "published": "2019-01-01",
-      "rating": 4.387344199424736,
-      "rating_count": 1043,
+      "rating": 4.387452107279693,
+      "rating_count": 1044,
       "isbns": [
         "9781473646759",
         "1473646758",
@@ -2457,14 +2457,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/editions/30399300/3644584410675518.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": "The #1 New York Times bestselling author of Morning Star returns to the Red Rising universe with the thrilling sequel to Iron Gold.\n\nFor a decade Darrow led a revolution against the corrupt color-coded Society. Now, outlawed by the very Republic he founded, he wages a rogue war on Mercury in hopes that he can still salvage the dream of Eo. But as he leaves death and destruction in his wake, is he still the hero who broke the chains? Or will another legend rise to take his place?\n\nLysander au Lune, the heir in exile, has returned to the Core. Determined to bring peace back to mankind at the edge of his sword, he must overcome or unite the treacherous Gold families of the Core and face down Darrow over the skies of war-torn Mercury.\n\nBut theirs are not the only fates hanging in the balance.\n\nOn Luna, Mustang, Sovereign of the Republic, campaigns to unite the Republic behind her husband. Beset by political and criminal enemies, can she outwit her opponents in time to save him?\n\nOnce a Red refugee, young Lyria now stands accused of treason, and her only hope is a desperate escape with unlikely new allies.\n\nAbducted by a new threat to the Republic, Pax and Electra, the children of Darrow and Sevro, must trust in Ephraim, a thief, for their salvation—and Ephraim must look to them for his chance at redemption.\n\nAs alliances shift, break, and re-form—and power is seized, lost, and reclaimed—every player is at risk in a game of conquest that could turn the Rising into a new Dark Age.",
+      "description": null,
       "description_language": null,
       "rank": 78
     },
@@ -2477,8 +2477,8 @@
         "Suzanne Collins"
       ],
       "published": "2010-08-24",
-      "rating": 3.8270917062477166,
-      "rating_count": 5474,
+      "rating": 3.8273059360730595,
+      "rating_count": 5475,
       "isbns": [
         "9780439023511",
         "0439023513",
@@ -2699,8 +2699,8 @@
         "James S. A. Corey"
       ],
       "published": "2011-06-15",
-      "rating": 4.3088235294117645,
-      "rating_count": 3332,
+      "rating": 4.308730873087309,
+      "rating_count": 3333,
       "isbns": [
         "9780316333429",
         "0316333425",
@@ -2765,8 +2765,8 @@
         "Colleen Hoover"
       ],
       "published": "2018-01-01",
-      "rating": 3.765736179529283,
-      "rating_count": 1827,
+      "rating": 3.766411378555799,
+      "rating_count": 1828,
       "isbns": [
         "9789896687403",
         "9896687404",
@@ -2867,14 +2867,14 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/33089282/bab991f2-9488-40a2-97e5-e01ef962fe90.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
       "translation_kind": null,
       "translation_url": null,
       "edition_source": null,
       "description_source": null,
-      "description": "Welcome to Threshing Day, the brutal, high-stakes trial where would-be riders at Basgiath War College fight to earn the bond of a dragon or die trying. Amid ruthless competition and dragon fire, these thirteen cadets must survive a battlefield where desperate rivals will do anything to gain an advantage and dragons decide one’s ultimate fate―and where a single choice can forge a rider…or destroy them.\n\nXaden Riorson, the powerful leader. Rhiannon Matthias, the clever friend. Dain Aetos, the dutiful rule-follower. Liam Mairi, the kindhearted protector. Ridoc Gamlyn, the jokester. Sawyer Henrick, the underdog. Garrick Tavis, the dependable aide. Imogen Cardulo, the impulsive fighter. Bodhi Durran, the second-in-command. Mira Sorrengail, the fearless rider. Brennan Sorrengail, the brilliant tactician. Aaric Graycastle, the restless royal. Sloane Mairi, the determined sister.",
+      "description": null,
       "description_language": null,
       "rank": 91
     },
@@ -2887,8 +2887,8 @@
         "Brandon Sanderson"
       ],
       "published": "2011-01-01",
-      "rating": 4.116532258064516,
-      "rating_count": 2480,
+      "rating": 4.116082224909311,
+      "rating_count": 2481,
       "isbns": [
         "9780765330420",
         "0765330423",
@@ -2920,8 +2920,8 @@
         "Martha Wells"
       ],
       "published": "2020-05-05",
-      "rating": 4.397313933967544,
-      "rating_count": 1787,
+      "rating": 4.3970917225950785,
+      "rating_count": 1788,
       "isbns": [
         "9781250229861",
         "1250229863",
@@ -2953,8 +2953,8 @@
         "Brandon Sanderson"
       ],
       "published": "2020-01-01",
-      "rating": 4.5254619197836865,
-      "rating_count": 2219,
+      "rating": 4.525225225225225,
+      "rating_count": 2220,
       "isbns": [
         "9780765326386",
         "0765326388",
@@ -3019,8 +3019,8 @@
         "Paulo Coelho"
       ],
       "published": "1988-01-01",
-      "rating": 3.5652882205513783,
-      "rating_count": 3990,
+      "rating": 3.565130260521042,
+      "rating_count": 3992,
       "isbns": [
         "9780060887964",
         "0060887966",
@@ -3118,8 +3118,8 @@
         "Brandon Sanderson"
       ],
       "published": "2009-06-09",
-      "rating": 4.214315096668038,
-      "rating_count": 2431,
+      "rating": 4.2145499383477185,
+      "rating_count": 2433,
       "isbns": [
         "9780765320308",
         "0765320304",
@@ -3151,8 +3151,8 @@
         "Martha Wells"
       ],
       "published": "2021-04-27",
-      "rating": 4.181877022653722,
-      "rating_count": 1545,
+      "rating": 4.1811125485122895,
+      "rating_count": 1546,
       "isbns": [
         "9781250765376",
         "1250765374",
