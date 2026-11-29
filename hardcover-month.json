@@ -225,9 +225,9 @@
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": null,
+      "cover_url": "https://assets.hardcover.app/editions/30829594/3f43c2b5-94bd-4d1b-9e64-35daa4e94b42.jpg",
       "russian_cover": false,
-      "edition_status": "unconfirmed",
+      "edition_status": "no_russian_in_catalog",
       "translation_kind": "unofficial",
       "translation_url": "https://www.rulit.me/books/oko-nevesty-bedlama-download-1148010.html",
       "edition_source": null,
@@ -470,8 +470,8 @@
         "Suzanne Collins"
       ],
       "published": "2008-09-14",
-      "rating": 4.138305162174509,
-      "rating_count": 8756,
+      "rating": 4.138330669102535,
+      "rating_count": 8758,
       "isbns": [
         "9780439023481",
         "0439023483"
@@ -534,8 +534,8 @@
         "Frank Herbert"
       ],
       "published": "1965-06-01",
-      "rating": 4.334201765812708,
-      "rating_count": 6909,
+      "rating": 4.334153400868307,
+      "rating_count": 6910,
       "isbns": [
         "9780441172719",
         "3423026189"
@@ -916,8 +916,8 @@
         "Albert Camus"
       ],
       "published": "1942-05-19",
-      "rating": 3.972623345367028,
-      "rating_count": 3324,
+      "rating": 3.9729323308270676,
+      "rating_count": 3325,
       "isbns": [
         "9780679720201",
         "0679720200",
