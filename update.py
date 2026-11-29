@@ -309,7 +309,9 @@ def publisher_description(book_id):
     if source == "Азбука":
         match = re.search(r'<div\b[^>]*itemprop="description"[^>]*>(.*?)</div>', page, re.I | re.S)
     else:
-        match = re.search(r'<meta\s+property="og:description"\s+content="([^"]+)"', page, re.I)
+        match = re.search(r'<h2\b[^>]*>\s*Аннотация\s*</h2>.*?<div class="text">\s*(.*?)</div>', page, re.I | re.S)
+        if not match:
+            match = re.search(r'<meta\s+property="og:description"\s+content="([^"]+)"', page, re.I)
     description = plain_description(match[1]) if match else ""
     return (description, source) if russian_text(description) else (None, None)
 
@@ -478,6 +480,10 @@ def card(book, previous=None):
             localized_isbns = previous.get("russian_isbns") or []
         if not description_source and previous.get("description_language") == "ru":
             description, description_source = previous.get("description"), previous.get("description_source")
+            if description_source == "АСТ" and (description or "").rstrip().endswith(("...", "…")):
+                full_description, source = publisher_description(book["id"])
+                if full_description and len(full_description) > len(description):
+                    description, description_source = full_description, source
     other_editions = (match or {}).get("editions") or []
     if localized_title and not description_source:
         numbers = localized_isbns + [isbn for row in russian_editions for isbn in isbns(row)]
