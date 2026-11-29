@@ -97,8 +97,7 @@ def cards(books, aliases, previous):
             return bool(title and (russian_text(title) or compact(title) == compact(book["title"])
                                    or not any(c.isalpha() for c in title)))
         if edition and not readable_title(edition["title"]):
-            more = hardcover_russian_editions({"editions": book.get("cyrillic_editions", [])}, None)
-            edition = next((row for row in editions + more if readable_title(row["title"])), edition)
+            edition = next((row for row in editions if readable_title(row["title"])), edition)
         correction = CORRECTED_EDITIONS.get(book["id"])
         if correction:
             edition = next((row for row in hardcover_russian_editions(book, None)
@@ -164,10 +163,7 @@ def main():
     ids = candidates(filters)
     books = []
     query = BOOKS.replace("id slug title", "id slug title cached_tags users_count")
-    query = query.replace("    editions(where:", """
-    cyrillic_editions: editions(where: {language_id: {_eq: $russian}, title: {_iregex: "[А-Яа-яЁё]"}},
-      order_by: [{users_count: desc}, {id: asc}], limit: 8) { id title isbn_10 isbn_13 cached_image }
-    editions(where:""")
+    query = query.replace("limit: 8)", "limit: 48)")
     for offset in range(0, len(ids), 50):
         batch = graphql(query, {"ids": ids[offset:offset + 50], "russian": tags["languages"][0]["id"]})
         books.extend(batch["books"])
