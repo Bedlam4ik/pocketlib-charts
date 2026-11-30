@@ -6,6 +6,23 @@ from update import fantlab_russian_edition
 
 
 class PublisherSearchTest(unittest.TestCase):
+    def test_translated_name_accepts_both_orders_and_requires_library_evidence(self):
+        from publisher_search import translated_author_edition, same_name
+        from types import SimpleNamespace
+        publisher = """<div class="book-detail"><h1>Ночной поезд</h1>
+            <a href="/authors/p/">Петрова, Анна</a> ISBN: 5-94145-147-4</div>"""
+        library = """<td itemprop="name">Ночной поезд</td><td itemprop="author">Анна Петрова</td>
+            <td itemprop="inLanguage">Русский</td><td itemprop="isbn">ISBN 5-94145-147-4</td>
+            <table id="marc-rec"><tr><td>041</td><td>$a rus $h eng</td></tr></table>"""
+        for author in ("Anna Petrova", "Petrova Anna"):
+            self.assertTrue(same_name(author, "Petrova, Anna"))
+            for ref, expected in [(library, True), (library.replace("Анна", "Алла"), False),
+                                  (library.replace("eng", "ger"), False)]:
+                with patch("publisher_search.russian_query", side_effect=["Анна Петрова", "Ночной поезд"]), \
+                     patch("publisher_search.results", side_effect=lambda site, *a, **kw: [site]), \
+                     patch("publisher_search.get", side_effect=lambda site: SimpleNamespace(text=publisher if site=="ast" else ref)):
+                    self.assertEqual(bool(translated_author_edition("ast", "Night Train", author, [], [author])), expected)
+
     def test_rsl_local_title_with_parallel_title_requires_field_confirmation(self):
         page = """<td itemprop="name">Книга. Liber = Liber</td><td itemprop="author">Имя Фамилия</td>
         <td itemprop="isbn">ISBN 5-94145-147-4</td><td itemprop="inLanguage">Русский</td>

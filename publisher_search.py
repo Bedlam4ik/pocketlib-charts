@@ -5,6 +5,7 @@ import time
 from functools import lru_cache
 from threading import local
 from urllib.parse import urljoin, urlsplit
+from html import unescape
 
 import requests
 from bs4 import BeautifulSoup
@@ -68,6 +69,55 @@ def norm(s):
 
 def same_name(a, b):
     return sorted(norm(a).split()) == sorted(norm(b).split()) and len(norm(a).split()) >= 2
+
+
+@lru_cache(maxsize=512)
+def russian_query(value):
+    """Translate a short search term; the result alone is never edition evidence."""
+    if not re.search("[a-z]", value, re.I) or len(value.encode("utf8")) > 500:
+        return ""
+    payload = get("https://api.mymemory.translated.net/get",
+                  params={"q": value, "langpair": "en|ru"}).json()
+    if str(payload.get("responseStatus")) != "200" or payload.get("quotaFinished"):
+        raise ValueError("MyMemory: translation unavailable")
+    result = unescape(payload["responseData"]["translatedText"]).strip()
+    if re.search("[А-Яа-яЁё]", result):
+        return result
+    return ""
+
+
+def translated_author_edition(site, title, author, titles, names):
+    if not re.search("[A-Za-z]", title) or not author.strip():
+        return
+    local_name = next((n for n in names if re.search("[А-Яа-яЁё]", n)), "") or russian_query(author)
+    if len(norm(local_name).split()) < 2:
+        return
+    local_title = next((t for t in titles if re.search("[А-Яа-яЁё]", t)), "") or russian_query(base(title))
+    if not local_title:
+        return
+    credits = [*names, local_name]
+    seen = set()
+    for query in dict.fromkeys((local_name, local_title)):
+        for url in results(site, query, credits, by_author=query == local_name):
+            if url in seen:
+                continue
+            if len(seen) >= 20:
+                return
+            seen.add(url)
+            candidate = detail(site, get(url).text, [local_title], credits)
+            if not candidate:
+                continue
+            name, isbn, _ = candidate
+            for record in results("rsl", "isbn:" + isbn, credits):
+                html = get(record).text
+                confirmed = detail("rsl", html, [local_title], credits)
+                if confirmed and confirmed[1] == isbn:
+                    doc = soup(html)
+                    translated = ("eng" in marc(doc, {"041"}, {"h"}) or any(
+                        re.search(r"пер(?:евод|\.)?\s+с\s+англ", field, re.I)
+                        for field in marc(doc, {"245"}, {"c"})))
+                    if translated:
+                        return name, isbn, "title", url
 
 
 def base(title):
@@ -435,5 +485,9 @@ def discover(site, title, author):
                     return (*result, url)
         except (requests.RequestException, ValueError, KeyError) as exc:
             error = exc
+    if site == "ast":
+        result = translated_author_edition(site, title, author, titles, names)
+        if result:
+            return result
     if error:
         raise OSError(f"{site}: incomplete search") from error
