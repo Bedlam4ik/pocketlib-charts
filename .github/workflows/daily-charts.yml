@@ -1,0 +1,25 @@
+name: Daily Yandex and NYT charts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 8 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: yandex-nyt-daily
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build NYT and Yandex charts
+        id: charts
+        continue-on-error: true
+        run: python3 update_other_charts.py
+      - name: Publish NYT and Yandex data
+        run: bash publish-charts.sh nyt.json yandex-week.json
+      - name: Report incomplete refresh
+        if: steps.charts.outcome == 'failure'
+        run: exit 1

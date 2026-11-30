@@ -158,10 +158,12 @@ def nyt_chart():
 def yandex_chart():
     flight = re.compile(r'^self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)$')
     annotation = re.compile(r'"uuid":"([a-zA-Z0-9]+)","initUuid":"[a-zA-Z0-9]+","annotation":("(?:[^"\\]|\\.)*")')
-    for url in (YANDEX, YANDEX_ALIAS):
+    diagnostics = []
+    for url in (YANDEX, YANDEX_ALIAS, YANDEX):
         try:
             page = Page(catalogue_html(url))
-        except CATALOGUE_ERRORS:
+        except CATALOGUE_ERRORS as error:
+            diagnostics.append(f"{url}: {error}")
             continue
         books, descriptions = [], {}
         for node in nodes(page.nodes):
@@ -175,7 +177,7 @@ def yandex_chart():
                     for entry in group.get("itemListElement", []):
                         b = entry.get("item", {})
                         title = b.get("name", "")
-                        link = source_link(url, b.get("url"), "books.yandex.ru", "/books/")
+                        link = source_link(url, b.get("url"), "books.yandex.ru", ("/books/", "/serials/"))
                         if b.get("@type") == "Book" and link and russian_text(title):
                             cover = source_link(url, b.get("image"), "bookmate.ru")
                             books.append({"title": title, "original_title": title, "url": link,
@@ -188,7 +190,8 @@ def yandex_chart():
                 book_id = urlparse(book["url"]).path.rstrip("/").split("/")[-1]
                 book["description"] = descriptions.get(book_id, "")
             return books, ""
-    raise ValueError("Yandex did not return a complete weekly chart")
+        diagnostics.append(f"{url}: {len(books)} valid entries")
+    raise ValueError("Incomplete Yandex weekly chart: " + "; ".join(diagnostics))
 
 
 def publish(source, loader):

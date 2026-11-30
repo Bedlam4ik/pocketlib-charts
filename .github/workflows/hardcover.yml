@@ -1,66 +1,35 @@
-name: Publish book charts
+name: Weekly Hardcover charts and catalogue
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/hardcover.yml'
-      - 'update.py'
-      - 'update_other_charts.py'
-      - 'update_mood.py'
   schedule:
-    - cron: '11 8 * * *'
+    - cron: '11 8 * * 1'
 permissions:
   contents: write
 concurrency:
-  group: hardcover-feed
+  group: hardcover-weekly
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Build Hardcover charts
         id: hardcover
         continue-on-error: true
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
         run: python3 update.py
-      - name: Build NYT and Yandex charts
-        id: other
-        continue-on-error: true
-        run: python3 update_other_charts.py
-      - name: Check age of genre and mood catalogue
-        id: mood_age
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          last=0
-          if [[ -f hardcover-mood.json.gz ]]; then
-            if [[ -f .mood-last-refresh ]]; then
-              last=$(cat .mood-last-refresh)
-            # Without a completed weekly refresh, initialise the edition index now.
-            fi
-          fi
-          if (( $(date +%s) - last >= 7 * 86400 )); then echo "due=true" >> "$GITHUB_OUTPUT"; fi
       - name: Build genre and mood catalogue
         id: mood
-        if: steps.mood_age.outputs.due == 'true'
         continue-on-error: true
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
         run: |
           python3 update_mood.py
           date +%s > .mood-last-refresh
-      - name: Publish charts
-        run: |
-          for chart in hardcover-month.json hardcover-year.json nyt.json yandex-week.json hardcover-mood.json.gz .mood-last-refresh; do
-            if [ -f "$chart" ]; then git add "$chart"; fi
-          done
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update book charts"
-          git push
+      - name: Publish Hardcover data
+        run: bash publish-charts.sh hardcover-month.json hardcover-year.json hardcover-mood.json.gz .mood-last-refresh
       - name: Report incomplete refresh
-        if: steps.hardcover.outcome == 'failure' || steps.other.outcome == 'failure' || steps.mood.outcome == 'failure' || steps.mood_age.outcome == 'failure'
+        if: steps.hardcover.outcome == 'failure' || steps.mood.outcome == 'failure'
         run: exit 1

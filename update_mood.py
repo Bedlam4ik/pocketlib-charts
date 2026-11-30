@@ -92,15 +92,22 @@ def tag_weights(rows, aliases, category, keys):
     return [round(1000 * votes.get(key, 0) / total) for key in keys]
 
 
-def intense_content(tags):
-    signals = {"body-horror", "cannibalism", "gore", "graphic-violence", "disgusting"}
-    votes = {}
+def intense_score(tags, genres):
+    specific = {"body-horror", "cannibalism", "disgusting"}
+    graphic = {"gore", "graphic-violence"}
+    evidence = {}
     for rows in tags.values():
+        peak = max((row.get("count") or 0 for row in rows), default=0)
         for row in rows:
             slug = UUID_SUFFIX.sub("", row["tagSlug"])
-            if slug in signals:
-                votes[slug] = max(votes.get(slug, 0), row.get("count") or 0)
-    return max(votes.values(), default=0) >= 2 or len(votes) >= 2
+            votes = row.get("count") or 0
+            if slug not in specific | graphic or votes < 3 or 2 * votes < peak:
+                continue
+            # Relative prominence, dampened when only a few readers voted.
+            evidence[slug] = max(evidence.get(slug, 0), 100 * votes // (peak + 5))
+    if not specific.intersection(evidence) and "horror" not in genres:
+        return 0
+    return sum(evidence.values())
 
 
 def cards(books, aliases, previous):
@@ -143,6 +150,7 @@ def cards(books, aliases, previous):
         if compact(old.get("title")) == compact(local_title) and old.get("russian_cover"):
             local_cover = old.get("cover_url") or local_cover
         local_isbns = isbns(edition) if edition else ([correction[1]] if correction else old.get("russian_isbns", []))
+        score = intense_score(tags, genres)
         yield {
             "id": book["id"],
             "url": "https://hardcover.app/books/" + book["slug"],
@@ -153,7 +161,7 @@ def cards(books, aliases, previous):
             "isbns": isbn_keys(isbns(book.get("default_physical_edition")) + isbns(book.get("default_ebook_edition"))),
             "russian_isbns": local_isbns, "cover_url": local_cover or cover(book),
             "description": description,
-            "intense": intense_content(tags),
+            "intense": score > 0, "intense_score": score,
             "genres": genres, "moods": moods, "top_moods": top_moods,
             "genre_weights": tag_weights(tags.get("Genre") or [], aliases, "genre", genres),
             "mood_weights": tag_weights(raw_moods, aliases, "mood", moods),
