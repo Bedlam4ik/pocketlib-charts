@@ -419,6 +419,86 @@ def hardcover_russian_editions(book, work):
     return editions
 
 
+# Verified translations also provide useful search terms when catalogues index only Russian.
+VERIFIED_LOCAL_TITLES = {
+    375699: ("Бесцветный", "Тревор Ной", "9785040906994", "Эксмо"),
+    95871: ("Птица за птицей", "Энн Ламотт", None, "МИФ"),
+    386744: ("Призрак в Сети. Мемуары величайшего хакера", "Кевин Митник", "9785699582563", "Эксмо"),
+    1082663: ("Вкус. Кулинарные мемуары", "Стэнли Туччи", "9785001315421", "Литрес"),
+}
+
+
+def short_title(title):
+    return re.split(r":\s+|\s+[—–]\s+", title, maxsplit=1)[0].strip()
+
+
+def catalogue_fallback(book, numbers, authors):
+    known = VERIFIED_LOCAL_TITLES.get(book["id"])
+    base = short_title(book["title"])
+    if not authors or not base:
+        return None
+    query = f"{known[0]} {known[1]}" if known else f"{base} {authors[0]}"
+    host = "https://api.litres.ru"
+    try:
+        hits = catalogue_json(host, "/foundation/api/search", {"q": query, "types": "text_book", "limit": 5})
+        candidates = hits["payload"]["data"]
+        if not candidates and not known and len(base.split()) >= 2:
+            hits = catalogue_json(host, "/foundation/api/search", {"q": base, "types": "text_book", "limit": 5})
+            candidates = hits["payload"]["data"]
+        for hit in candidates:
+            row = hit.get("instance") or {}
+            if row.get("language_code") != "ru" or not row.get("title") or row.get("is_draft"):
+                continue
+            data = catalogue_json(host, f"/foundation/api/arts/{int(row['id'])}")["payload"]["data"]
+            if data.get("language_code") != "ru":
+                continue
+            identifiers = isbn_keys(re.split(r"[,;]", data.get("isbn") or ""))
+            author_names = {author_key(p.get("full_name")) for p in data.get("persons", []) if p.get("role") == "author"}
+            if known:
+                verified = (known[2] in identifiers if known[2] else False) or (
+                    author_key(known[1]) in author_names and compact(data["title"]) == compact(known[0]))
+            else:
+                verified = bool(set(numbers).intersection(identifiers))
+                path = data.get("url") or ""
+                if not verified and re.fullmatch(r"/book/[\w-]+/[\w-]+/", path):
+                    sample = catalogue_html("https://www.litres.ru" + path + "chitat-onlayn/")
+                    article = re.search(r"<article\b[^>]*>(.*?)</article>", sample, re.I | re.S)
+                    if article:
+                        text = plain_description(article[1])
+                        # Look for the original title and author together in the sample's front matter.
+                        front = compact(text[:5000])
+                        name = compact(base)
+                        pos = front.find(name)
+                        verified = pos >= 0 and any(compact(a) in front[max(0,pos-220):pos+len(name)+220] for a in authors)
+            if verified:
+                return data["title"], identifiers, "Литрес", plain_description(data.get("html_annotation") or "")
+    except CATALOGUE_ERRORS:
+        pass
+    if known:
+        return known[0], [known[2]] if known[2] else [], known[3], None
+    # Eksmo lists original titles in its edition metadata.
+    try:
+        page = catalogue_html("https://eksmo.ru/search/?" + urlencode({"q": base}))
+        paths = dict.fromkeys(re.findall(r'href="(/book/[\w-]+-ITD\d+/)"', page, re.I))
+        for path in list(paths)[:3]:
+            detail = catalogue_html("https://eksmo.ru" + path)
+            info = re.search(r"Название на языке оригинала\s*:?(.*?)(?:</p>|</dd>|</li>|</tr>|</div>\s*</div>)", detail, re.S | re.I)
+            if not info:
+                continue
+            original = compact(plain_description(info[1]))
+            if not original.startswith(compact(base)) or not any(compact(a) in original for a in authors):
+                continue
+            heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", detail, re.S | re.I)
+            isbn = re.search(r'\bISBN\s*:?(?:\s|<[^>]+>)*(97[89](?:[\s-]?\d){10})', detail, re.I)
+            if heading and isbn:
+                title = plain_description(heading[1])
+                if russian_text(title):
+                    return title, isbn_keys([isbn[1]]), "Эксмо", None
+    except CATALOGUE_ERRORS:
+        pass
+    return None
+
+
 def storygraph_edition(numbers, title, authors):
     host = "https://app.thestorygraph.com"
     session = build_opener(HTTPCookieProcessor(CookieJar()))
@@ -452,7 +532,10 @@ def storygraph_edition(numbers, title, authors):
             number = re.search(r"\bISBN/UID:\s*(97[89]\d{10}|\d{9}[\dX])\b", details)
             fmt = re.search(r"\bFormat:\s*(Digital|Hardcover|Paperback)\b", details, re.I)
             if title and number and fmt and re.search(r"\bLanguage:\s*Russian\b", details):
-                choices.append((fmt[1].lower() != "digital", plain(title[1]), number[1]))
+                local_title = plain(title[1])
+                if re.search(r"[іїєґүөђћљњџ]|ът\b", local_title, re.I):
+                    continue
+                choices.append((fmt[1].lower() != "digital", local_title, number[1]))
         if choices:
             _, title, number = min(choices, key=lambda row: row[0])
             return title, [number]
@@ -466,20 +549,30 @@ def storygraph_edition(numbers, title, authors):
             pass
         checked = set()
         if title and authors:
-            params = urlencode({"search_term": f"{title} {authors[0]}", "turbo_frame": "search_results"})
-            _, page = fetch("/search?" + params, Referer=host + "/", **{"Turbo-Frame": "search_results"})
-            wanted_authors = {compact(name) for name in authors}
-            for path, pane in re.findall(r'<a\b[^>]*href="(' + book_path + r')"[^>]*>(.*?)</a>', page, re.S):
-                fields = re.findall(r"<p\b[^>]*>(.*?)</p>", pane, re.S)
-                if len(fields) < 2 or compact(plain(fields[0])) != compact(title):
-                    continue
-                if compact(plain(fields[1])) not in wanted_authors:
-                    continue
-                if path not in checked:
-                    checked.add(path)
-                    edition = russian_edition(path)
-                    if edition:
-                        return edition
+            base = short_title(title)
+            wanted_authors = {author_key(name) for name in authors}
+            for term in dict.fromkeys((title, base)):
+                params = urlencode({"search_term": f"{term} {authors[0]}", "turbo_frame": "search_results"})
+                _, page = fetch("/search?" + params, Referer=host + "/", **{"Turbo-Frame": "search_results"})
+                exact, shorter = [], []
+                for path, pane in re.findall(r'<a\b[^>]*href="(' + book_path + r')"[^>]*>(.*?)</a>', page, re.S):
+                    fields = re.findall(r"<p\b[^>]*>(.*?)</p>", pane, re.S)
+                    if len(fields) < 2 or author_key(plain(fields[1])) not in wanted_authors:
+                        continue
+                    candidate = plain(fields[0])
+                    if compact(candidate) == compact(title):
+                        exact.append(path)
+                    elif (len(base.split()) >= 2 and
+                          not re.search(r"\b(?:book|part|volume|vol|tome)\s*[\divx]+\b|#\d", title + " " + candidate, re.I) and
+                          (compact(candidate) == compact(base) or compact(short_title(candidate)) == compact(title))):
+                        shorter.append(path)
+                matches = exact or (shorter if len(set(shorter)) == 1 else [])
+                for path in dict.fromkeys(matches):
+                    if path not in checked:
+                        checked.add(path)
+                        edition = russian_edition(path)
+                        if edition:
+                            return edition
         for isbn in isbn_keys(numbers)[:2]:
             url, page = fetch("/browse?" + urlencode({"search_term": isbn}))
             paths = ([urlparse(url).path] if re.fullmatch(book_path, urlparse(url).path) else
@@ -570,6 +663,13 @@ def card(book, previous=None):
                 full_description, source = publisher_description(book["id"])
                 if full_description and len(full_description) > len(description):
                     description, description_source = full_description, source
+    if not localized_title:
+        extra = catalogue_fallback(book, original_isbns, authors)
+        if extra:
+            localized_title, localized_isbns, edition_source, annotation = extra
+            status = "russian_found"
+            if russian_text(annotation):
+                description, description_source = annotation, edition_source
     other_editions = (match or {}).get("editions") or []
     if localized_title and not description_source:
         numbers = localized_isbns + [isbn for row in russian_editions for isbn in isbns(row)]

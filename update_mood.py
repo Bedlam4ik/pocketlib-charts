@@ -1,4 +1,5 @@
 """Publish popular Hardcover candidates for the PocketLib genre and mood filters."""
+from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
 import re
@@ -7,6 +8,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 
 from update import (
+    CATALOGUE_ERRORS, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
+    fantlab_russian_edition, open_library_russian_edition, storygraph_edition,
     BOOKS, CORRECTED_EDITIONS, book_authors, compact, cover, graphql as hardcover_graphql,
     hardcover_russian_editions, isbn_keys, isbns, russian_text,
 )
@@ -144,6 +147,61 @@ def cards(books, aliases, previous):
         }
 
 
+def enrich_missing(rows, old_rows):
+    missing = []
+    for row in rows:
+        if row["edition_status"] == "russian_found":
+            continue
+        old = old_rows.get(row["id"], {})
+        if old.get("fallback_source") and old.get("edition_status") == "russian_found":
+            for key in ("title", "russian_isbns", "edition_status", "fallback_source"):
+                row[key] = old[key]
+            if old.get("description_language") == "ru":
+                row.update(description=old["description"], description_language="ru")
+            continue
+        row["fallback_checked"] = old.get("fallback_checked", 0)
+        missing.append(row)
+
+    def lookup(row):
+        numbers, title, authors = row["isbns"], row["original_title"], row["authors"]
+        found = None
+        if row["id"] in VERIFIED_LOCAL_TITLES:
+            found = catalogue_fallback(row, numbers, authors)
+        if not found:
+            sg = storygraph_edition(numbers, title, authors)
+            if sg:
+                found = (*sg, "The StoryGraph", None)
+        if not found:
+            try:
+                work = find_fantlab_work(row, numbers, authors)
+                fl = fantlab_russian_edition(work)
+                if fl:
+                    found = (fl["title"], fl["isbns"], "Фантлаб", fl["description"])
+            except CATALOGUE_ERRORS:
+                pass
+        if not found:
+            try:
+                ol, _ = open_library_russian_edition(numbers, title, authors)
+                if ol:
+                    found = (ol["title"], ol["isbns"], "Open Library", None)
+            except CATALOGUE_ERRORS:
+                pass
+        if not found:
+            found = catalogue_fallback(row, numbers, authors)
+        row["fallback_checked"] = int(time.time())
+        if found:
+            title, identifiers, source, description = found
+            row.update(title=title, russian_isbns=identifiers, edition_status="russian_found", fallback_source=source)
+            if russian_text(description):
+                row.update(description=description, description_language="ru")
+
+    # Oldest attempts first so that each weekly run advances through the catalogue.
+    missing.sort(key=lambda r: (r["fallback_checked"], r["id"] not in VERIFIED_LOCAL_TITLES,
+                                not bool({"biography", "memoir"}.intersection(r["genres"]))))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(lookup, missing[:96]))
+
+
 def main():
     aliases = tag_aliases()
     tags = graphql('''query($slugs: [String!]!, $names: [String!]!) {
@@ -186,6 +244,12 @@ def main():
         if path.exists():
             previous.update((row["id"], row) for row in json.loads(path.read_text(encoding="utf-8"))["books"])
     rows = list(cards(books, filters, previous))
+    path = Path("hardcover-mood.json.gz")
+    old_rows = {}
+    if path.exists():
+        with gzip.open(path, "rt", encoding="utf-8") as cached:
+            old_rows = {row["id"]: row for row in json.load(cached)["books"]}
+    enrich_missing(rows, old_rows)
     if not rows:
         raise ValueError("Hardcover returned no candidates for the mood catalogue")
     payload = json.dumps({"version": 1, "books": rows}, ensure_ascii=False, separators=(",", ":")).encode()
