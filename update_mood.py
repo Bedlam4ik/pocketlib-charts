@@ -169,10 +169,35 @@ def cards(books, aliases, previous):
         }
 
 
+# Bibliographic matches verified against the Russian editions, including collections.
+VERIFIED_MOOD_EDITIONS = {
+    # https://books.google.com/books?id=OYIUMwEACAAJ
+    265529: ("О еде: строго конфиденциально. Записки из кулинарного подполья",
+             "9785699482153", "Эксмо", None,
+             "Энтони Бурден вспоминает свой путь от первых смен на кухне до работы шеф-поваром и рассказывает, как живут люди по ту сторону ресторанного зала."),
+    # https://ast.ru/book/pisma-k-molodomu-poetu-848329/
+    435661: ("Письма к молодому поэту", "9785171199203", "АСТ",
+             "https://cdn.ast.ru/v2/ASE000000000848329/COVER/cover1__w340.jpg",
+             "В письмах начинающему поэту Райнер Мария Рильке размышляет об одиночестве, любви и выборе своего пути в литературе. В это русское издание также вошли «Письма о Сезанне»."),
+    # https://fantlab.ru/edition142942 — all four original volumes.
+    261377: ("Персеполис", "9785906331014", "Бумкнига",
+             "https://fantlab.ru/images/editions/big/142942",
+             "Маржан Сатрапи рассказывает в рисунках о своём детстве в Иране во время революции и войны. Это русское издание объединяет все четыре тома, включая историю детства."),
+}
+
+
 def enrich_missing(rows, old_rows):
     retry_before = int(time.time()) - 30 * 86400
     missing = []
     for row in rows:
+        verified = VERIFIED_MOOD_EDITIONS.get(row["id"])
+        if verified:
+            title, isbn, source, artwork, description = verified
+            row.update(title=title, russian_isbns=[isbn], fallback_source=source,
+                       edition_status="russian_found", description=description, description_language="ru")
+            if artwork:
+                row.update(cover_url=artwork, russian_cover=True)
+            continue
         if row["edition_status"] == "russian_found":
             continue
         old = old_rows.get(row["id"], {})
