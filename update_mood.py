@@ -7,9 +7,10 @@ import time
 from pathlib import Path
 from urllib.error import HTTPError
 
+from edition_archive import load_archive, remember, save_archive
 from mood_sync import publish_mood
 from update import (
-    CATALOGUE_ERRORS, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
+    cached_lookup, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
     fantlab_russian_edition, open_library_russian_edition, storygraph_edition,
     BOOKS, CORRECTED_EDITIONS, book_authors, compact, cover, graphql as hardcover_graphql,
     hardcover_russian_editions, isbn_keys, isbns, russian_text,
@@ -160,8 +161,12 @@ def cards(books, aliases, previous):
             "rating": book.get("rating"), "rating_count": book.get("ratings_count"),
             "edition_status": "russian_found" if local_title else "unconfirmed",
             "isbns": isbn_keys(isbns(book.get("default_physical_edition")) + isbns(book.get("default_ebook_edition"))),
-            "russian_isbns": local_isbns, "cover_url": local_cover or cover(book),
+            "russian_isbns": local_isbns, "cover_url": local_cover or cover(book), "russian_cover": bool(local_cover),
+            "edition_source": "Hardcover" if edition else old.get("edition_source") or old.get("fallback_source"),
+            "edition_source_url": old.get("edition_source_url") if old.get("title") == local_title else None,
+            "description_source": old.get("description_source") if description == old.get("description") else "Hardcover" if description else None,
             "description": description,
+            "description_language": "ru" if russian_text(description) else None,
             "intense": score > 0, "intense_score": score,
             "genres": genres, "moods": moods, "top_moods": top_moods,
             "genre_weights": tag_weights(tags.get("Genre") or [], aliases, "genre", genres),
@@ -186,61 +191,47 @@ VERIFIED_MOOD_EDITIONS = {
 }
 
 
-def enrich_missing(rows, old_rows):
-    retry_before = int(time.time()) - 30 * 86400
+def enrich_missing(rows, archive):
     missing = []
     for row in rows:
         verified = VERIFIED_MOOD_EDITIONS.get(row["id"])
         if verified:
             title, isbn, source, artwork, description = verified
-            row.update(title=title, russian_isbns=[isbn], fallback_source=source,
+            row.update(title=title, russian_isbns=[isbn], edition_source=source, fallback_source=source,
                        edition_status="russian_found", description=description, description_language="ru")
             if artwork:
                 row.update(cover_url=artwork, russian_cover=True)
             continue
         if row["edition_status"] == "russian_found":
             continue
-        old = old_rows.get(row["id"], {})
-        if old.get("fallback_source") and old.get("edition_status") == "russian_found":
-            for key in ("title", "russian_isbns", "edition_status", "fallback_source"):
-                row[key] = old[key]
-            if old.get("description_language") == "ru":
-                row.update(description=old["description"], description_language="ru")
-            continue
-        row["fallback_checked"] = old.get("fallback_checked", 0)
-        if row["fallback_checked"] <= retry_before:
-            missing.append(row)
+        missing.append(row)
 
     def lookup(row):
+        record = archive.setdefault(row["id"], {"id": row["id"]})
         numbers, title, authors = row["isbns"], row["original_title"], row["authors"]
         found = None
         if row["id"] in VERIFIED_LOCAL_TITLES:
-            found = catalogue_fallback(row, numbers, authors)
+            found = catalogue_fallback(row, numbers, authors, record)
         if not found:
-            sg = storygraph_edition(numbers, title, authors)
+            sg = cached_lookup(record, "storygraph", lambda: storygraph_edition(numbers, title, authors, raise_errors=True))
             if sg:
                 found = (*sg, "The StoryGraph", None)
         if not found:
-            try:
-                work = find_fantlab_work(row, numbers, authors)
-                fl = fantlab_russian_edition(work)
-                if fl:
-                    found = (fl["title"], fl["isbns"], "Фантлаб", fl["description"])
-            except CATALOGUE_ERRORS:
-                pass
+            fl = cached_lookup(record, "fantlab", lambda: fantlab_russian_edition(find_fantlab_work(row, numbers, authors)))
+            if fl:
+                found = (fl["title"], fl["isbns"], "Фантлаб", fl["description"])
+                if fl["cover"]:
+                    row.update(cover_url=fl["cover"], russian_cover=True)
         if not found:
-            try:
-                ol, _ = open_library_russian_edition(numbers, title, authors)
-                if ol:
-                    found = (ol["title"], ol["isbns"], "Open Library", None)
-            except CATALOGUE_ERRORS:
-                pass
+            ol, _ = cached_lookup(record, "open_library", lambda: open_library_russian_edition(
+                numbers, title, authors), lambda result: bool(result[0])) or (None, False)
+            if ol:
+                found = (ol["title"], ol["isbns"], "Open Library", None)
         if not found:
-            found = catalogue_fallback(row, numbers, authors)
-        row["fallback_checked"] = int(time.time())
+            found = catalogue_fallback(row, numbers, authors, record)
         if found:
             title, identifiers, source, description = found
-            row.update(title=title, russian_isbns=identifiers, edition_status="russian_found", fallback_source=source)
+            row.update(title=title, russian_isbns=identifiers, edition_status="russian_found", fallback_source=source, edition_source=source)
             if russian_text(description):
                 row.update(description=description, description_language="ru")
 
@@ -284,18 +275,27 @@ def main():
     for offset in range(0, len(ids), 50):
         batch = graphql(query, {"ids": ids[offset:offset + 50], "russian": tags["languages"][0]["id"]})
         books.extend(batch["books"])
+    archive = load_archive()
     previous = {}
     for period in ("year", "month"):
         path = Path(f"hardcover-{period}.json")
         if path.exists():
             previous.update((row["id"], row) for row in json.loads(path.read_text(encoding="utf-8"))["books"])
-    rows = list(cards(books, filters, previous))
     path = Path("hardcover-mood.json.gz")
     old_rows = {}
     if path.exists():
         with gzip.open(path, "rt", encoding="utf-8") as cached:
             old_rows = {row["id"]: row for row in json.load(cached)["books"]}
-    enrich_missing(rows, old_rows)
+    already_archived = set(archive)
+    for source in (old_rows, previous):
+        for key, row in source.items():
+            if key not in already_archived:
+                remember(archive, row)
+    rows = list(cards(books, filters, archive))
+    enrich_missing(rows, archive)
+    for row in rows:
+        remember(archive, row)
+    save_archive(archive)
     publish_mood(rows)
 
 

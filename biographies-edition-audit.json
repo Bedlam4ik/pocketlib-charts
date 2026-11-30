@@ -1,0 +1,682 @@
+[
+  {
+    "id": 467600,
+    "original_title": "I'm Glad My Mom Died",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Фабула",
+    "url": "https://fabulabook.com/info-ia-rada-shho-moia-mama-pomerla-10010217",
+    "note": "У издателя украинское издание. Русский перевод в интернете встречается, выходные данные русского издания не подтверждены."
+  },
+  {
+    "id": 512106,
+    "original_title": "Demon Copperhead",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Лабораторія",
+    "url": "https://laboratory.ua/products/midnogolovyj-demon-limited-edition",
+    "note": "Издатель выпустил украинский перевод. По русским вариантам названия отдельного русского издания не подтверждено."
+  },
+  {
+    "id": 427490,
+    "original_title": "The Anthropocene Reviewed: Essays on a human-centered planet",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Эгмонт България",
+    "url": "https://static.egmontbulgaria.com/92-downloads/Anthropocene_otkus.pdf",
+    "note": "Нашлось болгарское издание и русскоязычный отзыв об оригинале. ISBN русского издания не установлен."
+  },
+  {
+    "id": 383308,
+    "original_title": "Between the World and Me",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "RoyalLib, запись о переводе",
+    "url": "https://royallib.com/book/kouts_tanehisi/megdu_mirom_i_mnoy.html",
+    "note": "Есть текст под названием «Между миром и мной», указан псевдоним переводчика. Издатель и библиографическая запись русского издания не установлены."
+  },
+  {
+    "id": 1832979,
+    "original_title": "Careless People",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Pixmart, карточка продавца",
+    "url": "https://pixmart.ru/catalog/knigi/biznes/bespechnye-lyudi-pouchitelnaya-istoriya-o-vlasti-zhadnosti-i-utrachennom-idealizme-tsukerberg-sara-u-2760/",
+    "note": "Найдена русская цифровая версия под названием «Беспечные люди». Полнота и выходные данные независимым источником не подтверждены."
+  },
+  {
+    "id": 305395,
+    "original_title": "Bossypants",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Hachette",
+    "url": "https://www.hachettebookgroup.com/titles/tina-fey/bossypants/9780316056878/",
+    "note": "Проверены оригинальное название и автор. Найдена англоязычная книга, русский издатель не установлен."
+  },
+  {
+    "id": 427572,
+    "original_title": "A Promised Land",
+    "status": "audio_listed",
+    "title": "Земля обетованная",
+    "isbn": "9785041651077",
+    "source": "Эксмо / Бомбора",
+    "url": "https://eksmo.ru/audio/zemlya-obetovannaya-barak-obama-ITDA41039/",
+    "note": "У Эксмо есть русская карточка аудиокниги с ISBN и датой выхода. Этот же ISBN у Лабиринта и LiveLib, язык русский. Доступность печатной версии отдельно не подтверждена."
+  },
+  {
+    "id": 431485,
+    "original_title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "WB Книги, карточка продавца",
+    "url": "https://books.wildberries.ru/catalog/paper/226221262",
+    "note": "Есть признаки опубликованного перевода «Меня не сломать» (Magic Books, 344 с.). Названный продавцами ISBN 9781544512273 принадлежит оригиналу. Надёжные выходные данные русского тиража требуют проверки."
+  },
+  {
+    "id": 164979,
+    "original_title": "Maus: A Survivor's Tale: My Father Bleeds History",
+    "status": "confirmed",
+    "title": "Маус I. Мой отец кровоточит историей",
+    "isbn": "9785170802500",
+    "source": "АСТ / Corpus и библиография FantLab",
+    "url": "https://fantlab.ru/edition111723",
+    "note": "Первая часть полного русского тома «Маус. Рассказ выжившего». ISBN общего тома, не отдельного выпуска. Страница издательства https://ast.ru/book/maus-130069/"
+  },
+  {
+    "id": 198672,
+    "original_title": "Me Talk Pretty One Day",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Официальный сайт книг Дэвида Седариса",
+    "url": "https://www.davidsedarisbooks.com/titles/david-sedaris/me-talk-pretty-one-day/9780316777728/",
+    "note": "Найдена английская книга. Русское издание именно этого сборника с переводчиком и выходными данными не найдено."
+  },
+  {
+    "id": 377817,
+    "original_title": "The Autobiography of Malcolm X",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "LiveLib, издания произведения",
+    "url": "https://www.livelib.ru/book/322804/editions",
+    "note": "Найдены издания на английском. Полное русское издание автобиографии с Алексом Хейли не установлено."
+  },
+  {
+    "id": 891981,
+    "original_title": "How to Change Your Mind: What the New Science of Psychedelics Teaches Us About Consciousness, Dying, Addiction, Depression, and Transcendence",
+    "status": "confirmed",
+    "title": "Мир иной. Что психоделика может рассказать о сознании, смерти, страстях, депрессии и трансцендентности",
+    "isbn": "9785171199814",
+    "source": "АСТ / Corpus, выходные данные книги",
+    "url": "https://ndc.book24.ru/pim/products/images/8d/d2/018ee429-692a-7968-8e69-337f32988dd2.pdf",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 872024,
+    "original_title": "The Woman in Me",
+    "status": "confirmed",
+    "title": "Бритни Спирс. The Woman in Me. Официальное русское издание",
+    "isbn": "9785042079672",
+    "source": "Эксмо",
+    "url": "https://eksmo.ru/book/avtobiografiya-britni-spirs-u-n--ITD1406485/",
+    "note": "Издатель прямо указывает русский язык. Заглавие на обложке частично по-английски."
+  },
+  {
+    "id": 209846,
+    "original_title": "Yes Please",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Yakaboo",
+    "url": "https://www.yakaboo.ua/yes-please.html",
+    "note": "В каталоге есть английское издание. Русская аннотация магазина не подтверждает язык самой книги."
+  },
+  {
+    "id": 384468,
+    "original_title": "Alexander Hamilton",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "LiveLib",
+    "url": "https://www.livelib.ru/book/1001970156-alexander-hamilton-ronald-chernou",
+    "note": "Найдена книга о Гамильтоне на английском. Русская биография Рокфеллера того же автора — другая работа."
+  },
+  {
+    "id": 511624,
+    "original_title": "I Want to Die but I Want to Eat Tteokbokki",
+    "status": "confirmed",
+    "title": "Хочется всех послать, а еще поесть ттокпокки",
+    "isbn": "9785171357924",
+    "source": "АСТ",
+    "url": "https://ast.ru/book/khochetsya-vsekh-poslat-a-eshche-poest-ttokpokki-856563/",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 616101,
+    "original_title": "Spare",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Совкомбанк Медиа, обзор русских пересказов",
+    "url": "https://media.halvacard.ru/entertainment/memuary-princa-garri-zapasnoi-stoit-li-chitat-gde-kupit",
+    "note": "Русские пересказы и читательские переводы встречаются. Полное русское издание с достоверными выходными данными не подтверждено."
+  },
+  {
+    "id": 1059497,
+    "original_title": "Doppelganger",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Официальный сайт Наоми Кляйн",
+    "url": "https://naomiklein.org/doppelganger/",
+    "note": "Найдены оригинал и болгарское издание. Подтверждения русского перевода у издателя не найдено."
+  },
+  {
+    "id": 770881,
+    "original_title": "The Art Thief: A True Story of Love, Crime, and a Dangerous Obsession",
+    "status": "confirmed",
+    "title": "Музейный вор. Подлинная история любви и преступной одержимости",
+    "isbn": "9785389249219",
+    "source": "Азбука",
+    "url": "https://azbooka.ru/books/myzeynyy-vor-podlinnaya-istoriya-lubvi-i-prestypnoy-oderzhimosti",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 434453,
+    "original_title": "The Spy and the Traitor: The Greatest Espionage Story of the Cold War",
+    "status": "confirmed",
+    "title": "Шпион и предатель",
+    "isbn": "9785171326944",
+    "source": "АСТ / Corpus",
+    "url": "https://ast.ru/book/shpion-i-predatel-853267/",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 428606,
+    "original_title": "Catch and Kill: Lies, Spies, and a Conspiracy to Protect Predators",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "LiveLib",
+    "url": "https://www.livelib.ru/book/1003513428-catch-and-kill-lies-spies-and-a-conspiracy-to-protect-predators-ronan-ferrou",
+    "note": "Карточка англоязычной книги, русские публикации журналиста существуют отдельно. Целое русское издание не подтверждено."
+  },
+  {
+    "id": 437492,
+    "original_title": "Gender Queer: A Memoir",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Книжковий простір",
+    "url": "https://www.bookprostir.com.ua/books/henderkvir",
+    "note": "Обнаружена украинская «Гендерквір». Русское издание не подтверждено."
+  },
+  {
+    "id": 378477,
+    "original_title": "American Kingpin: The Epic Hunt for the Criminal Mastermind Behind the Silk Road",
+    "status": "confirmed",
+    "title": "Киберпреступник №1. История создателя подпольной сетевой империи",
+    "isbn": "9785699978847",
+    "source": "Эксмо",
+    "url": "https://eksmo.ru/book/amerikanskiy-narkobaron-ITD864120/",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 693,
+    "original_title": "Maus II: A Survivor's Tale: And Here My Troubles Began",
+    "status": "confirmed",
+    "title": "Маус II. И тут начались мои неприятности",
+    "isbn": "9785170802500",
+    "source": "АСТ / Corpus и библиография FantLab",
+    "url": "https://fantlab.ru/edition111723",
+    "note": "Вторая часть полного русского тома «Маус. Рассказ выжившего». ISBN общий с первой частью. Страница издательства https://ast.ru/book/maus-130069/"
+  },
+  {
+    "id": 434475,
+    "original_title": "Red Notice: A True Story of High Finance, Murder, and One Man’s Fight for Justice",
+    "status": "confirmed",
+    "title": "Красный циркуляр",
+    "isbn": "9789662449495",
+    "source": "Лаурус, официальная русская книга на сайте автора",
+    "url": "https://www.billbrowder.com/wp-content/uploads/2021/11/Browder_Red-Notice_RU_FINAL.pdf",
+    "note": "Русское издание украинского издателя. Язык проверен по титульному листу."
+  },
+  {
+    "id": 69612,
+    "original_title": "The Indifferent Stars Above: The Harrowing Saga of a Donner Party Bride",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Libby / HarperCollins",
+    "url": "https://share.libbyapp.com/title/239950",
+    "note": "Найдена английская книга об экспедиции Доннера. Русское издание именно этой работы не подтверждено."
+  },
+  {
+    "id": 434569,
+    "original_title": "The White Album",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "FantLab, библиография автора",
+    "url": "https://fantlab.ru/autor22549/alleditions",
+    "note": "Найдены другие русские книги Дидион и английское издание The White Album. Полный русский сборник не подтвержден."
+  },
+  {
+    "id": 248206,
+    "original_title": "The River of Doubt: Theodore Roosevelt's Darkest Journey",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "Сайт Кэндис Миллард",
+    "url": "https://www.candicemillard.com/riverofdoubt",
+    "note": "Английское издание и переведенное описание. Выходные данные русского издания не установлены."
+  },
+  {
+    "id": 438826,
+    "original_title": "American Predator",
+    "status": "confirmed",
+    "title": "Американский хищник",
+    "isbn": "9785171334864",
+    "source": "АСТ",
+    "url": "https://ast.ru/book/amerikanskiy-khishchnik-854235/",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 69543,
+    "original_title": "I'm a Stranger Here Myself: Notes on Returning to America After Twenty Years Away",
+    "status": "confirmed",
+    "title": "Страна Дяди Сэма. Привет, Америка!",
+    "isbn": "9785699340200",
+    "source": "Мидгард / Эксмо; Books.ru",
+    "url": "https://www.books.ru/books/strana-dyadi-sema-privet-amerika-651111/",
+    "note": "Британское название оригинала Notes from a Big Country, американское I’m a Stranger Here Myself. Сборник колонок о возвращении в США."
+  },
+  {
+    "id": 427620,
+    "original_title": "How to Fail at Almost Everything and Still Win Big: Kind of the Story of My Life",
+    "status": "confirmed",
+    "title": "Теория везения. Практическое пособие по повышению вашей удачливости",
+    "isbn": "9785699944668",
+    "source": "РГБ",
+    "url": "https://search.rsl.ru/ru/record/01009497901",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 431372,
+    "original_title": "The Invention of Nature: Alexander von Humboldt's New World",
+    "status": "confirmed",
+    "title": "Открытие природы. Путешествия Александра фон Гумбольдта",
+    "isbn": "9785389135338",
+    "source": "Издательские выходные данные / Book24",
+    "url": "https://ndc.book24.ru/pim/products/images/30/45/018f5cc3-dd77-7282-a79f-170187263045.pdf",
+    "note": "Карточка русского издания с автором и ISBN."
+  },
+  {
+    "id": 126169,
+    "original_title": "Desert Solitaire: A Season in the Wilderness",
+    "status": "unconfirmed",
+    "title": null,
+    "isbn": null,
+    "source": "LiveLib",
+    "url": "https://www.livelib.ru/book/1002036121-desert-solitaire-ebbi-edvard",
+    "note": "Указан ISBN английского издания. Русский обзор с переводом заглавия не подтверждает выпуск русской книги."
+  },
+  {
+    "id": 380944,
+    "original_title": "Medium Raw: A Bloody Valentine to the World of Food and the People Who Cook",
+    "status": "confirmed",
+    "title": "Мясо с кровью",
+    "isbn": "9785271434617",
+    "source": "Corpus",
+    "url": "https://www.corpus.ru/products/jentoni-burden-mjaso-krovju.htm",
+    "note": "Другая книга Бурдена. Оригинал Medium Raw, не Kitchen Confidential."
+  },
+  {
+    "id": 432798,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "books.yandex.ru",
+    "url": "https://books.yandex.ru/books/D37vqFOe/read-online",
+    "note": "У российского перевода «Якудза: преступный мир Японии» в выходных данных указан Tokyo Private Eye, другая книга того же автора.",
+    "original_title": "Tokyo Vice: An American Reporter on the Police Beat in Japan"
+  },
+  {
+    "id": 427684,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "makeright.ru",
+    "url": "https://makeright.ru/library/billion-dollar-whale-book-sprint/",
+    "note": "Найден русскоязычный спринт MakeRight. Сервис указывает, что оригинал на момент подготовки спринта по-русски не издавался.",
+    "original_title": "Billion Dollar Whale: The Man Who Fooled Wall Street, Hollywood, and the World"
+  },
+  {
+    "id": 111342,
+    "status": "confirmed",
+    "title": "Изверг. Когда правда страшнее смерти",
+    "isbn": "9785042058097",
+    "source": "Бомбора",
+    "url": "https://bombora.ru/book/95862/",
+    "note": "Бомбора указывает русский заголовок, автора и ISBN.",
+    "original_title": "The Adversary: A True Story of Monstrous Deception"
+  },
+  {
+    "id": 26153,
+    "status": "confirmed",
+    "title": "Футбольная горячка",
+    "isbn": "5941451474",
+    "source": "Фантлаб",
+    "url": "https://fantlab.ru/edition178706",
+    "note": "Иностранка, 2003, перевод А. Соколова. Каталог приводит русский ISBN.",
+    "original_title": "Fever Pitch"
+  },
+  {
+    "id": 1080292,
+    "status": "confirmed",
+    "title": "Переживание чувств. О силе грусти и внутренней свободе",
+    "isbn": "9785001958925",
+    "source": "Литрес / МИФ",
+    "url": "https://www.litres.ru/book/suzan-keyn/perezhivanie-chuvstv-o-sile-grusti-i-vnutrenney-svobode-68821818/",
+    "note": "Русское издание МИФ и фрагмент перевода. ISBN относится к печатному изданию.",
+    "original_title": "Bittersweet: How Sorrow and Longing Make Us Whole"
+  },
+  {
+    "id": 436148,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.labirint.ru",
+    "url": "https://www.labirint.ru/books/966382/",
+    "note": "В российском магазине найден англоязычный выпуск. Совпадения по фразе «Рождённый бежать» включают другую книгу о беге.",
+    "original_title": "Born to Run"
+  },
+  {
+    "id": 480585,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "us.macmillan.com",
+    "url": "https://us.macmillan.com/books/9781250818690/unmasked/",
+    "note": "Найдено оригинальное издание расследования Пола Хоулза; перевод с выходными данными не найден.",
+    "original_title": "Unmasked: My Life Solving America's Cold Cases"
+  },
+  {
+    "id": 135564,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "boosty.to",
+    "url": "https://boosty.to/derevil/posts/ef2e6c9d-791d-438d-adb1-cb6969ca4edf?share=post_link",
+    "note": "Найдена русскоязычная запись о книге в блоге. Полный русский перевод и издательские выходные данные не установлены.",
+    "original_title": "The Blind Side"
+  },
+  {
+    "id": 348192,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.hachettebookgroup.com",
+    "url": "https://www.hachettebookgroup.com/titles/david-sedaris/theft-by-finding/9781478915775/?lens=little-brown",
+    "note": "Дневники 1977–2002 годов найдены в английском издании. Русские переводы других книг Седариса есть.",
+    "original_title": "Theft by Finding: Diaries"
+  },
+  {
+    "id": 83747,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.penguinrandomhouse.com",
+    "url": "https://www.penguinrandomhouse.com/books/312793/hunger-makes-me-a-modern-girl-by-carrie-brownstein/",
+    "note": "Найден оригинал мемуаров Кэрри Браунстин у издателя. Проверяемая запись русского издания не найдена.",
+    "original_title": "Hunger Makes Me a Modern Girl"
+  },
+  {
+    "id": 380557,
+    "status": "confirmed",
+    "title": "Гастрономическое путешествие по Франции",
+    "isbn": "9785699564781",
+    "source": "Эксмо",
+    "url": "https://eksmo.ru/book/gastronomicheskoe-puteshestvie-po-frantsii-ITD169028/",
+    "note": "Эксмо прямо указывает оригинал My life in France.",
+    "original_title": "My Life in France"
+  },
+  {
+    "id": 226904,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.penguinrandomhouse.com",
+    "url": "https://www.penguinrandomhouse.com/books/308408/just-my-type-by-simon-garfield/",
+    "note": "Поиск даёт оригинальную книгу о шрифтах и переводы на другие языки; русский издатель не установлен.",
+    "original_title": "Just My Type"
+  },
+  {
+    "id": 478757,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.elisabethtovabailey.net",
+    "url": "https://www.elisabethtovabailey.net/files/WildSnail_Chapters_watermark_2010.pdf",
+    "note": "Нашёлся английский текст у автора. Русскоязычная издательская или библиотечная запись не выявлена.",
+    "original_title": "The Sound of a Wild Snail Eating"
+  },
+  {
+    "id": 489179,
+    "status": "confirmed",
+    "title": "Красная книга. Liber Novus",
+    "isbn": "9785604840207",
+    "source": "Российская государственная библиотека",
+    "url": "https://search.rsl.ru/ru/record/01011143009",
+    "note": "РГБ указывает перевод А. Сюр, издателя, ISBN и экземпляр.",
+    "original_title": "The Red Book"
+  },
+  {
+    "id": 164178,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "sqn.pl",
+    "url": "https://sqn.pl/ksiazki/republika-piratow/",
+    "note": "В выдаче есть польский перевод. Русская библиографическая запись для книги Колина Вударда не найдена.",
+    "original_title": "The Republic of Pirates: Being the True and Surprising Story of the Caribbean Pirates and the Man Who Brought Them Down"
+  },
+  {
+    "id": 101813,
+    "status": "confirmed",
+    "title": "Удар по казино. Как обыграть казино",
+    "isbn": "5845908868",
+    "source": "Вильямс",
+    "url": "https://www.williamspublishing.com/cgi-bin/series.cgi?seria=m28",
+    "note": "В каталоге издателя Бен Мезрич, 432 страницы, 2006.",
+    "original_title": "Bringing Down the House"
+  },
+  {
+    "id": 69458,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "i-m-i.ru",
+    "url": "https://i-m-i.ru/sources/books/our-band-could-be-your-life",
+    "note": "Русскоязычный музыкальный каталог приводит название оригинала. Надёжной записи о переводе целой книги не найдено.",
+    "original_title": "Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991"
+  },
+  {
+    "id": 427638,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "booken.ru",
+    "url": "https://booken.ru/ru/popular/13067",
+    "note": "Есть русскоязычная аннотация к англоязычному заглавию. Выходные данные русского перевода не установлены.",
+    "original_title": "The Answer Is…: Reflections on My Life"
+  },
+  {
+    "id": 276205,
+    "status": "confirmed",
+    "title": "Джули & Джулия. Готовим счастье по рецепту",
+    "isbn": "9785386016913",
+    "source": "ЦБС им. Л. Н. Толстого",
+    "url": "https://cbstolstoy.ru/wp-content/uploads/2021/10/%D0%97%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0.pdf",
+    "note": "Библиотечный экземпляр. РИПОЛ классик, 2009, 383 страницы, перевод Ю. Змеевой.",
+    "original_title": "Julie and Julia: 365 Days, 524 Recipes, 1 Tiny Apartment Kitchen"
+  },
+  {
+    "id": 175,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "market.yandex.ru",
+    "url": "https://market.yandex.ru/card/cant-we-talk-about-something-more-pleasant-originalnaya-versiya-na-angliyskom-yazyke/5788421181",
+    "note": "В российском магазине явно указана оригинальная английская версия.",
+    "original_title": "Can't We Talk about Something More Pleasant?"
+  },
+  {
+    "id": 362844,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.penguinrandomhouse.com",
+    "url": "https://www.penguinrandomhouse.com/books/545427/broad-band-by-claire-l-evans/",
+    "note": "Проверены книга Клэр Эванс у издателя и результаты поиска российского издания. Русский издатель не установлен.",
+    "original_title": "Broad Band"
+  },
+  {
+    "id": 566851,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.logobook.ru",
+    "url": "https://www.logobook.ru/prod_show.php?object_uid=15723376",
+    "note": "Переведённая подпись «Время Диллы» сопровождает английский ISBN.",
+    "original_title": "Dilla Time: The Life and Afterlife of J Dilla, the Hip-Hop Producer Who Reinvented Rhythm"
+  },
+  {
+    "id": 440964,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "jessicasimpson.com",
+    "url": "https://jessicasimpson.com/products/book-create-cultivate-pop-up",
+    "note": "Официальная карточка Джессики Симпсон описывает английскую книгу. Русский издатель не установлен.",
+    "original_title": "Open Book"
+  },
+  {
+    "id": 365048,
+    "status": "community_translation",
+    "title": "",
+    "isbn": "",
+    "source": "www.sports.ru",
+    "url": "https://www.sports.ru/basketball/blogs/1445569.html",
+    "note": "Переводческий проект опубликовал собственный русский перевод. Издательское издание и ISBN не подтверждены.",
+    "original_title": "The Book of Basketball"
+  },
+  {
+    "id": 360826,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "m.helikon.bg",
+    "url": "https://m.helikon.bg/181288-%D0%9A%D1%80%D1%8A%D0%B2%2C-%D0%BA%D0%BE%D1%81%D1%82%D0%B8-%D0%B8-%D0%BC%D0%B0%D1%81%D0%BB%D0%BE.html",
+    "note": "Сходное название на кириллице принадлежит болгарскому переводу. «Кровавые кости» — книга другого автора.",
+    "original_title": "Blood, Bones, and Butter"
+  },
+  {
+    "id": 440427,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "openlibrary.org",
+    "url": "https://openlibrary.org/works/OL20869879W/Dolly_Parton_Songteller",
+    "note": "Обнаружена запись англоязычного издания. Подтверждения русского перевода текстов и воспоминаний не найдено.",
+    "original_title": "Dolly Parton, Songteller: My Life in Lyrics"
+  },
+  {
+    "id": 429500,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.penguinrandomhouse.com",
+    "url": "https://www.penguinrandomhouse.com/books/20949/heat-by-bill-buford/",
+    "note": "Найден оригинал Heat у издателя. Издание на русском для этих кулинарных мемуаров не установлено.",
+    "original_title": "Heat: An Amateur's Adventures as Kitchen Slave, Line Cook, Pasta-Maker, and Apprentice to a Dante-Quoting Butcher in Tuscany"
+  },
+  {
+    "id": 435638,
+    "status": "confirmed",
+    "title": "Похождения сценариста в Голливуде",
+    "isbn": "9785905712593",
+    "source": "Российская государственная библиотека искусств",
+    "url": "https://opac.liart.ru/record/307/52534c415c4249424c5c30303030363437363833",
+    "note": "РГБИ приводит московское издание 2024 года, 479 страниц и ISBN.",
+    "original_title": "Adventures in the Screen Trade"
+  },
+  {
+    "id": 837563,
+    "status": "confirmed",
+    "title": "Автобиография рок-музыканта",
+    "isbn": "9785990330313",
+    "source": "Лабиринт",
+    "url": "https://www.labirint.ru/books/337314/",
+    "note": "Книга с переводом Е. Жаровой. ISBN соответствует русскому выпуску.",
+    "original_title": "Clapton: The Autobiography"
+  },
+  {
+    "id": 436137,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.ubcpress.ca",
+    "url": "https://www.ubcpress.ca/go-ahead-in-the-rain",
+    "note": "Издательская карточка оригинала. Русскоязычное издание книги об A Tribe Called Quest не установлено.",
+    "original_title": "Go Ahead in the Rain: Notes to A Tribe Called Quest"
+  },
+  {
+    "id": 136712,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.moscowbooks.ru",
+    "url": "https://www.moscowbooks.ru/book/1223852/",
+    "note": "Найденная русская биография «Август. Первый император Рима» принадлежит Джорджу Бейкеру, не Энтони Эверитту.",
+    "original_title": "Augustus: The Life of Rome's First Emperor"
+  },
+  {
+    "id": 434784,
+    "status": "confirmed",
+    "title": "Вкус к жизни. Воспоминания о любви, Сицилии и поисках дома",
+    "isbn": "9785041216733",
+    "source": "Эксмо",
+    "url": "https://eksmo.ru/ebook/vkus-k-zhizni-vospominaniya-o-lyubvi-sitsilii-i-poiskakh-doma-ITDA42601/",
+    "note": "Русское издание мемуаров Темби Лок подтверждается издателем и библиотечным указателем.",
+    "original_title": "From Scratch"
+  },
+  {
+    "id": 448049,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "www.mann-ivanov-ferber.ru",
+    "url": "https://www.mann-ivanov-ferber.ru/catalog/product/kvest-dlya-tvorcheskogo-cheloveka/",
+    "note": "«Квест для творческого человека» написал Стефан Бухер. Русское издание Creative Quest Квестлава не установлено.",
+    "original_title": "Creative Quest"
+  },
+  {
+    "id": 225310,
+    "status": "unconfirmed",
+    "title": "",
+    "isbn": "",
+    "source": "search.rsl.ru",
+    "url": "https://search.rsl.ru/ru/record/01008693589",
+    "note": "По-русски издан Boy: Tales of Childhood. Выходные данные перевода расширенного More About Boy отдельно не найдены.",
+    "original_title": "More About Boy: Roald Dahl's Tales from Childhood"
+  }
+]

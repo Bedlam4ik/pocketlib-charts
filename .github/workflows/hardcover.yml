@@ -1,6 +1,11 @@
 name: Weekly Hardcover charts and catalogue
 on:
   workflow_dispatch:
+    inputs:
+      retry_missing:
+        description: Check unconfirmed editions before their next scheduled retry
+        type: boolean
+        default: false
   schedule:
     - cron: '11 8 * * 1'
 permissions:
@@ -14,6 +19,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Request one fresh pass for unconfirmed works
+        if: inputs.retry_missing
+        run: echo "FORCE_MISSING_SINCE=$(date +%s)" >> "$GITHUB_ENV"
       - name: Build Hardcover charts
         id: hardcover
         continue-on-error: true
@@ -33,6 +41,7 @@ jobs:
           MOOD_RESULT: ${{ steps.mood.outcome }}
         run: |
           files=(hardcover-month.json hardcover-year.json)
+          if [[ -f russian-editions.json.gz ]]; then files+=(russian-editions.json.gz); fi
           if [[ "$MOOD_RESULT" == success ]]; then
             files+=(hardcover-mood.json.gz mood-sync .mood-last-refresh)
           fi

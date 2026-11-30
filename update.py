@@ -1,5 +1,6 @@
 """Publish ordered Hardcover charts suitable for PocketLib."""
 from concurrent.futures import ThreadPoolExecutor
+from edition_archive import due, load_archive, mark, remember, save_archive
 from html import unescape
 from http.client import HTTPException
 from http.cookiejar import CookieJar
@@ -432,74 +433,91 @@ def short_title(title):
     return re.split(r":\s+|\s+[—–]\s+", title, maxsplit=1)[0].strip()
 
 
-def catalogue_fallback(book, numbers, authors):
+def litres_edition(book, numbers, authors):
     known = VERIFIED_LOCAL_TITLES.get(book["id"])
     base = short_title(book["title"])
     if not authors or not base:
         return None
     query = f"{known[0]} {known[1]}" if known else f"{base} {authors[0]}"
     host = "https://api.litres.ru"
-    try:
-        hits = catalogue_json(host, "/foundation/api/search", {"q": query, "types": "text_book", "limit": 5})
+    hits = catalogue_json(host, "/foundation/api/search", {"q": query, "types": "text_book", "limit": 5})
+    candidates = hits["payload"]["data"]
+    if not candidates and not known and len(base.split()) >= 2:
+        hits = catalogue_json(host, "/foundation/api/search", {"q": base, "types": "text_book", "limit": 5})
         candidates = hits["payload"]["data"]
-        if not candidates and not known and len(base.split()) >= 2:
-            hits = catalogue_json(host, "/foundation/api/search", {"q": base, "types": "text_book", "limit": 5})
-            candidates = hits["payload"]["data"]
-        for hit in candidates:
-            row = hit.get("instance") or {}
-            if row.get("language_code") != "ru" or not row.get("title") or row.get("is_draft"):
-                continue
-            data = catalogue_json(host, f"/foundation/api/arts/{int(row['id'])}")["payload"]["data"]
-            if data.get("language_code") != "ru":
-                continue
-            identifiers = isbn_keys(re.split(r"[,;]", data.get("isbn") or ""))
-            author_names = {author_key(p.get("full_name")) for p in data.get("persons", []) if p.get("role") == "author"}
-            if known:
-                verified = (known[2] in identifiers if known[2] else False) or (
-                    author_key(known[1]) in author_names and compact(data["title"]) == compact(known[0]))
-            else:
-                verified = bool(set(numbers).intersection(identifiers))
-                path = data.get("url") or ""
-                if not verified and re.fullmatch(r"/book/[\w-]+/[\w-]+/", path):
-                    sample = catalogue_html("https://www.litres.ru" + path + "chitat-onlayn/")
-                    article = re.search(r"<article\b[^>]*>(.*?)</article>", sample, re.I | re.S)
-                    if article:
-                        text = plain_description(article[1])
-                        # Look for the original title and author together in the sample's front matter.
-                        front = compact(text[:5000])
-                        name = compact(base)
-                        pos = front.find(name)
-                        verified = pos >= 0 and any(compact(a) in front[max(0,pos-220):pos+len(name)+220] for a in authors)
-            if verified:
-                return data["title"], identifiers, "Литрес", plain_description(data.get("html_annotation") or "")
+    for hit in candidates:
+        row = hit.get("instance") or {}
+        if row.get("language_code") != "ru" or not row.get("title") or row.get("is_draft"):
+            continue
+        data = catalogue_json(host, f"/foundation/api/arts/{int(row['id'])}")["payload"]["data"]
+        if data.get("language_code") != "ru":
+            continue
+        identifiers = isbn_keys(re.split(r"[,;]", data.get("isbn") or ""))
+        author_names = {author_key(p.get("full_name")) for p in data.get("persons", []) if p.get("role") == "author"}
+        if known:
+            verified = (known[2] in identifiers if known[2] else False) or (
+                author_key(known[1]) in author_names and compact(data["title"]) == compact(known[0]))
+        else:
+            verified = bool(set(numbers).intersection(identifiers))
+            path = data.get("url") or ""
+            if not verified and re.fullmatch(r"/book/[\w-]+/[\w-]+/", path):
+                sample = catalogue_html("https://www.litres.ru" + path + "chitat-onlayn/")
+                article = re.search(r"<article\b[^>]*>(.*?)</article>", sample, re.I | re.S)
+                if article:
+                    text = plain_description(article[1])
+                    # Look for the original title and author together in the sample's front matter.
+                    front = compact(text[:5000])
+                    name = compact(base)
+                    pos = front.find(name)
+                    verified = pos >= 0 and any(compact(a) in front[max(0,pos-220):pos+len(name)+220] for a in authors)
+        if verified:
+            return data["title"], identifiers, "Литрес", plain_description(data.get("html_annotation") or "")
+
+
+def eksmo_edition(book, authors):
+    base = short_title(book["title"])
+    page = catalogue_html("https://eksmo.ru/search/?" + urlencode({"q": base}))
+    paths = dict.fromkeys(re.findall(r'href="(/book/[\w-]+-ITD\d+/)"', page, re.I))
+    for path in list(paths)[:3]:
+        detail = catalogue_html("https://eksmo.ru" + path)
+        info = re.search(r"Название на языке оригинала\s*:?(.*?)(?:</p>|</dd>|</li>|</tr>|</div>\s*</div>)", detail, re.S | re.I)
+        if not info:
+            continue
+        original = compact(plain_description(info[1]))
+        if not original.startswith(compact(base)) or not any(compact(a) in original for a in authors):
+            continue
+        heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", detail, re.S | re.I)
+        isbn = re.search(r'\bISBN\s*:?(?:\s|<[^>]+>)*(97[89](?:[\s-]?\d){10})', detail, re.I)
+        if heading and isbn:
+            title = plain_description(heading[1])
+            if russian_text(title):
+                return title, isbn_keys([isbn[1]]), "Эксмо", None
+
+def cached_lookup(record, source, lookup, matched=bool):
+    if record is not None and not due(record, source):
+        return None
+    try:
+        result = lookup()
     except CATALOGUE_ERRORS:
-        pass
+        if record is not None:
+            mark(record, source, "error")
+        return None
+    if record is not None:
+        mark(record, source, "found" if matched(result) else "not_found")
+    return result
+
+
+def catalogue_fallback(book, numbers, authors, record=None):
+    found = cached_lookup(record, "litres", lambda: litres_edition(book, numbers, authors))
+    if found:
+        return found
+    known = VERIFIED_LOCAL_TITLES.get(book["id"])
     if known:
         return known[0], [known[2]] if known[2] else [], known[3], None
-    # Eksmo lists original titles in its edition metadata.
-    try:
-        page = catalogue_html("https://eksmo.ru/search/?" + urlencode({"q": base}))
-        paths = dict.fromkeys(re.findall(r'href="(/book/[\w-]+-ITD\d+/)"', page, re.I))
-        for path in list(paths)[:3]:
-            detail = catalogue_html("https://eksmo.ru" + path)
-            info = re.search(r"Название на языке оригинала\s*:?(.*?)(?:</p>|</dd>|</li>|</tr>|</div>\s*</div>)", detail, re.S | re.I)
-            if not info:
-                continue
-            original = compact(plain_description(info[1]))
-            if not original.startswith(compact(base)) or not any(compact(a) in original for a in authors):
-                continue
-            heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", detail, re.S | re.I)
-            isbn = re.search(r'\bISBN\s*:?(?:\s|<[^>]+>)*(97[89](?:[\s-]?\d){10})', detail, re.I)
-            if heading and isbn:
-                title = plain_description(heading[1])
-                if russian_text(title):
-                    return title, isbn_keys([isbn[1]]), "Эксмо", None
-    except CATALOGUE_ERRORS:
-        pass
-    return None
+    return cached_lookup(record, "eksmo", lambda: eksmo_edition(book, authors))
 
 
-def storygraph_edition(numbers, title, authors):
+def storygraph_edition(numbers, title, authors, *, raise_errors=False):
     host = "https://app.thestorygraph.com"
     session = build_opener(HTTPCookieProcessor(CookieJar()))
     def fetch(path, **headers):
@@ -587,20 +605,18 @@ def storygraph_edition(numbers, title, authors):
                     if edition:
                         return edition
     except CATALOGUE_ERRORS:
-        pass
+        if raise_errors:
+            raise
     return None
 
 
-def card(book, previous=None):
+def card(book, previous=None, record=None):
     authors = book_authors(book)
     original_isbns = isbn_keys(isbns(book.get("default_physical_edition")) +
                               isbns(book.get("default_ebook_edition")))
     corrected_edition = CORRECTED_EDITIONS.get(book["id"])
-    work = None
-    try:
-        work = find_fantlab_work(book, original_isbns, authors)
-    except CATALOGUE_ERRORS:
-        pass
+    work = cached_lookup(record, "fantlab", lambda: find_fantlab_work(book, original_isbns, authors),
+                         lambda work: bool(fantlab_russian_edition(work)))
     russian_editions = hardcover_russian_editions(book, work)
     edition = next(iter(russian_editions), None)
     description = book.get("description")
@@ -617,8 +633,13 @@ def card(book, previous=None):
         localized_title, isbn = corrected_edition
         localized_isbns = [isbn]
         status, edition_source = "russian_found", "Фантлаб"
+    if not localized_title and not corrected_edition and previous and previous.get("edition_status") == "russian_found":
+        localized_title = previous["title"]
+        localized_isbns = previous.get("russian_isbns") or []
+        localized_cover = previous.get("cover_url") if previous.get("russian_cover") else None
+        status, edition_source = "russian_found", previous.get("edition_source") or previous.get("fallback_source")
     if not localized_title:
-        storygraph = storygraph_edition(original_isbns, book["title"], authors)
+        storygraph = cached_lookup(record, "storygraph", lambda: storygraph_edition(original_isbns, book["title"], authors, raise_errors=True))
         if storygraph:
             localized_title, localized_isbns = storygraph
             status, edition_source = "russian_found", "The StoryGraph"
@@ -638,7 +659,8 @@ def card(book, previous=None):
         pass
     try:
         if not localized_title:
-            library, checked = open_library_russian_edition(original_isbns, book["title"], authors)
+            library, checked = cached_lookup(record, "open_library", lambda: open_library_russian_edition(
+                original_isbns, book["title"], authors), lambda result: bool(result[0])) or (None, False)
             if library:
                 localized_title, localized_isbns = library["title"], library["isbns"]
                 status, edition_source = "russian_found", "Open Library"
@@ -658,13 +680,13 @@ def card(book, previous=None):
         if not localized_isbns and compact(localized_title) == compact(previous.get("title")):
             localized_isbns = previous.get("russian_isbns") or []
         if not description_source and previous.get("description_language") == "ru":
-            description, description_source = previous.get("description"), previous.get("description_source")
+            description, description_source = previous.get("description"), previous.get("description_source") or previous.get("edition_source") or previous.get("fallback_source") or "Каталог"
             if description_source == "АСТ" and (description or "").rstrip().endswith(("...", "…")):
                 full_description, source = publisher_description(book["id"])
                 if full_description and len(full_description) > len(description):
                     description, description_source = full_description, source
     if not localized_title:
-        extra = catalogue_fallback(book, original_isbns, authors)
+        extra = catalogue_fallback(book, original_isbns, authors, record)
         if extra:
             localized_title, localized_isbns, edition_source, annotation = extra
             status = "russian_found"
@@ -707,7 +729,7 @@ def card(book, previous=None):
         if preferred_cover:
             alternatives.insert(0, f"https://fantlab.ru/images/editions/big/{preferred_cover}")
         alternatives.extend(fantlab_cover(row) for row in other_editions)
-        localized_cover = better_cover(previous_cover or localized_cover, [localized_cover, *alternatives])
+        localized_cover = previous_cover or better_cover(localized_cover, [localized_cover, *alternatives])
     if status == "unconfirmed":
         description = None
     translation = None
@@ -742,6 +764,42 @@ def card(book, previous=None):
     }
 
 
+def chart_card(book, record):
+    confirmed = record.get("edition_status") == "russian_found"
+    corrected = CORRECTED_EDITIONS.get(book["id"])
+    same = not corrected or compact(corrected[0]) == compact(record.get("title"))
+    if confirmed and same:
+        # Fill available Hardcover metadata from this week's work response without external requests.
+        edition = next((ed for ed in hardcover_russian_editions(book, None)
+                        if compact(ed.get("title")) == compact(record["title"])), {})
+        if not record.get("russian_isbns") and isbns(edition):
+            record["russian_isbns"] = isbns(edition)
+        if not record.get("russian_cover") and cover(edition):
+            record.update(cover_url=cover(edition), russian_cover=True)
+        if not record.get("description") and russian_text(book.get("description")):
+            record.update(description=book["description"], description_source="Hardcover", description_language="ru")
+        if (record.get("russian_cover") and record.get("description_language") == "ru") or not due(record, "metadata"):
+            return {
+                "id": book["id"], "url": "https://hardcover.app/books/" + book["slug"],
+                "original_title": book["title"], "authors": book_authors(book), "published": book.get("release_date"),
+                "rating": book.get("rating"), "rating_count": book.get("ratings_count"),
+                "isbns": isbn_keys(isbns(book.get("default_physical_edition")) + isbns(book.get("default_ebook_edition"))),
+                "cover_url": record.get("cover_url") or cover(book),
+                **{k: record.get(k) for k in ("title", "edition_status", "russian_edition_id", "russian_cover",
+                                               "description", "description_source", "description_language",
+                                               "edition_source_url", "translation_url", "translation_kind")},
+                "edition_source": record.get("edition_source") or record.get("fallback_source"),
+                "russian_isbns": record.get("russian_isbns") or [],
+            }
+    result = card(book, record, record)
+    if record.get("title") == result.get("title") and record.get("edition_source_url"):
+        result["edition_source_url"] = record["edition_source_url"]
+    if result["edition_status"] == "russian_found":
+        mark(record, "metadata", "found" if result["russian_cover"] and result.get("description_language") == "ru"
+             else "not_found")
+    return result
+
+
 def main():
     # Resolve the language identifier from Hardcover's own catalogue.
     lists = graphql('''{
@@ -766,14 +824,25 @@ def main():
            not books[book_id].get("slug") for book_id in ids):
         raise ValueError("Hardcover returned incomplete book records")
 
-    previous = {}
+    archive = load_archive()
+    already_archived = set(archive)
     for period in ("year", "month"):
         path = Path(f"hardcover-{period}.json")
         if path.exists():
             for row in json.loads(path.read_text(encoding="utf-8"))["books"]:
-                previous[row["id"]] = row
+                if row["id"] not in already_archived:
+                    remember(archive, row)
+
+    def build(book_id):
+        book = books[book_id]
+        record = archive.setdefault(book_id, {"id": book_id})
+        result = chart_card(book, record)
+        remember(archive, result)
+        return result
+
     with ThreadPoolExecutor(max_workers=4) as workers:
-        cards = dict(zip(ids, workers.map(card, (books[book_id] for book_id in ids), map(previous.get, ids))))
+        cards = dict(zip(ids, workers.map(build, ids)))
+    save_archive(archive)
 
     for period in ("month", "year"):
         data = {
@@ -783,9 +852,10 @@ def main():
             "books": [dict(cards[book_id], rank=rank)
                       for rank, book_id in enumerate(lists[period]["ids"], 1)],
         }
-        Path(f"hardcover-{period}.json").write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        path = Path(f"hardcover-{period}.json")
+        payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+        if not path.exists() or path.read_text(encoding="utf-8") != payload:
+            path.write_text(payload, encoding="utf-8")
 
 
 if __name__ == "__main__":
