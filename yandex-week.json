@@ -191,19 +191,19 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 90
+          "count": 91
         },
         {
           "label": "Не советую",
           "count": 6
         },
         {
-          "label": "До слез",
+          "label": "Познавательно",
           "count": 1
         }
       ],
       "reactions": {
-        "recommend": 90,
+        "recommend": 91,
         "do_not_recommend": 6
       }
     },
@@ -242,7 +242,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 15696
+          "count": 15697
         },
         {
           "label": "Не оторваться",
@@ -254,7 +254,7 @@
         }
       ],
       "reactions": {
-        "recommend": 15696
+        "recommend": 15697
       }
     }
   ]
