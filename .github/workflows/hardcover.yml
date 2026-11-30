@@ -38,10 +38,7 @@ jobs:
           if [[ -f hardcover-mood.json.gz ]]; then
             if [[ -f .mood-last-refresh ]]; then
               last=$(cat .mood-last-refresh)
-            else
-              # First run after introducing the weekly limit.
-              published=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_SHA&path=hardcover-mood.json.gz&per_page=1" --jq '.[0].commit.committer.date')
-              last=$(date -d "$published" +%s)
+            # Without a completed weekly refresh, initialise the edition index now.
             fi
           fi
           if (( $(date +%s) - last >= 7 * 86400 )); then echo "due=true" >> "$GITHUB_OUTPUT"; fi
