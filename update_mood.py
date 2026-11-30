@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from edition_archive import load_archive, remember, save_archive
 from mood_sync import publish_mood
 from update import (
-    cached_lookup, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
+    cached_lookup, retry_deferred_goodreads, restore_goodreads_pause, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
     fantlab_russian_edition, open_library_russian_edition, storygraph_edition,
     BOOKS, CORRECTED_EDITIONS, book_authors, compact, cover, graphql as hardcover_graphql,
     hardcover_russian_editions, isbn_keys, isbns, russian_text,
@@ -280,6 +280,7 @@ def main():
         batch = graphql(query, {"ids": ids[offset:offset + 50], "russian": tags["languages"][0]["id"]})
         books.extend(batch["books"])
     archive = load_archive()
+    restore_goodreads_pause(archive)
     previous = {}
     for period in ("year", "month"):
         path = Path(f"hardcover-{period}.json")
@@ -297,6 +298,7 @@ def main():
                 remember(archive, row)
     rows = list(cards(books, filters, archive))
     enrich_missing(rows, archive)
+    retry_deferred_goodreads(rows, archive)
     for row in rows:
         remember(archive, row)
     save_archive(archive)

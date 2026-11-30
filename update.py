@@ -1,6 +1,6 @@
 """Publish ordered Hardcover charts suitable for PocketLib."""
 from concurrent.futures import ThreadPoolExecutor
-from edition_archive import due, load_archive, mark, remember, save_archive
+from edition_archive import GoodreadsDeferred, due, load_archive, mark, remember, save_archive
 from html import unescape
 from http.client import HTTPException
 from http.cookiejar import CookieJar
@@ -522,6 +522,12 @@ def cached_lookup(record, source, lookup, matched=bool):
         return None
     try:
         result = lookup()
+    except GoodreadsDeferred:
+        if record is not None:
+            from publisher_search import goodreads_gate
+            mark(record, source, "deferred")
+            record["checks"][source]["retry_after"] = time.time() + max(0, goodreads_gate.until - time.monotonic())
+        return None
     except CATALOGUE_ERRORS as exc:
         if record is not None:
             mark(record, source, "error")
@@ -537,6 +543,34 @@ def cached_lookup(record, source, lookup, matched=bool):
     if record is not None:
         mark(record, source, "found" if matched(result) else "not_found")
     return result
+
+
+def restore_goodreads_pause(archive):
+    from publisher_search import goodreads_gate
+    delays = [r.get("checks", {}).get("goodreads_editions", {}).get("retry_after", 0)
+              for r in archive.values()]
+    if any(delays):
+        goodreads_gate.until = time.monotonic() + max(0, max(delays) - time.time())
+
+
+def retry_deferred_goodreads(rows, archive, wait=True):
+    from publisher_search import goodreads_edition, goodreads_gate
+    pending = [row for row in rows if row.get("edition_status") != "russian_found"
+               and archive[row["id"]].get("edition_status") != "russian_found"
+               and archive[row["id"]].get("checks", {}).get("goodreads_editions", {}).get("status") == "deferred"]
+    if pending and wait:
+        time.sleep(max(0, goodreads_gate.until - time.monotonic()))
+    for row in pending:
+        if goodreads_gate.until > time.monotonic():
+            break
+        record = archive[row["id"]]
+        result = cached_lookup(record, "goodreads_editions",
+                               lambda: goodreads_edition(row.get("isbns") or [], row.get("authors") or []))
+        if result:
+            title, numbers, url = result
+            row.update(title=title, russian_isbns=numbers, edition_status="russian_found",
+                       edition_source="Goodreads", fallback_source="Goodreads", edition_source_url=url)
+            remember(archive, row)
 
 
 def catalogue_fallback(book, numbers, authors, record=None):
@@ -884,6 +918,7 @@ def main():
         raise ValueError("Hardcover returned incomplete book records")
 
     archive = load_archive()
+    restore_goodreads_pause(archive)
     already_archived = set(archive)
     for period in ("year", "month"):
         path = Path(f"hardcover-{period}.json")
@@ -901,6 +936,7 @@ def main():
 
     with ThreadPoolExecutor(max_workers=4) as workers:
         cards = dict(zip(ids, workers.map(build, ids)))
+    retry_deferred_goodreads(cards.values(), archive)
     save_archive(archive)
 
     for period in ("month", "year"):

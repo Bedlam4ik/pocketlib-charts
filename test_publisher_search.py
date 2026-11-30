@@ -6,6 +6,50 @@ from update import fantlab_russian_edition
 
 
 class PublisherSearchTest(unittest.TestCase):
+    def test_goodreads_challenge_and_single_recovery_probe(self):
+        from publisher_search import GoodreadsGate, GoodreadsDeferred, goodreads_get
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+        import requests
+        page = requests.Response()
+        page.status_code = 202
+        page.headers["x-amzn-waf-action"] = "challenge"
+        gate = GoodreadsGate(5)
+        entered, release = Event(), Event()
+        def probe():
+            entered.set()
+            return release.wait(2)
+        with patch("publisher_search.goodreads_gate", gate), patch("publisher_search.get", return_value=page) as http, \
+             patch("publisher_search.time.monotonic", return_value=20) as now:
+            with self.assertRaises(GoodreadsDeferred):
+                gate.run(lambda: goodreads_get("https://www.goodreads.com/search"))
+            with self.assertRaises(GoodreadsDeferred):
+                gate.run(self.fail)
+            self.assertEqual(http.call_count, 1)
+            now.return_value = 25
+            with ThreadPoolExecutor(1) as pool:
+                job = pool.submit(gate.run, probe)
+                self.assertTrue(entered.wait(2))
+                with self.assertRaises(GoodreadsDeferred):
+                    gate.run(self.fail)
+                release.set()
+                self.assertTrue(job.result())
+            self.assertEqual(gate.run(lambda: "recovered"), "recovered")
+            del page.headers["x-amzn-waf-action"]
+            self.assertIs(gate.run(lambda: goodreads_get("url")), page)
+
+    def test_recovery_only_rechecks_unconfirmed_deferred_rows(self):
+        from update import retry_deferred_goodreads
+        rows = [{"id": i, "edition_status": "russian_found" if i==2 else "unconfirmed",
+                 "isbns": [str(i)], "authors": ["Author"]} for i in range(4)]
+        archive = {i: {"checks": {"goodreads_editions": {"at": 1, "status": "not_found" if i==3 else "deferred"}}}
+                   for i in range(4)}
+        archive[1]["edition_status"] = "russian_found"
+        with patch("publisher_search.goodreads_edition", return_value=("Книга", [], "url")) as lookup:
+            retry_deferred_goodreads(rows, archive, wait=False)
+        lookup.assert_called_once_with(["0"], ["Author"])
+        self.assertEqual(rows[0]["edition_status"], "russian_found")
+
     def test_translated_name_accepts_both_orders_and_requires_library_evidence(self):
         from publisher_search import translated_author_edition, same_name
         from types import SimpleNamespace
@@ -63,7 +107,7 @@ class PublisherSearchTest(unittest.TestCase):
             gr = [({"details": {"isbn":"5941451474"}}, 12, "Author Name"),
                   ({"title":"Книга", "details":dict(metadata,language={"name":lang})}, work, "Author Name")]
             with patch("publisher_search.goodreads_book", side_effect=gr), \
-                 patch("publisher_search.get", return_value=SimpleNamespace(text=html)):
+                 patch("publisher_search.goodreads_get", return_value=SimpleNamespace(text=html)):
                 self.assertEqual(bool(goodreads_edition(["5941451474"], ["Author Name"])), expected)
 
     def test_ebook_author_and_original_are_independent(self):

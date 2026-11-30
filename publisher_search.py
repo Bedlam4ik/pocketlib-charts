@@ -3,12 +3,13 @@ import json
 import re
 import time
 from functools import lru_cache
-from threading import local
+from threading import Lock, get_ident, local
 from urllib.parse import urljoin, urlsplit
 from html import unescape
 
 import requests
 from bs4 import BeautifulSoup
+from edition_archive import GoodreadsDeferred
 
 UA = {"User-Agent": "PocketLib/1.0 (https://github.com/Bedlam4ik/pocketlib-charts)"}
 _sessions = local()
@@ -146,10 +147,66 @@ def goodreads_book(response):
     return book, work["legacyId"], author["name"]
 
 
+class GoodreadsChallenge(GoodreadsDeferred):
+    pass
+
+class GoodreadsGate:
+    def __init__(self, cooldown=300):
+        self.cooldown = cooldown
+        self.until = 0
+        self.lock = Lock()
+        self.probing = None
+
+    def run(self, lookup):
+        with self.lock:
+            if self.probing or time.monotonic() < self.until:
+                raise GoodreadsDeferred()
+            probe = bool(self.until)
+            deadline = self.until
+            if probe:
+                self.probing = get_ident()
+        try:
+            result = lookup()
+        except Exception as exc:
+            with self.lock:
+                if probe or isinstance(exc, GoodreadsChallenge):
+                    self.until = time.monotonic() + self.cooldown
+                if probe:
+                    self.probing = None
+            if probe and not isinstance(exc, GoodreadsDeferred):
+                raise GoodreadsDeferred() from exc
+            raise
+        if probe:
+            with self.lock:
+                if self.until == deadline:
+                    self.until = 0
+                self.probing = None
+        return result
+
+
+goodreads_gate = GoodreadsGate()
+
+
+def goodreads_get(url, **kwargs):
+    # An in-flight lookup must also stop before its next editions/detail request.
+    with goodreads_gate.lock:
+        if goodreads_gate.until and goodreads_gate.probing != get_ident():
+            raise GoodreadsDeferred()
+    response = get(url, **kwargs)
+    if response.status_code == 202 and response.headers.get("x-amzn-waf-action", "").lower() == "challenge":
+        raise GoodreadsChallenge()
+    return response
+
+
 def goodreads_edition(numbers, authors):
+    if numbers and authors:
+        return goodreads_gate.run(lambda: _goodreads_edition(numbers, authors))
+
+
+def _goodreads_edition(numbers, authors):
     host = "https://www.goodreads.com"
     for number in numbers[:3]:
-        original = goodreads_book(get(host + "/search", params={"q": number}))
+        original = goodreads_book(goodreads_get(host + "/search", params={"q": number}))
         if not original:
             continue
         book, work_id, author = original
@@ -159,7 +216,7 @@ def goodreads_edition(numbers, authors):
         if not any(same_name(author, name) for name in authors):
             if not authors or not any(same_name(author, n) for n in identities(book["title"], authors[0])[1]):
                 continue
-        page = get(f"{host}/work/editions/{int(work_id)}", params={"filter_by_language": "rus"})
+        page = goodreads_get(f"{host}/work/editions/{int(work_id)}", params={"filter_by_language": "rus"})
         listing = soup(page.text)
         if not listing.select_one('select[name="filter_by_language"]'):
             raise ValueError("Goodreads missing editions list")
@@ -174,7 +231,7 @@ def goodreads_edition(numbers, authors):
             path = urlsplit(link["href"]).path
             if not re.match(r"^/book/show/\d+", path):
                 continue
-            edition = goodreads_book(get(host + path))
+            edition = goodreads_book(goodreads_get(host + path))
             if not edition:
                 continue
             local, local_work, _ = edition

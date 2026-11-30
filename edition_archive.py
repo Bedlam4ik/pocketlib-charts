@@ -73,8 +73,14 @@ def remember(archive, row):
             record["description_source"] = row["description_source"]
 
 
+class GoodreadsDeferred(Exception):
+    """A Goodreads check should resume after the source becomes available."""
+
+
 def due(record, source):
     check = record.get("checks", {}).get(source)
+    if check and check["status"] == "deferred":
+        return record.get("edition_status") != "russian_found"
     last_checked = check["at"] if check else record.get("fallback_checked", 0)
     force_since = int(os.getenv("FORCE_MISSING_SINCE") or 0)
     if source != "metadata" and record.get("edition_status") != "russian_found" and last_checked < force_since:
