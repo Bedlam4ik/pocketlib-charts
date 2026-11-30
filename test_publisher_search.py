@@ -6,6 +6,69 @@ from update import fantlab_russian_edition
 
 
 class PublisherSearchTest(unittest.TestCase):
+    def test_rsl_card_reused_by_url_and_isbn(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from publisher_search import card_html, isbn_records
+        page = '<td itemprop="name">Book</td><td itemprop="isbn">ISBN 5-94145-147-4</td><table id="marc-rec"><tr><td>245</td></tr></table>'
+        url = "https://search.rsl.ru/ru/record/123"
+        with TemporaryDirectory() as folder, patch("publisher_search.RSL_CACHE", Path(folder)/"cache.db"), patch("publisher_search.get", return_value=SimpleNamespace(text=page)) as http:
+            self.assertEqual(card_html("rsl", url), card_html("rsl", url))
+            with patch("publisher_search.results", side_effect=AssertionError):
+                self.assertEqual(next(isbn_records("5941451474", [])), url)
+            http.assert_called_once_with(url)
+
+    def test_quick_publisher_matches_before_deep_search(self):
+        from update import catalogue_fallback
+        attempted = []
+        def find(site, title, author, *, stage, isbns):
+            attempted.append((stage, site))
+            if site == "corpus" and stage == "title":
+                return "Title", "5941451474", "title", "https://www.corpus.ru/example"
+        book = {"id": -5, "title": "Work"}
+        with patch("update.litres_edition"), patch("publisher_search.goodreads_edition"), patch("publisher_search.azbooka_edition"), patch("publisher_search.discover", side_effect=find), patch("update.cached_lookup", side_effect=lambda r,k,fn: fn() if k.endswith("_search") else None):
+            self.assertIsNotNone(catalogue_fallback(book, [], ["First Last"]))
+        self.assertEqual(attempted, [("title", site) for site in ("eksmo", "rsl", "ast", "corpus")])
+
+    def test_series_alternate_and_volume_number(self):
+        page = """<td itemprop="name">Серия. Второй том = Второй том</td><td itemprop="author">Автор Книги</td>
+        <td itemprop="isbn">ISBN 5-94145-147-4</td><td itemprop="inLanguage">Русский</td>
+        <table id="marc-rec"><tr><td>246</td><td>$a Второй том</td></tr>
+        <tr><td>490</td><td>$a Серия</td></tr><tr><td>534</td><td>$t Series. Second story</td></tr></table>"""
+        self.assertIsNone(detail("rsl", page, ["Серия", "Series"], ["Автор Книги"]))
+        self.assertTrue(detail("rsl", page, ["Series. Second story"], ["Автор Книги"]))
+        numbered = page.replace("</table>", "<tr><td>245</td><td>$n Т. 2</td></tr></table>")
+        self.assertIsNone(detail("rsl", numbered, ["Series. Second story", "Book 1"], ["Автор Книги"]))
+        self.assertTrue(detail("rsl", numbered, ["Series. Second story", "Book 2"], ["Автор Книги"]))
+
+    def test_author_search_forms(self):
+        from publisher_search import author_queries
+        self.assertEqual(author_queries("Senor  Dan; Singer"), ["Dan Senor"])
+        self.assertEqual(author_queries("William Strunk Jr."), ["William Strunk Jr.", "William Strunk"])
+        self.assertEqual(author_queries("Hope Nicholson"), ["Hope Nicholson"])
+
+    def test_network_retry_is_bounded_and_keeps_source_status(self):
+        from unittest.mock import Mock
+        from requests import ReadTimeout, HTTPError, Response
+        from update import cached_lookup
+        forbidden = Response()
+        forbidden.status_code = 403
+        for outcomes, calls, status in (
+            ([ReadTimeout(), "match"], 2, "found"),
+            ([ReadTimeout(), ReadTimeout()], 2, "error"),
+            ([HTTPError(response=forbidden)], 1, "error"),
+            ([None], 1, "not_found"),
+        ):
+            record = {}
+            lookup = Mock(side_effect=outcomes)
+            with patch("update.time.sleep") as sleep:
+                cached_lookup(record, "test_source", lookup)
+                cached_lookup(record, "test_source", lookup)
+            self.assertEqual(lookup.call_count, calls)
+            self.assertEqual(sleep.call_count, calls - 1)
+            self.assertEqual(record["checks"]["test_source"]["status"], status)
+
     def test_goodreads_challenge_and_single_recovery_probe(self):
         from publisher_search import GoodreadsGate, GoodreadsDeferred, goodreads_get
         from concurrent.futures import ThreadPoolExecutor
@@ -62,7 +125,9 @@ class PublisherSearchTest(unittest.TestCase):
             self.assertTrue(same_name(author, "Petrova, Anna"))
             for ref, expected in [(library, True), (library.replace("Анна", "Алла"), False),
                                   (library.replace("eng", "ger"), False)]:
-                with patch("publisher_search.russian_query", side_effect=["Анна Петрова", "Ночной поезд"]), \
+                with patch("publisher_search.card_html", return_value=ref), \
+                     patch("publisher_search.isbn_records", return_value=["rsl"]), \
+                     patch("publisher_search.russian_query", side_effect=["Анна Петрова", "Ночной поезд"]), \
                      patch("publisher_search.results", side_effect=lambda site, *a, **kw: [site]), \
                      patch("publisher_search.get", side_effect=lambda site: SimpleNamespace(text=publisher if site=="ast" else ref)):
                     self.assertEqual(bool(translated_author_edition("ast", "Night Train", author, [], [author])), expected)

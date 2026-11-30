@@ -1,5 +1,10 @@
 """Discover Russian text editions from independent work and author metadata."""
 import json
+import sqlite3
+import zlib
+from pathlib import Path
+from contextlib import closing
+from itertools import islice
 import re
 import time
 from functools import lru_cache
@@ -34,7 +39,8 @@ def request(method, url, **kwargs):
     # POST here is the library's read-only search form.
     for attempt in range(2):
         try:
-            response = session().request(method, url, timeout=(5, 12), **kwargs)
+            timeout = (10, 25) if urlsplit(url).hostname == "search.rsl.ru" else (5, 12)
+            response = session().request(method, url, timeout=timeout, **kwargs)
         except (requests.Timeout, requests.ConnectionError):
             if attempt:
                 raise
@@ -70,6 +76,21 @@ def norm(s):
 
 def same_name(a, b):
     return sorted(norm(a).split()) == sorted(norm(b).split()) and len(norm(a).split()) >= 2
+
+
+def author_queries(credit):
+    variants = []
+    for name in credit.split(";"):
+        name = name.strip()
+        # Catalogue exports use comma or a doubled space for inverted credits.
+        parts = re.split(r",\s*|\s{2,}", name, maxsplit=1)
+        if len(parts) == 2 and not re.fullmatch(r"(?:Jr|Sr)\.?", parts[1], re.I):
+            name = " ".join(reversed(parts))
+        if len(norm(name).split()) < 2:
+            continue
+        variants.append(name)
+        variants.append(re.sub(r",?\s+(?:Jr|Sr)\.?$", "", name, flags=re.I))
+    return list(dict.fromkeys(variants))
 
 
 @lru_cache(maxsize=512)
@@ -109,8 +130,8 @@ def translated_author_edition(site, title, author, titles, names):
             if not candidate:
                 continue
             name, isbn, _ = candidate
-            for record in results("rsl", "isbn:" + isbn, credits):
-                html = get(record).text
+            for record in isbn_records(isbn, credits):
+                html = card_html("rsl", record)
                 confirmed = detail("rsl", html, [local_title], credits)
                 if confirmed and confirmed[1] == isbn:
                     doc = soup(html)
@@ -329,7 +350,7 @@ def links(site, html, names=(), author_page=False):
     for a in doc.select("a[href]" if author_page else selector):
         if site == "eksmo" and names:
             card = a.find_parent(class_="books__item")
-            credit = card.select_one(".book__author")
+            credit = card.select_one(".book__author") if card else None
             if credit and not any(same_name(text(credit), n) for n in names):
                 continue
         u = urlsplit(urljoin(host, a["href"]))
@@ -401,6 +422,53 @@ def marc(doc, tags, fields):
     return out
 
 
+RSL_CACHE = Path(".rsl-cache/cards.sqlite3")
+
+
+def card_db():
+    RSL_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(RSL_CACHE, timeout=30)
+    db.execute("CREATE TABLE IF NOT EXISTS cards (url TEXT PRIMARY KEY, html BLOB NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS identifiers (isbn TEXT, url TEXT, PRIMARY KEY(isbn,url))")
+    return db
+
+
+def card_html(site, url):
+    if site != "rsl":
+        return get(url).text
+    with closing(card_db()) as db:
+        row = db.execute("SELECT html FROM cards WHERE url=?", (url,)).fetchone()
+    if row:
+        return zlib.decompress(row[0]).decode("utf8")
+    html = get(url).text
+    doc = soup(html)
+    marc_record = doc.select_one("#marc-rec")
+    name = doc.select_one('td[itemprop="name"]')
+    if not marc_record or not name:
+        return html
+    fields = doc.select("td[itemprop]")
+    compact = "".join(str(node) for node in [*fields, marc_record])
+    identifiers = [text(field) for field in doc.select('td[itemprop="isbn"]')]
+    with closing(card_db()) as db, db:
+        db.execute("INSERT OR IGNORE INTO cards VALUES (?,?)",
+                   (url, zlib.compress(compact.encode("utf8"))))
+        for field in identifiers:
+            for token in re.findall(r"(?:97[89](?:[- ]?\d){10}|\d(?:[- ]?\d){8}[- ]?[0-9X])(?![0-9X])", field):
+                isbn = re.sub(r"[- ]", "", token)
+                if valid_isbn(isbn):
+                    db.execute("INSERT OR IGNORE INTO identifiers VALUES (?,?)", (isbn,url))
+    return compact
+
+
+def isbn_records(isbn, names):
+    with closing(card_db()) as db:
+        saved = [r[0] for r in db.execute("SELECT url FROM identifiers WHERE isbn=?", (isbn,))]
+    yield from saved
+    for url in results("rsl", "isbn:" + isbn, names):
+        if url not in saved:
+            yield url
+
+
 def detail(site, html, titles, names, possible_isbns=None):
     doc = soup(html)
     heading = doc.select_one("h1")
@@ -435,13 +503,26 @@ def detail(site, html, titles, names, possible_isbns=None):
         return
     allowed = {norm(t) for t in titles}
     originals = [s for s in originals if s]
-    local = norm(base(title)) in allowed and bool(re.search("[а-яА-ЯёЁ]", title))
+    local = norm(title) in allowed and bool(re.search("[а-яА-ЯёЁ]", title))
     if site == "rsl" and not local:
         # MARC 245 may append the parallel title to the translated main title.
         head, sep, suffix = title.rpartition(". ")
-        local = bool(sep and re.search("[а-яА-ЯёЁ]", head) and norm(head) in allowed
+        local = bool(sep and re.search("[A-Za-z]", suffix) and re.search("[а-яА-ЯёЁ]", head) and norm(head) in allowed
                      and norm(suffix) in {norm(s) for s in originals})
-    original = any(norm(base(s)) in allowed or norm(s) in allowed for s in originals)
+    original = any(norm(s) in allowed for s in originals)
+    if site == "rsl":
+        # A series title or alternate title (246) cannot overrule a different
+        # part named in the original-edition record (534/765).
+        volume_numbers = set(re.findall(r"(?:\b(?:vol(?:ume)?|book|part|том|книга|часть)\.?\s*|#)(\d+)\b",
+                                        " ".join(titles), re.I))
+        for number in marc(doc, {"245"}, {"n"}):
+            numbers = set(re.findall(r"\b\d+\b", number))
+            if numbers and numbers.isdisjoint(volume_numbers):
+                return
+        for full in marc(doc, {"534", "765"}, {"t"}):
+            if norm(full) not in allowed and any(norm(full).startswith(t + " ") for t in allowed if t):
+                if marc(doc, {"490", "830"}, {"a"}) or marc(doc, {"245"}, {"n", "p"}):
+                    return
     if site == "rsl" and not original:
         # Some MARC records omit the parallel title but preserve both parts of
         # an eponymous autobiography plus the language of the translated text.
@@ -487,8 +568,14 @@ def detail(site, html, titles, names, possible_isbns=None):
     return title, isbn, "title"
 
 
-def discover(site, title, author):
+def discover(site, title, author, *, stage="both", isbns=()):
     error = None
+    if not author.strip():
+        return
+    variants = author_queries(author)
+    if not variants:
+        variants = [author]
+    author = variants[0]
     try:
         titles, names = identities(title,author)
     except (requests.RequestException, ValueError, KeyError) as exc:
@@ -496,23 +583,36 @@ def discover(site, title, author):
         titles, names = [title], [author]
         if title.count(":") < 2:
             titles.append(base(title))
+    names = list(dict.fromkeys([*names, *variants]))
     ru_name = next((n for n in names if re.search("[а-яА-Я]",n)),author)
     local = next((t for t in titles if re.search("[а-яА-Я]",t)),None)
     alternates = [t for t in titles if t not in (title, base(title), local)]
-    queries = [local or base(title), ru_name, *alternates[:1]]
+    queries = [local or base(title), *alternates[:1]]
     if site == "rsl":
         def with_author(value):
             return '"' + value.replace('"', '') + '" ' + ru_name
-        queries = [with_author(local or base(title)), ru_name]
+        queries = [with_author(local or base(title))]
         if local:
             queries.insert(0, f"title:({norm(local)}) AND author:({norm(ru_name)})")
         queries.extend(with_author(a) for a in alternates[:1])
+    extra_authors = [n for n in variants if n != ru_name]
+    # Search by surname as well when the credited form yields no candidates.
+    surname = re.sub(r",?\s+(?:Jr|Sr)\.?$", "", author, flags=re.I).split()[-1]
+    extra_authors.append(surname)
+    author_terms = [ru_name, *extra_authors]
+    title_terms = [*queries]
+    if site == "rsl":
+        title_terms[:0] = ["isbn:" + n for n in dict.fromkeys(isbns) if valid_isbn(n)][:1]
+    queries = ([(q, False) for q in title_terms] if stage != "author" else [])
+    if stage != "title":
+        queries.extend((q, True) for q in author_terms)
     seen = set()
     possible_isbns = []
-    for q in dict.fromkeys(queries):
-        candidates = iter(results(site, q, names, by_author=(q == ru_name)))
+    for q, by_author in dict.fromkeys(queries):
+        candidates = (isbn_records(q[5:], names) if site == "rsl" and q.startswith("isbn:")
+                      else iter(results(site, q, names, by_author=by_author)))
         checked = 0
-        while checked < (20 if q == ru_name else 5):
+        while checked < (20 if by_author else 5):
             try:
                 url = next(candidates)
             except StopIteration:
@@ -525,7 +625,7 @@ def discover(site, title, author):
             checked += 1
             seen.add(url)
             try:
-                result = detail(site, get(url).text, titles, names, possible_isbns)
+                result = detail(site, card_html(site, url), titles, names, possible_isbns)
             except (requests.RequestException,ValueError) as exc:
                 if isinstance(exc, requests.HTTPError) and exc.response.status_code in (404, 410):
                     continue
@@ -536,13 +636,13 @@ def discover(site, title, author):
     # A publisher may omit the original title. MARC 534 can identify it by this edition's ISBN.
     for isbn in list(dict.fromkeys(possible_isbns))[:2]:
         try:
-            for url in list(results("rsl", "isbn:" + isbn, names))[:2]:
-                result = detail("rsl", get(url).text, titles, names)
+            for url in islice(isbn_records(isbn, names), 2):
+                result = detail("rsl", card_html("rsl", url), titles, names)
                 if result and result[1] == isbn:
                     return (*result, url)
         except (requests.RequestException, ValueError, KeyError) as exc:
             error = exc
-    if site == "ast":
+    if site == "ast" and stage != "title":
         result = translated_author_edition(site, title, author, titles, names)
         if result:
             return result

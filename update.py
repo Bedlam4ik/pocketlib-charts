@@ -8,6 +8,7 @@ import json
 import re
 import os
 import sys
+import socket
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -517,32 +518,62 @@ def litres_edition(book, numbers, authors):
         raise error
 
 
+def lookup_with_network_retry(lookup):
+    """Give a failed source check one recovery attempt; its normal cache policy then applies."""
+    try:
+        return lookup()
+    except OSError as error:
+        from requests.exceptions import ConnectionError as RequestConnectionError, SSLError, Timeout
+        cause = error.__cause__ or error
+        reason = getattr(cause, "reason", cause)
+        response = getattr(cause, "response", None)
+        status = getattr(response, "status_code", None) or getattr(cause, "code", None)
+        if status is not None:
+            if status not in (408, 500, 502, 503, 504):
+                raise
+            headers = response.headers if response is not None else getattr(cause, "headers", None)
+            if headers and headers.get("Retry-After"):
+                raise  # Leave a server-requested cooldown to a later scheduled check.
+        elif isinstance(reason, SSLError) or not isinstance(reason, (
+            TimeoutError, ConnectionError, Timeout, RequestConnectionError, socket.gaierror
+        )):
+            raise
+        time.sleep(10)
+    return lookup()
+
+
 def cached_lookup(record, source, lookup, matched=bool):
     if record is not None and not due(record, source):
         return None
+    started = time.monotonic()
     try:
-        result = lookup()
-    except GoodreadsDeferred:
+        try:
+            result = lookup_with_network_retry(lookup)
+        except GoodreadsDeferred:
+            if record is not None:
+                from publisher_search import goodreads_gate
+                mark(record, source, "deferred")
+                record["checks"][source]["retry_after"] = time.time() + max(0, goodreads_gate.until - time.monotonic())
+            return None
+        except CATALOGUE_ERRORS as exc:
+            if record is not None:
+                mark(record, source, "error")
+                cause = exc.__cause__ or exc
+                reason = getattr(cause, "reason", cause)
+                request_url = getattr(getattr(cause, "request", None), "url", "") or getattr(cause, "url", "")
+                record["checks"][source]["detail"] = {
+                    "type": type(reason).__name__, "message": str(reason)[:250],
+                    "host": urlparse(request_url).hostname,
+                    "http": getattr(getattr(cause, "response", None), "status_code", None) or getattr(cause, "code", None),
+                }
+            return None
         if record is not None:
-            from publisher_search import goodreads_gate
-            mark(record, source, "deferred")
-            record["checks"][source]["retry_after"] = time.time() + max(0, goodreads_gate.until - time.monotonic())
-        return None
-    except CATALOGUE_ERRORS as exc:
-        if record is not None:
-            mark(record, source, "error")
-            cause = exc.__cause__ or exc
-            reason = getattr(cause, "reason", cause)
-            request_url = getattr(getattr(cause, "request", None), "url", "") or getattr(cause, "url", "")
-            record["checks"][source]["detail"] = {
-                "type": type(reason).__name__, "message": str(reason)[:250],
-                "host": urlparse(request_url).hostname,
-                "http": getattr(getattr(cause, "response", None), "status_code", None) or getattr(cause, "code", None),
-            }
-        return None
-    if record is not None:
-        mark(record, source, "found" if matched(result) else "not_found")
-    return result
+            mark(record, source, "found" if matched(result) else "not_found")
+        return result
+    finally:
+        if record is not None and source in record.get("checks", {}):
+            record["checks"][source]["elapsed_ms"] = round((time.monotonic() - started) * 1000)
+
 
 
 def restore_goodreads_pause(archive):
@@ -597,14 +628,16 @@ def catalogue_fallback(book, numbers, authors, record=None):
     # Daily charts import the shared text helpers and do not need the weekly dependencies.
     from publisher_search import discover, LABELS
 
-    for site in ("eksmo", "rsl", "ast", "corpus"):
-        result = cached_lookup(record, site + "_work_search", lambda: discover(site, book.get("original_title") or book["title"], authors[0]))
-        if result:
-            title, isbn, relation, url = result
-            if record is not None:
-                record.update(edition_source_url=url, edition_relation=relation)
-            source = "РГБ" if urlparse(url).hostname == "search.rsl.ru" else LABELS[site]
-            return title, [isbn], source, None
+    for stage in ("title", "author"):
+        for site in ("eksmo", "rsl", "ast", "corpus"):
+            key = site + ("_title_search" if stage == "title" else "_work_search")
+            result = cached_lookup(record, key, lambda: discover(site, original, authors[0], stage=stage, isbns=numbers))
+            if result:
+                title, isbn, relation, url = result
+                if record is not None:
+                    record.update(edition_source_url=url, edition_relation=relation)
+                source = "РГБ" if urlparse(url).hostname == "search.rsl.ru" else LABELS[site]
+                return title, [isbn], source, None
 
 
 def storygraph_edition(numbers, title, authors, *, raise_errors=False):
