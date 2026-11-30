@@ -8,7 +8,7 @@ on:
       - 'update_other_charts.py'
       - 'update_mood.py'
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '11 8 * * *'
 permissions:
   contents: write
 concurrency:
