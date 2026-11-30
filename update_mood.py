@@ -28,6 +28,7 @@ inspiring lighthearted mysterious reflective relaxing romantic sad tense
 """.split()
 GENRE_ALIASES = {
     "mystery": {"detective"},
+    "nonfiction": {"non-fiction"},
     "childrens": {"children's", "juvenile-fiction"},
     "graphic-novel": {"graphic-novels", "comics-graphic-novels", "comics-&-graphic-novels"},
     "contemporary": {"contemporary-fiction"},
@@ -91,6 +92,17 @@ def tag_weights(rows, aliases, category, keys):
     return [round(1000 * votes.get(key, 0) / total) for key in keys]
 
 
+def intense_content(tags):
+    signals = {"body-horror", "cannibalism", "gore", "graphic-violence", "disgusting"}
+    votes = {}
+    for rows in tags.values():
+        for row in rows:
+            slug = UUID_SUFFIX.sub("", row["tagSlug"])
+            if slug in signals:
+                votes[slug] = max(votes.get(slug, 0), row.get("count") or 0)
+    return max(votes.values(), default=0) >= 2 or len(votes) >= 2
+
+
 def cards(books, aliases, previous):
     for book in sorted(books, key=lambda row: (-row["users_count"], row["id"])):
         if not book.get("title") or not book.get("slug"):
@@ -141,6 +153,7 @@ def cards(books, aliases, previous):
             "isbns": isbn_keys(isbns(book.get("default_physical_edition")) + isbns(book.get("default_ebook_edition"))),
             "russian_isbns": local_isbns, "cover_url": local_cover or cover(book),
             "description": description,
+            "intense": intense_content(tags),
             "genres": genres, "moods": moods, "top_moods": top_moods,
             "genre_weights": tag_weights(tags.get("Genre") or [], aliases, "genre", genres),
             "mood_weights": tag_weights(raw_moods, aliases, "mood", moods),
@@ -213,7 +226,7 @@ def main():
       languages(where: {language: {_eq: "Russian"}}) { id }
     }''', {
         "slugs": sorted({slug for _, slug in aliases}),
-        "names": ["True Crime", "True crime", "true crime", "Graphic Novel", "Children's"],
+        "names": ["Non-Fiction", "Non-fiction", "Non Fiction", "Nonfiction", "True Crime", "True crime", "true crime", "Graphic Novel", "Children's"],
     })
     filters = {}
     for category in tags["tag_categories"]:
