@@ -77,6 +77,17 @@ def candidates(filters):
     return sorted(ids)
 
 
+def tag_weights(rows, aliases, category, keys):
+    votes = {}
+    for row in rows:
+        key = aliases.get((category, row["tagSlug"]))
+        if key:
+            votes[key] = max(votes.get(key, 0), row.get("count") or 0)
+    # A single vote on a sparsely tagged book should not imply near certainty.
+    total = sum(votes.values()) + 5
+    return [round(1000 * votes.get(key, 0) / total) for key in keys]
+
+
 def cards(books, aliases, previous):
     for book in sorted(books, key=lambda row: (-row["users_count"], row["id"])):
         if not book.get("title") or not book.get("slug"):
@@ -128,6 +139,8 @@ def cards(books, aliases, previous):
             "russian_isbns": local_isbns, "cover_url": local_cover or cover(book),
             "description": description,
             "genres": genres, "moods": moods, "top_moods": top_moods,
+            "genre_weights": tag_weights(tags.get("Genre") or [], aliases, "genre", genres),
+            "mood_weights": tag_weights(raw_moods, aliases, "mood", moods),
         }
 
 
