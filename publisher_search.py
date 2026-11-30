@@ -1,5 +1,6 @@
 """Discover Russian text editions from independent work and author metadata."""
 import re
+import time
 from functools import lru_cache
 from threading import local
 from urllib.parse import urljoin, urlsplit
@@ -19,10 +20,41 @@ SITES = {
 LABELS = {"eksmo": "Эксмо", "ast": "АСТ", "corpus": "Corpus", "rsl": "РГБ"}
 
 
+def session():
+    if not hasattr(_sessions, "client"):
+        _sessions.client = requests.Session()
+        _sessions.client.headers.update(UA)
+    return _sessions.client
+
+
+def request(method, url, **kwargs):
+    # POST here is the library's read-only search form.
+    for attempt in range(2):
+        try:
+            response = session().request(method, url, timeout=(5, 12), **kwargs)
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt:
+                raise
+            time.sleep(1)
+            continue
+        if not attempt and response.status_code in (429, 502, 503, 504):
+            delay = response.headers.get("Retry-After", "1")
+            if delay.isdigit() and int(delay) <= 5:
+                time.sleep(int(delay))
+                continue
+        response.raise_for_status()
+        # Requests defaults text/html without charset to Latin-1, even on UTF-8 sites.
+        if (response.encoding or "").lower() in ("", "iso-8859-1"):
+            try:
+                response.content.decode("utf-8")
+                response.encoding = "utf-8"
+            except UnicodeDecodeError:
+                pass
+        return response
+
+
 def get(url, **kwargs):
-    r = requests.get(url, headers=UA, timeout=8, **kwargs)
-    r.raise_for_status()
-    return r
+    return request("GET", url, **kwargs)
 
 
 def soup(html):
@@ -86,12 +118,12 @@ def identities(title, author):
     return list(dict.fromkeys(titles)), list(dict.fromkeys(names))
 
 
-def links(site, html, names=()):
+def links(site, html, names=(), author_page=False):
     host, _, _, pattern = SITES[site]
     out = []
     doc = soup(html)
     selector = {"eksmo": ".books__item a[href]", "ast": ".card a[href]"}.get(site, "a[href]")
-    for a in doc.select(selector):
+    for a in doc.select("a[href]" if author_page else selector):
         if site == "eksmo" and names:
             card = a.find_parent(class_="books__item")
             credit = card.select_one(".book__author")
@@ -103,29 +135,54 @@ def links(site, html, names=()):
     return list(dict.fromkeys(out))
 
 
-def results(site, query, names):
+def author_links(site, html, names):
+    host = SITES[site][0]
+    for a in soup(html).select('a[href*="/authors/"]'):
+        u = urlsplit(urljoin(host, a["href"]))
+        if (u.netloc == urlsplit(host).netloc and re.fullmatch(r"/authors/[\w.-]+/?", u.path)
+                and any(same_name(text(a), n) for n in names)):
+            yield host + u.path
+
+
+def results(site, query, names, by_author=False):
     host, path, param, _ = SITES[site]
     if site != "rsl":
-        return links(site, get(host+path, params={param:query}).text, names)
-    if not hasattr(_sessions, "rsl"):
-        session = requests.Session()
-        session.headers.update(UA)
-        start = session.get(host+path, timeout=8)
-        start.raise_for_status()
-        token = soup(start.text).select_one('meta[name="csrf-token"]')
-        if not token:
-            raise ValueError("Missing RSL search form")
-        _sessions.rsl = session, token["content"]
-    session, token = _sessions.rsl
-    reply = session.post(host+"/site/ajax-search?language=ru", timeout=10,
-                         headers={"Referer": host+path, "X-Requested-With": "XMLHttpRequest"},
-                         data={"_csrf": token, "SearchFilterForm[search]": query,
-                               "SearchFilterForm[languages][]": "570", "SearchFilterForm[page]": 1})
-    if reply.status_code in (400, 403):
-        del _sessions.rsl
-    reply.raise_for_status()
-    return links(site, reply.json()["content"])
-
+        response = get(host+path, params={param: query})
+        if by_author:
+            for url in list(dict.fromkeys(author_links(site, response.text, names)))[:1]:
+                try:
+                    page = get(url)
+                except requests.RequestException as exc:
+                    yield from links(site, response.text, names)
+                    if not isinstance(exc, requests.HTTPError) or exc.response.status_code not in (404, 410):
+                        raise
+                    return
+                # Publisher author pages include out-of-print books omitted from search.
+                yield from links(site, page.text, author_page=True)
+        yield from links(site, response.text, names)
+        return
+    for page in range(1, 3 if by_author else 2):
+        for attempt in range(2):
+            if not hasattr(_sessions, "rsl_token"):
+                start = get(host+path)
+                token = soup(start.text).select_one('meta[name="csrf-token"]')
+                if not token:
+                    raise ValueError("RSL: missing search form")
+                _sessions.rsl_token = token["content"]
+            try:
+                reply = request("POST", host+"/site/ajax-search?language=ru",
+                                headers={"Referer": host+path, "X-Requested-With": "XMLHttpRequest"},
+                                data={"_csrf": _sessions.rsl_token, "SearchFilterForm[search]": query,
+                                      "SearchFilterForm[languages][]": "570", "SearchFilterForm[page]": page})
+                break
+            except requests.HTTPError as exc:
+                if exc.response.status_code != 400 or attempt:
+                    raise
+                del _sessions.rsl_token
+        payload = reply.json()
+        yield from links(site, payload["content"])
+        if int(payload.get("MaxPage") or 0) <= page:
+            break
 
 
 def text(node):
@@ -179,11 +236,15 @@ def detail(site, html, titles, names, possible_isbns=None):
     original = any(norm(base(s)) in allowed or norm(s) in allowed for s in originals)
     parts = {norm(piece) for line in contents for piece in re.split(r"\s*;\s*|\s+--\s+",line)}
     included = bool(parts & allowed)
-    match = re.search(r"(?:ISBN\s*:?\s*)(97[89](?:[-\s]?\d){10})(?!\d)",isbn_text,re.I)
+    match = re.search(r"ISBN\s*:?\s*((?:97[89](?:[-\s]?\d){10}|\d(?:[-\s]?\d){8}[-\s]?[0-9X]))(?![\dX])", isbn_text, re.I)
     if not match:
         return
-    isbn = re.sub(r"\D","",match[1])
-    if sum(int(v)*(3 if i%2 else 1) for i,v in enumerate(isbn)) % 10:
+    isbn = re.sub(r"[-\s]", "", match[1]).upper()
+    if len(isbn) == 13:
+        valid = sum(int(v)*(3 if i%2 else 1) for i,v in enumerate(isbn)) % 10 == 0
+    else:
+        valid = sum((10 if v == "X" else int(v))*(10-i) for i,v in enumerate(isbn)) % 11 == 0
+    if not valid:
         return
     # Domestic catalogues also sell foreign-language editions.
     if site != "rsl" and not re.search("[а-яА-ЯёЁ]",title) and not re.search(r"язык.{0,12}русский",text(scope),re.I):
@@ -228,16 +289,25 @@ def discover(site, title, author):
     seen = set()
     possible_isbns = []
     for q in dict.fromkeys(queries):
-        try:
-            candidates = results(site,q,names)
-        except (requests.RequestException,ValueError,KeyError) as exc:
-            error = exc
-            continue
-        for url in [u for u in candidates if u not in seen][:5]:
+        candidates = iter(results(site, q, names, by_author=(q == ru_name)))
+        checked = 0
+        while checked < (20 if q == ru_name else 5):
+            try:
+                url = next(candidates)
+            except StopIteration:
+                break
+            except (requests.RequestException, ValueError, KeyError) as exc:
+                error = exc
+                break
+            if url in seen:
+                continue
+            checked += 1
             seen.add(url)
             try:
                 result = detail(site, get(url).text, titles, names, possible_isbns)
             except (requests.RequestException,ValueError) as exc:
+                if isinstance(exc, requests.HTTPError) and exc.response.status_code in (404, 410):
+                    continue
                 error = exc
                 continue
             if result:
@@ -245,7 +315,7 @@ def discover(site, title, author):
     # A publisher may omit the original title. MARC 534 can identify it by this edition's ISBN.
     for isbn in list(dict.fromkeys(possible_isbns))[:2]:
         try:
-            for url in results("rsl", "isbn:" + isbn, names)[:2]:
+            for url in list(results("rsl", "isbn:" + isbn, names))[:2]:
                 result = detail("rsl", get(url).text, titles, names)
                 if result and result[1] == isbn:
                     return (*result, url)

@@ -40,3 +40,61 @@ class PublisherSearchTest(unittest.TestCase):
         </tr></table></div>"""
         self.assertEqual(detail("rsl", page, ["Medium Raw"], ["Anthony Bourdain"])[1], "9785271434617")
         self.assertIsNone(detail("rsl", page, ["Kitchen Confidential"], ["Anthony Bourdain"]))
+    def test_text_and_screenplay_with_same_author(self):
+        from update import find_fantlab_work
+        novel = {"work_id": 1, "work_name_orig": "One Title", "work_type_name": "novel",
+                 "authors": [{"name_orig": "The Author"}]}
+        script = dict(novel, work_id=2, work_type_name="scenario")
+        def query(host, path, params=None):
+            if params:
+                return [{"all_autor_name": "The Author", "doc": n} for n in (1, 2)]
+            return novel if "/1/" in path else script
+        with patch("update.catalogue_json", side_effect=query):
+            self.assertEqual(find_fantlab_work({"title":"One Title"}, [], ["The Author"]), novel)
+            self.assertEqual(find_fantlab_work({"title":"One Title", "genres":["screenplay"]}, [], ["The Author"]), script)
+
+    def test_older_text_edition_and_author_credit(self):
+        html = '<div class="book-page__card"><h1>Футбольная горячка</h1><a href="/authors/h/">Ник Хорнби</a>ISBN: 5-94145-147-4</div>'
+        self.assertEqual(detail("eksmo", html, ["Футбольная горячка"], ["Хорнби Ник"])[1], "5941451474")
+
+    def test_author_search_reaches_seventh_title_before_next_page(self):
+        from publisher_search import discover
+        def listing(site, query, names, by_author=False):
+            if by_author:
+                yield from map(str, range(7))
+                raise AssertionError("Requested another page after finding the edition")
+        def read(site, html, titles, names, possible_isbns):
+            if html == "6":
+                return ("Книга", "5941451474", "title")
+        from types import SimpleNamespace
+        with patch("publisher_search.identities", return_value=(["Title"], ["Author Name"])), \
+             patch("publisher_search.results", side_effect=listing), \
+             patch("publisher_search.get", side_effect=lambda url: SimpleNamespace(text=url)), \
+             patch("publisher_search.detail", side_effect=read):
+            self.assertEqual(discover("eksmo", "Title", "Author Name")[-1], "6")
+
+    def test_transient_request_retries_and_decodes_utf8(self):
+        import requests
+        from publisher_search import get
+        response = requests.Response()
+        response.status_code = 200
+        response.encoding = "ISO-8859-1"
+        response._content = "Джулия Чайлд".encode()
+        with patch("publisher_search.session") as session, patch("publisher_search.time.sleep"):
+            session.return_value.request.side_effect = [requests.Timeout("timeout"), response]
+            self.assertEqual(get("https://example.org").text, "Джулия Чайлд")
+            self.assertEqual(session.return_value.request.call_count, 2)
+
+    def test_litres_missing_preview_does_not_hide_later_result(self):
+        import requests
+        from update import litres_edition
+        from types import SimpleNamespace
+        hits = [{"instance": {"language_code": "ru", "title": "Книга", "id": i}} for i in (1, 2)]
+        data = {"language_code": "ru", "url": "/book/author/book/", "title": "Книга"}
+        page = requests.Response()
+        page.status_code = 404
+        with patch("update.catalogue_json", side_effect=[{"payload": {"data": d}} for d in (hits, data, data)]), \
+             patch("publisher_search.get", side_effect=[requests.HTTPError(response=page),
+                   SimpleNamespace(text="<article>The Author. Original Title</article>")]):
+            result = litres_edition({"id": 0, "title": "Original Title"}, [], ["The Author"])
+            self.assertEqual(result[0], "Книга")

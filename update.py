@@ -121,10 +121,10 @@ def isbn_keys(values):
 
 
 def catalogue_json(host, path, query=None):
-    url = host + path + ("?" + urlencode(query) if query else "")
-    request = Request(url, headers={"User-Agent": "PocketLib Hardcover Feed", "Accept": "application/json"})
-    with urlopen(request, timeout=7) as response:
-        return json.load(response)
+    from publisher_search import get
+
+    response = get(host + path, params=query, headers={"Accept": "application/json"})
+    return response.json()
 
 
 def find_fantlab_work(book, original_isbns, authors):
@@ -170,7 +170,13 @@ def find_fantlab_work(book, original_isbns, authors):
     exact_isbn = [work for matches_isbn, work in verified if matches_isbn]
     if len(exact_isbn) == 1:
         return exact_isbn[0]
-    return verified[0][1] if len(verified) == 1 else None
+    if exact_isbn:
+        return None
+    screenplay = bool(re.search(r"screenplay|film script|киносценарий", title, re.I))
+    if not screenplay:
+        screenplay = "screenplay" in (book.get("genres") or [])
+    suitable = [work for _, work in verified if (work.get("work_type_name") == "scenario") == screenplay]
+    return suitable[0] if len(suitable) == 1 else None
 
 
 def fantlab_russian_edition(work):
@@ -455,6 +461,9 @@ def short_title(title):
 
 
 def litres_edition(book, numbers, authors):
+    import requests
+    from publisher_search import get
+
     known = VERIFIED_LOCAL_TITLES.get(book["id"])
     base = short_title(book["title"])
     if not authors or not base:
@@ -466,11 +475,17 @@ def litres_edition(book, numbers, authors):
     if not candidates and not known and len(base.split()) >= 2:
         hits = catalogue_json(host, "/foundation/api/search", {"q": base, "types": "text_book", "limit": 5})
         candidates = hits["payload"]["data"]
+    error = None
     for hit in candidates:
         row = hit.get("instance") or {}
         if row.get("language_code") != "ru" or not row.get("title") or row.get("is_draft"):
             continue
-        data = catalogue_json(host, f"/foundation/api/arts/{int(row['id'])}")["payload"]["data"]
+        try:
+            data = catalogue_json(host, f"/foundation/api/arts/{int(row['id'])}")["payload"]["data"]
+        except requests.RequestException as exc:
+            if exc.response is None or exc.response.status_code not in (404, 410):
+                error = exc
+            continue
         if data.get("language_code") != "ru":
             continue
         identifiers = isbn_keys(re.split(r"[,;]", data.get("isbn") or ""))
@@ -482,7 +497,12 @@ def litres_edition(book, numbers, authors):
             verified = bool(set(numbers).intersection(identifiers))
             path = data.get("url") or ""
             if not verified and re.fullmatch(r"/book/[\w-]+/[\w-]+/", path):
-                sample = catalogue_html("https://www.litres.ru" + path + "chitat-onlayn/")
+                try:
+                    sample = get("https://www.litres.ru" + path + "chitat-onlayn/").text
+                except requests.RequestException as exc:
+                    if exc.response is None or exc.response.status_code not in (404, 410):
+                        error = exc
+                    continue
                 article = re.search(r"<article\b[^>]*>(.*?)</article>", sample, re.I | re.S)
                 if article:
                     text = plain_description(article[1])
@@ -493,6 +513,8 @@ def litres_edition(book, numbers, authors):
                     verified = pos >= 0 and any(compact(a) in front[max(0,pos-220):pos+len(name)+220] for a in authors)
         if verified:
             return data["title"], identifiers, "Литрес", plain_description(data.get("html_annotation") or "")
+    if error:
+        raise error
 
 
 def cached_lookup(record, source, lookup, matched=bool):
@@ -500,9 +522,17 @@ def cached_lookup(record, source, lookup, matched=bool):
         return None
     try:
         result = lookup()
-    except CATALOGUE_ERRORS:
+    except CATALOGUE_ERRORS as exc:
         if record is not None:
             mark(record, source, "error")
+            cause = exc.__cause__ or exc
+            reason = getattr(cause, "reason", cause)
+            request_url = getattr(getattr(cause, "request", None), "url", "") or getattr(cause, "url", "")
+            record["checks"][source]["detail"] = {
+                "type": type(reason).__name__, "message": str(reason)[:250],
+                "host": urlparse(request_url).hostname,
+                "http": getattr(getattr(cause, "response", None), "status_code", None) or getattr(cause, "code", None),
+            }
         return None
     if record is not None:
         mark(record, source, "found" if matched(result) else "not_found")

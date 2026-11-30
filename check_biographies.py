@@ -12,9 +12,13 @@ from update_mood import enrich_missing, VERIFIED_MOOD_EDITIONS
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--misses-from", type=Path)
     args = cli.parse_args()
     audit = json.loads(Path("biographies-edition-audit.json").read_bytes())
     cohort = {a["id"]: a for a in audit if a["status"] == "confirmed"}
+    if args.misses_from:
+        misses = {r["id"] for r in json.loads(args.misses_from.read_bytes()) if not r["found"]}
+        cohort = {k:v for k,v in cohort.items() if k in misses}
     assert not (set(cohort) & (VERIFIED_LOCAL_TITLES.keys() | VERIFIED_MOOD_EDITIONS.keys() | FANTLAB_WORKS.keys()))
     feed = json.loads(gzip.decompress(Path("hardcover-mood.json.gz").read_bytes()))["books"]
     rows = [{"id": b["id"], "title": b["original_title"], "original_title": b["original_title"],
@@ -33,7 +37,8 @@ def main():
                   "source": row.get("edition_source"), "url": row.get("edition_source_url"),
                   "expected_isbn": expected["isbn"], "expected_url": expected["url"],
                   "exact_isbn": str(expected["isbn"]).replace("-", "") in predicted,
-                  "checks": {k:v["status"] for k,v in archive[row["id"]].get("checks", {}).items()}}
+                  "checks": {k:v["status"] for k,v in archive[row["id"]].get("checks", {}).items()},
+                  "errors": {k:v["detail"] for k,v in archive[row["id"]].get("checks", {}).items() if "detail" in v}}
         print(row["id"], result["found"] or "-", flush=True)
         return result
 
