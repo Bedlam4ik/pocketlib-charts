@@ -1,4 +1,5 @@
 """Discover Russian text editions from independent work and author metadata."""
+import json
 import re
 import time
 from functools import lru_cache
@@ -73,6 +74,101 @@ def base(title):
     return re.split(r":\s|\s[—–]\s", title, maxsplit=1)[0].strip()
 
 
+def goodreads_book(response):
+    if response.status_code != 200:
+        raise requests.HTTPError(f"Goodreads returned HTTP {response.status_code} without a book page",
+                                 response=response, request=response.request)
+    book_id = re.match(r"/book/show/(\d+)", urlsplit(response.url).path)
+    if not book_id:
+        if not soup(response.text).select_one("title"):
+            raise ValueError("Goodreads search returned no page")
+        return None
+    data = soup(response.text).select_one("script#__NEXT_DATA__")
+    if not data:
+        raise ValueError("Goodreads book page missing edition metadata")
+    state = json.loads(data.string)["props"]["pageProps"]["apolloState"]
+    book = next((v for v in state.values() if v.get("__typename") == "Book"
+                 and str(v.get("legacyId")) == book_id[1]), None)
+    if not book:
+        raise ValueError("Goodreads missing current book")
+    work = state[book["work"]["__ref"]]
+    author = state[book["primaryContributorEdge"]["node"]["__ref"]]
+    return book, work["legacyId"], author["name"]
+
+
+def goodreads_edition(numbers, authors):
+    host = "https://www.goodreads.com"
+    for number in numbers[:3]:
+        original = goodreads_book(get(host + "/search", params={"q": number}))
+        if not original:
+            continue
+        book, work_id, author = original
+        metadata = book["details"]
+        if not {metadata.get("isbn13"), metadata.get("isbn")} & set(numbers):
+            continue
+        if not any(same_name(author, name) for name in authors):
+            if not authors or not any(same_name(author, n) for n in identities(book["title"], authors[0])[1]):
+                continue
+        page = get(f"{host}/work/editions/{int(work_id)}", params={"filter_by_language": "rus"})
+        listing = soup(page.text)
+        if not listing.select_one('select[name="filter_by_language"]'):
+            raise ValueError("Goodreads missing editions list")
+        for card in listing.select(".elementList")[:8]:
+            language = next((x.find_next_sibling() for x in card.select(".dataTitle")
+                             if text(x) == "Edition language:"), None)
+            if text(language) != "Russian":
+                continue
+            link = card.select_one("a.bookTitle[href]")
+            if not link:
+                continue
+            path = urlsplit(link["href"]).path
+            if not re.match(r"^/book/show/\d+", path):
+                continue
+            edition = goodreads_book(get(host + path))
+            if not edition:
+                continue
+            local, local_work, _ = edition
+            fields = local["details"]
+            title = local.get("title") or ""
+            if (local_work != work_id or (fields.get("language") or {}).get("name") != "Russian"
+                    or not re.search("[А-Яа-яЁё]", title) or re.search("[іїєґ]", title, re.I)
+                    or not fields.get("format") or re.search(r"audio|cassette|компакт.диск", fields["format"], re.I)):
+                continue
+            isbns = [str(n) for n in (fields.get("isbn13"), fields.get("isbn")) if n and valid_isbn(str(n))]
+            if isbns or (fields.get("publisher") and fields.get("publicationTime")):
+                return title, isbns, host + path
+        break
+
+
+def valid_isbn(isbn):
+    if re.fullmatch(r"97[89]\d{10}", isbn):
+        return sum(int(v)*(3 if i%2 else 1) for i,v in enumerate(isbn)) % 10 == 0
+    return bool(re.fullmatch(r"\d{9}[\dX]", isbn)) and sum(
+        (10 if v == "X" else int(v))*(10-i) for i,v in enumerate(isbn)) % 11 == 0
+
+
+def azbooka_edition(title, authors):
+    listing = get("https://api.azbooka.ru/api/v3/search/books", params={"q": base(title)}).json()
+    for item in listing["items"][:5]:
+        slug = item.get("slug") or ""
+        if not re.fullmatch(r"[\w-]+", slug):
+            continue
+        url = "https://azbooka.ru/books/" + slug
+        page = soup(get(url).text)
+        script = next((s.string for s in page.select("script") if
+                       (s.string or "").strip().startswith("window.__INITIAL_DATA__ =")), None)
+        if not script:
+            raise ValueError("Azbooka missing edition metadata")
+        state = json.JSONDecoder().raw_decode(script.split("=", 1)[1].lstrip())[0]
+        book = state["bookCard"]["bookExtend"]["data"]["book"]
+        native = book.get("nativename") or ""
+        isbn = re.sub(r"[-\s]", "", book.get("isbn") or "")
+        if (norm(native) in {norm(title), norm(base(title))} and valid_isbn(isbn)
+                and re.search("[А-Яа-яЁё]", book.get("name") or "") and book.get("translators")
+                and any(same_name(a, person.get("native") or "") for person in book.get("authors") or [] for a in authors)):
+            return book["name"], [isbn], url
+
+
 def values(entity, prop):
     return [c["mainsnak"]["datavalue"]["value"] for c in entity.get("claims", {}).get(prop, [])
             if c["mainsnak"].get("snaktype") == "value"]
@@ -88,7 +184,7 @@ def identities(title, author):
     # The title of a Wikipedia article alone is ambiguous; verify Wikidata authorship.
     surname = author.split()[-1]
     pages = [author, main, main+" (book)", main+" (memoir)", main+" (autobiography)",
-             main+" ("+surname+")", main.removeprefix("The ")+" ("+surname+")"]
+             main+" ("+surname+")", main+" ("+surname+" book)", main.removeprefix("The ")+" ("+surname+")"]
     result = get("https://en.wikipedia.org/w/api.php", params=dict(action="query", titles="|".join(pages),
                  redirects=1, prop="pageprops", ppprop="wikibase_item", format="json")).json()["query"]
     redirects = {x["from"]: x["to"] for x in result.get("redirects", [])+result.get("normalized", [])}
@@ -233,18 +329,31 @@ def detail(site, html, titles, names, possible_isbns=None):
     allowed = {norm(t) for t in titles}
     originals = [s for s in originals if s]
     local = norm(base(title)) in allowed and bool(re.search("[а-яА-ЯёЁ]", title))
+    if site == "rsl" and not local:
+        # MARC 245 may append the parallel title to the translated main title.
+        head, sep, suffix = title.rpartition(". ")
+        local = bool(sep and re.search("[а-яА-ЯёЁ]", head) and norm(head) in allowed
+                     and norm(suffix) in {norm(s) for s in originals})
     original = any(norm(base(s)) in allowed or norm(s) in allowed for s in originals)
+    if site == "rsl" and not original:
+        # Some MARC records omit the parallel title but preserve both parts of
+        # an eponymous autobiography plus the language of the translated text.
+        primary = marc(doc, {"245"}, {"a"})
+        subtitle = marc(doc, {"245"}, {"b"})
+        credit = marc(doc, {"100"}, {"a"})
+        personal_titles = {norm(n) for n in names} | {norm(n).split()[-1] for n in names if norm(n)}
+        eponymous = any(norm(base(t)) in personal_titles and
+                        re.fullmatch(r"(?:the |an )?autobiography", norm(t.partition(":")[2])) for t in titles)
+        original = (eponymous and "eng" in marc(doc, {"041"}, {"h"})
+                    and any(norm(s) == "автобиография" for s in subtitle)
+                    and any(same_name(t, a) for t in primary for a in credit))
     parts = {norm(piece) for line in contents for piece in re.split(r"\s*;\s*|\s+--\s+",line)}
     included = bool(parts & allowed)
     match = re.search(r"ISBN\s*:?\s*((?:97[89](?:[-\s]?\d){10}|\d(?:[-\s]?\d){8}[-\s]?[0-9X]))(?![\dX])", isbn_text, re.I)
     if not match:
         return
     isbn = re.sub(r"[-\s]", "", match[1]).upper()
-    if len(isbn) == 13:
-        valid = sum(int(v)*(3 if i%2 else 1) for i,v in enumerate(isbn)) % 10 == 0
-    else:
-        valid = sum((10 if v == "X" else int(v))*(10-i) for i,v in enumerate(isbn)) % 11 == 0
-    if not valid:
+    if not valid_isbn(isbn):
         return
     # Domestic catalogues also sell foreign-language editions.
     if site != "rsl" and not re.search("[а-яА-ЯёЁ]",title) and not re.search(r"язык.{0,12}русский",text(scope),re.I):
@@ -265,6 +374,9 @@ def detail(site, html, titles, names, possible_isbns=None):
         main_titles = marc(doc, {"245"}, {"a"})
         if main_titles:
             title = main_titles[0].rstrip(" /:;=")
+            subtitle = marc(doc, {"245"}, {"b"})
+            if subtitle and norm(subtitle[0]) == "автобиография":
+                title += ". " + subtitle[0].strip(" /:;=").capitalize()
     return title, isbn, "title"
 
 
@@ -285,6 +397,8 @@ def discover(site, title, author):
         def with_author(value):
             return '"' + value.replace('"', '') + '" ' + ru_name
         queries = [with_author(local or base(title)), ru_name]
+        if local:
+            queries.insert(0, f"title:({norm(local)}) AND author:({norm(ru_name)})")
         queries.extend(with_author(a) for a in alternates[:1])
     seen = set()
     possible_isbns = []

@@ -548,6 +548,18 @@ def catalogue_fallback(book, numbers, authors, record=None):
         return known[0], [known[2]] if known[2] else [], known[3], None
     if not authors:
         return None
+    from publisher_search import goodreads_edition, azbooka_edition
+    original = book.get("original_title") or book["title"]
+    for key, label, lookup in (
+        ("goodreads_editions", "Goodreads", lambda: goodreads_edition(numbers, authors)),
+        ("azbooka", "Азбука", lambda: azbooka_edition(original, authors)),
+    ):
+        edition = cached_lookup(record, key, lookup)
+        if edition:
+            title, identifiers, url = edition
+            if record is not None:
+                record["edition_source_url"] = url
+            return title, identifiers, label, None
     # Daily charts import the shared text helpers and do not need the weekly dependencies.
     from publisher_search import discover, LABELS
 

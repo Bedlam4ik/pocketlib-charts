@@ -1,0 +1,198 @@
+[
+  {
+    "id": 511624,
+    "original": "I Want to Die but I Want to Eat Tteokbokki",
+    "found": "Хочется всех послать, а еще поесть ттокпокки",
+    "isbns": [
+      "9785171357924",
+      "5171357927"
+    ],
+    "source": "Goodreads",
+    "url": "https://www.goodreads.com/book/show/209296164",
+    "expected_isbn": "9785171357924",
+    "expected_url": "https://ast.ru/book/khochetsya-vsekh-poslat-a-eshche-poest-ttokpokki-856563/",
+    "exact_isbn": true,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 770881,
+    "original": "The Art Thief: A True Story of Love, Crime, and a Dangerous Obsession",
+    "found": "Музейный вор. Подлинная история любви и преступной одержимости",
+    "isbns": [
+      "9785389249219"
+    ],
+    "source": "Азбука",
+    "url": "https://azbooka.ru/books/myzeynyy-vor-podlinnaya-istoriya-lubvi-i-prestypnoy-oderzhimosti",
+    "expected_isbn": "9785389249219",
+    "expected_url": "https://azbooka.ru/books/myzeynyy-vor-podlinnaya-istoriya-lubvi-i-prestypnoy-oderzhimosti",
+    "exact_isbn": true,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "not_found",
+      "azbooka": "found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 434475,
+    "original": "Red Notice: A True Story of High Finance, Murder, and One Man’s Fight for Justice",
+    "found": "Красный циркуляр: Правдивая история о больших деньгах, убийстве, борьбе за cправедливость и о том, как я стал личным врагом Путина",
+    "isbns": [
+      "9789662449716",
+      "966244971X"
+    ],
+    "source": "Goodreads",
+    "url": "https://www.goodreads.com/book/show/25184841",
+    "expected_isbn": "9789662449495",
+    "expected_url": "https://www.billbrowder.com/wp-content/uploads/2021/11/Browder_Red-Notice_RU_FINAL.pdf",
+    "exact_isbn": false,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 438826,
+    "original": "American Predator",
+    "found": null,
+    "isbns": [],
+    "source": null,
+    "url": null,
+    "expected_isbn": "9785171334864",
+    "expected_url": "https://ast.ru/book/amerikanskiy-khishchnik-854235/",
+    "exact_isbn": false,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "not_found",
+      "azbooka": "not_found",
+      "eksmo_work_search": "not_found",
+      "rsl_work_search": "not_found",
+      "ast_work_search": "not_found",
+      "corpus_work_search": "not_found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 69543,
+    "original": "I'm a Stranger Here Myself: Notes on Returning to America After Twenty Years Away",
+    "found": "Страна Дяди Сэма. Привет, Америка!",
+    "isbns": [
+      "9785699340200",
+      "5699340203"
+    ],
+    "source": "Goodreads",
+    "url": "https://www.goodreads.com/book/show/31394492",
+    "expected_isbn": "9785699340200",
+    "expected_url": "https://www.books.ru/books/strana-dyadi-sema-privet-amerika-651111/",
+    "exact_isbn": true,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 111342,
+    "original": "The Adversary: A True Story of Monstrous Deception",
+    "found": "Изверг",
+    "isbns": [],
+    "source": "Goodreads",
+    "url": "https://www.goodreads.com/book/show/38726822",
+    "expected_isbn": "9785042058097",
+    "expected_url": "https://bombora.ru/book/95862/",
+    "exact_isbn": false,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 489179,
+    "original": "The Red Book",
+    "found": "Красная книга. Liber Novus",
+    "isbns": [],
+    "source": "Goodreads",
+    "url": "https://www.goodreads.com/book/show/55336346-liber-novus",
+    "expected_isbn": "9785604840207",
+    "expected_url": "https://search.rsl.ru/ru/record/01011143009",
+    "exact_isbn": false,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 276205,
+    "original": "Julie and Julia: 365 Days, 524 Recipes, 1 Tiny Apartment Kitchen",
+    "found": "Джули & Джулия. Готовим счастье по рецепту",
+    "isbns": [
+      "9785386016913",
+      "5386016911"
+    ],
+    "source": "Goodreads",
+    "url": "https://www.goodreads.com/book/show/7495612",
+    "expected_isbn": "9785386016913",
+    "expected_url": "https://cbstolstoy.ru/wp-content/uploads/2021/10/%D0%97%D0%B0%D1%80%D1%83%D0%B1%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0.pdf",
+    "exact_isbn": true,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "found"
+    },
+    "errors": {}
+  },
+  {
+    "id": 837563,
+    "original": "Clapton: The Autobiography",
+    "found": "Эрик Клэптон. Автобиография",
+    "isbns": [
+      "9785990330313"
+    ],
+    "source": "РГБ",
+    "url": "https://search.rsl.ru/ru/record/01005411147",
+    "expected_isbn": "9785990330313",
+    "expected_url": "https://www.labirint.ru/books/337314/",
+    "exact_isbn": true,
+    "checks": {
+      "storygraph": "not_found",
+      "fantlab": "not_found",
+      "open_library": "not_found",
+      "litres": "not_found",
+      "goodreads_editions": "not_found",
+      "azbooka": "not_found",
+      "eksmo_work_search": "not_found",
+      "rsl_work_search": "found"
+    },
+    "errors": {}
+  }
+]

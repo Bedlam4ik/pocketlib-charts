@@ -6,6 +6,49 @@ from update import fantlab_russian_edition
 
 
 class PublisherSearchTest(unittest.TestCase):
+    def test_rsl_local_title_with_parallel_title_requires_field_confirmation(self):
+        page = """<td itemprop="name">Книга. Liber = Liber</td><td itemprop="author">Имя Фамилия</td>
+        <td itemprop="isbn">ISBN 5-94145-147-4</td><td itemprop="inLanguage">Русский</td>
+        <table id="marc-rec"><tr><td>246</td><td>$a Liber</td></tr></table>"""
+        self.assertTrue(detail("rsl", page, ["Книга"], ["Имя Фамилия"]))
+        self.assertIsNone(detail("rsl", page.replace("$a Liber", "$a Other"), ["Книга"], ["Имя Фамилия"]))
+
+    def test_goodreads_empty_accepted_page_is_an_error(self):
+        import requests
+        from publisher_search import goodreads_book
+        page = requests.Response()
+        page.status_code = 202
+        page.url = "https://www.goodreads.com/search"
+        with self.assertRaises(requests.HTTPError):
+            goodreads_book(page)
+
+    def test_eponymous_autobiography_requires_translated_text_and_autobiography_subtitle(self):
+        page = """<td itemprop="name">Имя Фамилия</td><td itemprop="author">Фамилия, Имя</td>
+        <td itemprop="isbn">ISBN 5-94145-147-4</td><td itemprop="inLanguage">Русский</td>
+        <table id="marc-rec"><tr><td>041</td><td>$a rus $h eng</td></tr>
+        <tr><td>100</td><td>$a Фамилия, Имя</td></tr>
+        <tr><td>245</td><td>$a Имя Фамилия $b автобиография</td></tr></table>"""
+        def match(html):
+            return detail("rsl", html, ["Surname: The Autobiography"], ["Name Surname", "Имя Фамилия"])
+        self.assertTrue(match(page))
+        self.assertIsNone(match(page.replace("автобиография", "биография")))
+        self.assertIsNone(match(page.replace("$h eng", "$h ger")))
+
+    def test_goodreads_rechecks_edition_work_and_language(self):
+        from types import SimpleNamespace
+        from publisher_search import goodreads_edition
+        html = """<select name="filter_by_language"></select><div class="elementList">
+        <div class="dataTitle">Edition language:</div><div>Russian</div>
+        <a class="bookTitle" href="/book/show/456">Книга</a></div>"""
+        metadata = {"format": "Hardcover", "publisher": "Издатель", "publicationTime": 123,
+                    "language": {"name": "Russian"}}
+        for lang, work, expected in [("Russian", 12, True), ("Ukrainian", 12, False), ("Russian", 13, False)]:
+            gr = [({"details": {"isbn":"5941451474"}}, 12, "Author Name"),
+                  ({"title":"Книга", "details":dict(metadata,language={"name":lang})}, work, "Author Name")]
+            with patch("publisher_search.goodreads_book", side_effect=gr), \
+                 patch("publisher_search.get", return_value=SimpleNamespace(text=html)):
+                self.assertEqual(bool(goodreads_edition(["5941451474"], ["Author Name"])), expected)
+
     def test_ebook_author_and_original_are_independent(self):
         listing = '<div class="books__item"><a href="/ebook/book-ITDA42/">Книга</a></div>'
         self.assertEqual(links("eksmo", listing), ["https://eksmo.ru/ebook/book-ITDA42/"])
