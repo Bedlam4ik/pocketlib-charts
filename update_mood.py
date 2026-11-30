@@ -148,6 +148,7 @@ def cards(books, aliases, previous):
 
 
 def enrich_missing(rows, old_rows):
+    retry_before = int(time.time()) - 30 * 86400
     missing = []
     for row in rows:
         if row["edition_status"] == "russian_found":
@@ -160,7 +161,8 @@ def enrich_missing(rows, old_rows):
                 row.update(description=old["description"], description_language="ru")
             continue
         row["fallback_checked"] = old.get("fallback_checked", 0)
-        missing.append(row)
+        if row["fallback_checked"] <= retry_before:
+            missing.append(row)
 
     def lookup(row):
         numbers, title, authors = row["isbns"], row["original_title"], row["authors"]
@@ -195,11 +197,8 @@ def enrich_missing(rows, old_rows):
             if russian_text(description):
                 row.update(description=description, description_language="ru")
 
-    # Oldest attempts first so that each weekly run advances through the catalogue.
-    missing.sort(key=lambda r: (r["fallback_checked"], r["id"] not in VERIFIED_LOCAL_TITLES,
-                                not bool({"biography", "memoir"}.intersection(r["genres"]))))
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(lookup, missing[:96]))
+        list(pool.map(lookup, missing))
 
 
 def main():
