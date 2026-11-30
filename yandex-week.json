@@ -17,7 +17,7 @@
         },
         {
           "label": "Не советую",
-          "count": 50
+          "count": 51
         },
         {
           "label": "Не оторваться",
@@ -26,7 +26,7 @@
       ],
       "reactions": {
         "recommend": 153,
-        "do_not_recommend": 50
+        "do_not_recommend": 51
       }
     },
     {
@@ -65,7 +65,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 334
+          "count": 335
         },
         {
           "label": "Романтично",
@@ -77,7 +77,7 @@
         }
       ],
       "reactions": {
-        "recommend": 334
+        "recommend": 335
       }
     },
     {
@@ -94,7 +94,7 @@
         },
         {
           "label": "Не советую",
-          "count": 62
+          "count": 61
         },
         {
           "label": "Познавательно",
@@ -103,7 +103,7 @@
       ],
       "reactions": {
         "recommend": 356,
-        "do_not_recommend": 62
+        "do_not_recommend": 61
       }
     },
     {
@@ -141,7 +141,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 6682
+          "count": 6689
         },
         {
           "label": "До слез",
@@ -153,7 +153,7 @@
         }
       ],
       "reactions": {
-        "recommend": 6682
+        "recommend": 6689
       }
     },
     {
@@ -191,7 +191,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 89
+          "count": 90
         },
         {
           "label": "Не советую",
@@ -203,7 +203,7 @@
         }
       ],
       "reactions": {
-        "recommend": 89,
+        "recommend": 90,
         "do_not_recommend": 6
       }
     },
