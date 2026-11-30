@@ -29,7 +29,14 @@ jobs:
           python3 update_mood.py
           date +%s > .mood-last-refresh
       - name: Publish Hardcover data
-        run: bash publish-charts.sh hardcover-month.json hardcover-year.json hardcover-mood.json.gz .mood-last-refresh
+        env:
+          MOOD_RESULT: ${{ steps.mood.outcome }}
+        run: |
+          files=(hardcover-month.json hardcover-year.json)
+          if [[ "$MOOD_RESULT" == success ]]; then
+            files+=(hardcover-mood.json.gz mood-sync .mood-last-refresh)
+          fi
+          bash publish-charts.sh "${files[@]}"
       - name: Report incomplete refresh
         if: steps.hardcover.outcome == 'failure' || steps.mood.outcome == 'failure'
         run: exit 1

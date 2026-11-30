@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 from urllib.error import HTTPError
 
+from mood_sync import publish_mood
 from update import (
     CATALOGUE_ERRORS, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
     fantlab_russian_edition, open_library_russian_edition, storygraph_edition,
@@ -270,16 +271,8 @@ def main():
         with gzip.open(path, "rt", encoding="utf-8") as cached:
             old_rows = {row["id"]: row for row in json.load(cached)["books"]}
     enrich_missing(rows, old_rows)
-    if not rows:
-        raise ValueError("Hardcover returned no candidates for the mood catalogue")
-    payload = json.dumps({"version": 1, "books": rows}, ensure_ascii=False, separators=(",", ":")).encode()
-    compressed = gzip.compress(payload, mtime=0)
-    if len(compressed) >= 1_000_000:
-        raise ValueError("Mood catalogue exceeds GitHub Contents API's base64 limit")
-    path = Path("hardcover-mood.json.gz")
-    temporary = path.with_suffix(".tmp")
-    temporary.write_bytes(compressed)
-    temporary.replace(path)
+    publish_mood(rows)
+
 
 
 if __name__ == "__main__":
