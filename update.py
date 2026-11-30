@@ -138,19 +138,30 @@ def find_fantlab_work(book, original_isbns, authors):
                 return work
         except CATALOGUE_ERRORS:
             pass
-    candidates = catalogue_json(host, "/search-works", {"q": book["title"], "onlymatches": "1"})
-    if not isinstance(candidates, list):
-        return None
+    title = book.get("original_title") or book["title"]
+    parts = title.split(": ")
+    # In multipart titles the last subtitle identifies the individual volume.
+    queries = list(dict.fromkeys([title, parts[-1] if len(parts) > 2 else short_title(title)]))
+    candidates = {}
+    for query in queries:
+        hits = catalogue_json(host, "/search-works", {"q": query, "onlymatches": "1"})
+        for hit in (hits or [])[:16]:
+            if author_key(hit.get("all_autor_name") or "") in names:
+                candidates[hit["doc"]] = hit
     verified = []
-    for row in candidates[:12]:
-        if author_key(row.get("all_autor_name") or "") not in names:
-            continue
-        work_id = int(row["doc"])
-        work = catalogue_json(host, f"/work/{work_id}/extended")
-        titles = [work.get("work_name_orig"), work.get("work_name"), *(work.get("work_name_alts") or [])]
+    for work_id in candidates:
+        work = catalogue_json(host, f"/work/{int(work_id)}/extended")
+        alternatives = [work.get("work_name_orig"), work.get("work_name"), *(work.get("work_name_alts") or [])]
+        alternatives = [t for t in alternatives if isinstance(t, str)]
         catalogued_isbns = set(isbn_keys((work.get("editions_info") or {}).get("isbn_list", "").split("||")))
         matches_isbn = bool(set(original_isbns) & catalogued_isbns)
-        if not matches_isbn and compact(book["title"]) not in {compact(title) for title in titles}:
+        if len(parts) > 2:
+            title_match = any(compact(t.split(": ")[-1]) == compact(parts[-1])
+                              and compact(t).startswith(compact(parts[0])) for t in alternatives)
+        else:
+            title_match = any(compact(t) == compact(title) or compact(t) == compact(short_title(title))
+                              for t in alternatives)
+        if not (matches_isbn or title_match):
             continue
         if not any(names & {author_key(author.get(field) or "") for field in ("name_orig", "name", "real_name", "pseudoname")}
                    for author in work.get("authors") or []):
@@ -182,11 +193,21 @@ def fantlab_russian_edition(work):
         if row.get("lang_code") == "ru" and compact(row.get("name")) in title_keys
     ]
     edition = next((row for row in editions if compact(row.get("name")) == compact(title)), None)
+    if not edition:
+        containers = [item for block in (work.get("editions_blocks") or {}).values()
+                      for item in block.get("list") or [] if item.get("lang_code") == "ru" and item.get("isbn")]
+        for item in containers[:3]:
+            details = catalogue_json("https://api.fantlab.ru", f"/edition/{int(item['edition_id'])}/extended")
+            target = f'href="/work{int(work["work_id"])}"'
+            if details.get("lang_code") == "ru" and any(target in line for line in details.get("content") or []):
+                edition = item
+                break
     numbers = isbn_keys(((edition or {}).get("isbn") or "").split(","))
     image = fantlab_cover(edition)
     description = work.get("work_description")
     return {"title": title, "isbns": numbers, "cover": image, "editions": editions,
-            "description": description if russian_text(description) else None}
+            "description": description if russian_text(description) else None,
+            "url": f"https://fantlab.ru/edition{edition['edition_id']}" if edition else None}
 
 
 def fantlab_cover(edition):
@@ -474,25 +495,6 @@ def litres_edition(book, numbers, authors):
             return data["title"], identifiers, "Литрес", plain_description(data.get("html_annotation") or "")
 
 
-def eksmo_edition(book, authors):
-    base = short_title(book["title"])
-    page = catalogue_html("https://eksmo.ru/search/?" + urlencode({"q": base}))
-    paths = dict.fromkeys(re.findall(r'href="(/book/[\w-]+-ITD\d+/)"', page, re.I))
-    for path in list(paths)[:3]:
-        detail = catalogue_html("https://eksmo.ru" + path)
-        info = re.search(r"Название на языке оригинала\s*:?(.*?)(?:</p>|</dd>|</li>|</tr>|</div>\s*</div>)", detail, re.S | re.I)
-        if not info:
-            continue
-        original = compact(plain_description(info[1]))
-        if not original.startswith(compact(base)) or not any(compact(a) in original for a in authors):
-            continue
-        heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", detail, re.S | re.I)
-        isbn = re.search(r'\bISBN\s*:?(?:\s|<[^>]+>)*(97[89](?:[\s-]?\d){10})', detail, re.I)
-        if heading and isbn:
-            title = plain_description(heading[1])
-            if russian_text(title):
-                return title, isbn_keys([isbn[1]]), "Эксмо", None
-
 def cached_lookup(record, source, lookup, matched=bool):
     if record is not None and not due(record, source):
         return None
@@ -514,7 +516,19 @@ def catalogue_fallback(book, numbers, authors, record=None):
     known = VERIFIED_LOCAL_TITLES.get(book["id"])
     if known:
         return known[0], [known[2]] if known[2] else [], known[3], None
-    return cached_lookup(record, "eksmo", lambda: eksmo_edition(book, authors))
+    if not authors:
+        return None
+    # Daily charts import the shared text helpers and do not need the weekly dependencies.
+    from publisher_search import discover, LABELS
+
+    for site in ("eksmo", "rsl", "ast", "corpus"):
+        result = cached_lookup(record, site + "_work_search", lambda: discover(site, book.get("original_title") or book["title"], authors[0]))
+        if result:
+            title, isbn, relation, url = result
+            if record is not None:
+                record.update(edition_source_url=url, edition_relation=relation)
+            source = "РГБ" if urlparse(url).hostname == "search.rsl.ru" else LABELS[site]
+            return title, [isbn], source, None
 
 
 def storygraph_edition(numbers, title, authors, *, raise_errors=False):
@@ -685,9 +699,11 @@ def card(book, previous=None, record=None):
                 full_description, source = publisher_description(book["id"])
                 if full_description and len(full_description) > len(description):
                     description, description_source = full_description, source
+    extra_source = False
     if not localized_title:
         extra = catalogue_fallback(book, original_isbns, authors, record)
         if extra:
+            extra_source = True
             localized_title, localized_isbns, edition_source, annotation = extra
             status = "russian_found"
             if russian_text(annotation):
@@ -755,6 +771,7 @@ def card(book, previous=None, record=None):
         "cover_url": localized_cover or (cover(book) if status != "unconfirmed" else None),
         "russian_cover": bool(localized_cover),
         "edition_status": status,
+        "edition_source_url": (record or {}).get("edition_source_url") if extra_source else None,
         "translation_kind": (translation or {}).get("kind"),
         "translation_url": (translation or {}).get("url"),
         "edition_source": edition_source,

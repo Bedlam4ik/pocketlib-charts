@@ -220,6 +220,8 @@ def enrich_missing(rows, archive):
             fl = cached_lookup(record, "fantlab", lambda: fantlab_russian_edition(find_fantlab_work(row, numbers, authors)))
             if fl:
                 found = (fl["title"], fl["isbns"], "Фантлаб", fl["description"])
+                if fl.get("url"):
+                    record["edition_source_url"] = fl["url"]
                 if fl["cover"]:
                     row.update(cover_url=fl["cover"], russian_cover=True)
         if not found:
@@ -232,6 +234,8 @@ def enrich_missing(rows, archive):
         if found:
             title, identifiers, source, description = found
             row.update(title=title, russian_isbns=identifiers, edition_status="russian_found", fallback_source=source, edition_source=source)
+            if record.get("edition_source_url"):
+                row["edition_source_url"] = record["edition_source_url"]
             if russian_text(description):
                 row.update(description=description, description_language="ru")
 

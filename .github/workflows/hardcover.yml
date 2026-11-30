@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Install catalogue search dependencies
+        run: python3 -m pip install requests beautifulsoup4
       - name: Request one fresh pass for unconfirmed works
         if: inputs.retry_missing
         run: echo "FORCE_MISSING_SINCE=$(date +%s)" >> "$GITHUB_ENV"
