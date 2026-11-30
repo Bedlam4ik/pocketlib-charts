@@ -28,15 +28,35 @@ jobs:
         id: other
         continue-on-error: true
         run: python3 update_other_charts.py
+      - name: Check age of genre and mood catalogue
+        id: mood_age
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=0
+          if [[ -f hardcover-mood.json.gz ]]; then
+            if [[ -f .mood-last-refresh ]]; then
+              last=$(cat .mood-last-refresh)
+            else
+              # First run after introducing the weekly limit.
+              published=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_SHA&path=hardcover-mood.json.gz&per_page=1" --jq '.[0].commit.committer.date')
+              last=$(date -d "$published" +%s)
+            fi
+          fi
+          if (( $(date +%s) - last >= 7 * 86400 )); then echo "due=true" >> "$GITHUB_OUTPUT"; fi
       - name: Build genre and mood catalogue
         id: mood
+        if: steps.mood_age.outputs.due == 'true'
         continue-on-error: true
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
-        run: python3 update_mood.py
+        run: |
+          python3 update_mood.py
+          date +%s > .mood-last-refresh
       - name: Publish charts
         run: |
-          for chart in hardcover-month.json hardcover-year.json nyt.json yandex-week.json hardcover-mood.json.gz; do
+          for chart in hardcover-month.json hardcover-year.json nyt.json yandex-week.json hardcover-mood.json.gz .mood-last-refresh; do
             if [ -f "$chart" ]; then git add "$chart"; fi
           done
           if git diff --cached --quiet; then exit 0; fi
@@ -45,5 +65,5 @@ jobs:
           git commit -m "Update book charts"
           git push
       - name: Report incomplete refresh
-        if: steps.hardcover.outcome == 'failure' || steps.other.outcome == 'failure' || steps.mood.outcome == 'failure'
+        if: steps.hardcover.outcome == 'failure' || steps.other.outcome == 'failure' || steps.mood.outcome == 'failure' || steps.mood_age.outcome == 'failure'
         run: exit 1

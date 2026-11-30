@@ -419,13 +419,13 @@ def hardcover_russian_editions(book, work):
     return editions
 
 
-def storygraph_edition(numbers):
+def storygraph_edition(numbers, title, authors):
     host = "https://app.thestorygraph.com"
     session = build_opener(HTTPCookieProcessor(CookieJar()))
     def fetch(path, **headers):
         for attempt in range(2):
             try:
-                with session.open(Request(host + path, headers=headers), timeout=6) as response:
+                with session.open(Request(host + path, headers={"User-Agent": "PocketLib Hardcover Feed", **headers}), timeout=6) as response:
                     return response.geturl(), response.read(2_000_000).decode("utf8", "replace")
             except HTTPError as error:
                 if error.code < 500 or attempt:
@@ -439,31 +439,60 @@ def storygraph_edition(numbers):
     def plain(value):
         return " ".join(unescape(re.sub(r"<[^>]+>", " ", value)).split())
 
+    def russian_edition(path):
+        params = urlencode({"book_id": path.split("/")[-1], "languages[]": "russian", "commit": "Filter"})
+        _, result = fetch("/filter-editions?" + params, Referer=host + path + "/editions",
+                          Accept="text/javascript, application/javascript",
+                          **{"X-Requested-With": "XMLHttpRequest"})
+        result = result.replace(r'\"', '"').replace(r"\/", "/").replace(r"\n", " ")
+        choices = []
+        for pane in re.split(r'id="book_[0-9a-f-]+"', result)[1:]:
+            title = re.search(r'<h3\b[^>]*>(?:\s*<span\b[^>]*>\s*</span>)?\s*<a\b[^>]*href="' + book_path + r'"[^>]*>(.*?)</a>', pane, re.S)
+            details = plain(pane)
+            number = re.search(r"\bISBN/UID:\s*(97[89]\d{10}|\d{9}[\dX])\b", details)
+            fmt = re.search(r"\bFormat:\s*(Digital|Hardcover|Paperback)\b", details, re.I)
+            if title and number and fmt and re.search(r"\bLanguage:\s*Russian\b", details):
+                choices.append((fmt[1].lower() != "digital", plain(title[1]), number[1]))
+        if choices:
+            _, title, number = min(choices, key=lambda row: row[0])
+            return title, [number]
+
     try:
+        # Start a guest session on a public editions page before using the search form.
+        # Its book ID is used only for session setup, never as a search result.
+        try:
+            fetch("/books/27d226e8-2dde-42a2-93d0-f4e523307e97/editions")
+        except CATALOGUE_ERRORS:
+            pass
+        checked = set()
+        if title and authors:
+            params = urlencode({"search_term": f"{title} {authors[0]}", "turbo_frame": "search_results"})
+            _, page = fetch("/search?" + params, Referer=host + "/", **{"Turbo-Frame": "search_results"})
+            wanted_authors = {compact(name) for name in authors}
+            for path, pane in re.findall(r'<a\b[^>]*href="(' + book_path + r')"[^>]*>(.*?)</a>', page, re.S):
+                fields = re.findall(r"<p\b[^>]*>(.*?)</p>", pane, re.S)
+                if len(fields) < 2 or compact(plain(fields[0])) != compact(title):
+                    continue
+                if compact(plain(fields[1])) not in wanted_authors:
+                    continue
+                if path not in checked:
+                    checked.add(path)
+                    edition = russian_edition(path)
+                    if edition:
+                        return edition
         for isbn in isbn_keys(numbers)[:2]:
             url, page = fetch("/browse?" + urlencode({"search_term": isbn}))
             paths = ([urlparse(url).path] if re.fullmatch(book_path, urlparse(url).path) else
                      list(dict.fromkeys(re.findall(r'href="(' + book_path + r')"', page)))[:3])
             for path in paths:
-                detail = page if url == host + path else fetch(path)[1]
-                if not re.search(r"\bISBN/UID:\s*" + isbn + r"\b", plain(detail)):
+                if path in checked:
                     continue
-                params = urlencode({"book_id": path.split("/")[-1], "languages[]": "russian", "commit": "Filter"})
-                _, result = fetch("/filter-editions?" + params, Referer=host + path + "/editions",
-                                  Accept="text/javascript, application/javascript",
-                                  **{"X-Requested-With": "XMLHttpRequest"})
-                result = result.replace(r'\"', '"').replace(r"\/", "/").replace(r"\n", " ")
-                choices = []
-                for pane in re.split(r'id="book_[0-9a-f-]+"', result)[1:]:
-                    title = re.search(r'<h3\b[^>]*>(.*?)</h3>', pane, re.S)
-                    details = plain(pane)
-                    number = re.search(r"\bISBN/UID:\s*(97[89]\d{10}|\d{9}[\dX])\b", details)
-                    fmt = re.search(r"\bFormat:\s*(Digital|Hardcover|Paperback)\b", details, re.I)
-                    if title and number and fmt and re.search(r"\bLanguage:\s*Russian\b", details):
-                        choices.append((fmt[1].lower() != "digital", plain(title[1]), number[1]))
-                if choices:
-                    _, title, number = min(choices, key=lambda row: row[0])
-                    return title, [number]
+                detail = page if url == host + path else fetch(path)[1]
+                if re.search(r"\bISBN/UID:\s*" + isbn + r"\b", plain(detail)):
+                    checked.add(path)
+                    edition = russian_edition(path)
+                    if edition:
+                        return edition
     except CATALOGUE_ERRORS:
         pass
     return None
@@ -496,7 +525,7 @@ def card(book, previous=None):
         localized_isbns = [isbn]
         status, edition_source = "russian_found", "Фантлаб"
     if not localized_title:
-        storygraph = storygraph_edition(original_isbns)
+        storygraph = storygraph_edition(original_isbns, book["title"], authors)
         if storygraph:
             localized_title, localized_isbns = storygraph
             status, edition_source = "russian_found", "The StoryGraph"
