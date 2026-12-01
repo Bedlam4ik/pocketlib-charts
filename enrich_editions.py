@@ -208,7 +208,7 @@ def process(rows, store, archive, workers, retry_errors=False):
                 rec["invalid_isbns"] = row["russian_isbns"]
                 store.save(row, rec)
             continue
-        if row.get("description") and not rec["checks"]:
+        if row.get("description") and row.get("russian_cover") and not rec["checks"]:
             continue
         old = archive.get(row["id"], {})
         nums = identifiers(row)

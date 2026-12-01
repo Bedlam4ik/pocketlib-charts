@@ -904,7 +904,7 @@ def chart_card(book, record):
             record.update(cover_url=cover(edition), russian_cover=True)
         if not record.get("description") and russian_text(book.get("description")):
             record.update(description=book["description"], description_source="Hardcover", description_language="ru")
-        if (record.get("russian_cover") and record.get("description_language") == "ru") or not due(record, "metadata"):
+        if record.get("russian_isbns") or (record.get("russian_cover") and record.get("description_language") == "ru") or not due(record, "metadata"):
             return {
                 "id": book["id"], "url": "https://hardcover.app/books/" + book["slug"],
                 "original_title": book["title"], "authors": book_authors(book), "published": book.get("release_date"),

@@ -2,7 +2,7 @@ name: Weekly Hardcover charts and catalogue
 on:
   push:
     branches: [main]
-    paths: [fantlab_isbn.py]
+    paths: [fantlab_isbn.py, refresh_review.py]
   workflow_dispatch:
     inputs:
       retry_missing:
@@ -15,6 +15,7 @@ permissions:
   contents: write
 concurrency:
   group: hardcover-weekly
+  cancel-in-progress: ${{ startsWith(github.event.head_commit.message, '[replace-refresh]') }}
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -30,7 +31,7 @@ jobs:
       - name: Install catalogue search dependencies
         run: python3 -m pip install requests beautifulsoup4 Pillow text-unidecode
       - name: Request one fresh pass for unconfirmed works
-        if: inputs.retry_missing
+        if: inputs.retry_missing || startsWith(github.event.head_commit.message, '[replace-refresh]')
         run: echo "FORCE_MISSING_SINCE=$(date +%s)" >> "$GITHUB_ENV"
       - name: Build Hardcover charts
         id: hardcover
@@ -46,12 +47,21 @@ jobs:
         run: |
           python3 update_mood.py
           date +%s > .mood-last-refresh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edition-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            refresh-review.json
+            russian-editions.json.gz
+            edition-enrichment/
       - name: Publish Hardcover data
         env:
           MOOD_RESULT: ${{ steps.mood.outcome }}
         run: |
           files=(hardcover-month.json hardcover-year.json)
           if [[ -f russian-editions.json.gz ]]; then files+=(russian-editions.json.gz); fi
+          if [[ -f refresh-review.json ]]; then files+=(refresh-review.json); fi
           if [[ -d edition-enrichment ]]; then files+=(edition-enrichment); fi
           if [[ "$MOOD_RESULT" == success ]]; then
             files+=(hardcover-mood.json.gz mood-sync .mood-last-refresh)

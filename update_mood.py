@@ -1,5 +1,6 @@
 """Publish popular Hardcover candidates for the PocketLib genre and mood filters."""
 from concurrent.futures import ThreadPoolExecutor
+import os
 import gzip
 import json
 import re
@@ -145,7 +146,8 @@ def cards(books, aliases, previous):
                 and (not local_title or readable_title(old.get("title")))):
             local_title = old.get("title")
             edition = None
-        description = old.get("description") if old.get("description_language") == "ru" else None
+        same_title = compact(old.get("title")) == compact(local_title)
+        description = old.get("description") if same_title and old.get("description_language") == "ru" else None
         if not description and russian_text(book.get("description")):
             description = book["description"]
         local_cover = cover(edition)
@@ -164,6 +166,8 @@ def cards(books, aliases, previous):
             "russian_isbns": local_isbns, "cover_url": local_cover or cover(book), "russian_cover": bool(local_cover),
             "edition_source": "Hardcover" if edition else old.get("edition_source") or old.get("fallback_source"),
             "edition_source_url": old.get("edition_source_url") if old.get("title") == local_title else None,
+            "description_source_url": old.get("description_source_url") if description and description == old.get("description") else None,
+            "cover_source_url": old.get("cover_source_url") if local_cover and old.get("cover_url") == local_cover else None,
             "description_source": old.get("description_source") if description == old.get("description") else "Hardcover" if description else None,
             "description": description,
             "description_language": "ru" if russian_text(description) else None,
@@ -240,7 +244,13 @@ def enrich_missing(rows, archive):
                 row.update(description=description, description_language="ru")
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(lookup, missing))
+        for start in range(0, len(missing), 15):
+            batch = missing[start:start+15]
+            list(pool.map(lookup, batch))
+            for row in batch:
+                remember(archive, row)
+            save_archive(archive)
+            print(f"Translation checks: {start+len(batch)}/{len(missing)} saved", flush=True)
 
 
 def main():
@@ -297,6 +307,9 @@ def main():
             if key not in already_archived and row.get("source") != "FantLab":
                 remember(archive, row)
     rows = list(cards(books, filters, archive))
+    if os.getenv("FORCE_MISSING_SINCE"):
+        present = {r["id"] for r in rows}
+        rows.extend(dict(old) for key,old in old_rows.items() if key not in present and old.get("edition_status") == "unconfirmed")
     enrich_missing(rows, archive)
     retry_deferred_goodreads(rows, archive)
     for row in rows:
@@ -305,9 +318,19 @@ def main():
     from enrich_editions import Store, apply_to_charts, process
     store = Store("edition-enrichment")
     with store.writer():
-        process(rows, store, archive, workers=8)
+        feed_ids = {row["id"] for row in rows}
+        chart_only = [row for key,row in previous.items() if key not in feed_ids]
+        process(rows + chart_only, store, archive, workers=8)
+        for row in chart_only:
+            remember(archive, row)
         from fantlab_curated import add_curated
-        publish_mood(add_curated(rows))
+        for row in rows:
+            remember(archive, row)
+        save_archive(archive)
+        final = add_curated(rows)
+        from refresh_review import write_report
+        write_report(old_rows, final, archive)
+        publish_mood(final)
         apply_to_charts(store)
 
 

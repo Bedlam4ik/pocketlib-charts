@@ -57,18 +57,23 @@ def remember(archive, row):
     if record.get("title") and record["title"] != row["title"]:
         # Keep metadata belonging to the selected edition together.
         for key in ("russian_isbns", "russian_edition_id", "cover_url", "russian_cover", "edition_source",
-                    "edition_source_url", "fallback_source", "translation_kind", "translation_url"):
+                    "edition_source_url", "fallback_source", "translation_kind", "translation_url", "cover_source_url",
+                    "description","description_language","description_source","description_source_url"):
             record.pop(key, None)
     record.update(title=row["title"], edition_status="russian_found")
     for key in ("russian_isbns", "russian_edition_id", "edition_source", "edition_source_url", "fallback_source"):
         if row.get(key):
             record[key] = row[key]
+    if row.get("cover_source_url"):
+        record["cover_source_url"] = row["cover_source_url"]
     if row.get("russian_cover") and row.get("cover_url"):
         record.update(cover_url=row["cover_url"], russian_cover=True)
     desc = row.get("description")
     if desc and (row.get("description_language") == "ru" or
                  ("description_language" not in row and len(re.findall("[А-Яа-яЁё]", desc)) > len(desc) / 3)):
         record.update(description=desc, description_language="ru")
+        if row.get("description_source_url"):
+            record["description_source_url"] = row["description_source_url"]
         if row.get("description_source"):
             record["description_source"] = row["description_source"]
 
