@@ -25,7 +25,7 @@ jobs:
           key: rsl-cards-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: rsl-cards-v1-
       - name: Install catalogue search dependencies
-        run: python3 -m pip install requests beautifulsoup4
+        run: python3 -m pip install requests beautifulsoup4 Pillow text-unidecode
       - name: Request one fresh pass for unconfirmed works
         if: inputs.retry_missing
         run: echo "FORCE_MISSING_SINCE=$(date +%s)" >> "$GITHUB_ENV"
@@ -49,6 +49,7 @@ jobs:
         run: |
           files=(hardcover-month.json hardcover-year.json)
           if [[ -f russian-editions.json.gz ]]; then files+=(russian-editions.json.gz); fi
+          if [[ -d edition-enrichment ]]; then files+=(edition-enrichment); fi
           if [[ "$MOOD_RESULT" == success ]]; then
             files+=(hardcover-mood.json.gz mood-sync .mood-last-refresh)
           fi

@@ -302,7 +302,12 @@ def main():
     for row in rows:
         remember(archive, row)
     save_archive(archive)
-    publish_mood(rows)
+    from enrich_editions import Store, apply_to_charts, process
+    store = Store("edition-enrichment")
+    with store.writer():
+        process(rows, store, archive, workers=8)
+        publish_mood(rows)
+        apply_to_charts(store)
 
 
 
