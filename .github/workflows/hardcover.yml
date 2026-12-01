@@ -1,5 +1,8 @@
 name: Weekly Hardcover charts and catalogue
 on:
+  push:
+    branches: [main]
+    paths: [fantlab_isbn.py]
   workflow_dispatch:
     inputs:
       retry_missing:

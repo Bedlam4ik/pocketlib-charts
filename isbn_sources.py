@@ -172,6 +172,9 @@ def collect(row, isbn, url, title, author, annotation, artwork, needed):
 
 
 def publisher(site, row, isbn, needed):
+    if site == "fantlab":
+        from fantlab_isbn import lookup
+        return lookup(row, isbn, needed)
     if site == "azbooka":
         hits = fetch("https://api.azbooka.ru/api/v3/search/books", params={"q": isbn}).json()["items"]
         for hit in hits[:4]:

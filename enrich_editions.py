@@ -17,7 +17,7 @@ from isbn_sources import google, google_index, norm, number, publisher
 from mood_sync import publish_mood
 
 SITES = ("ast", "eksmo", "azbooka")
-LABEL = {"ast": "АСТ", "eksmo": "Эксмо", "azbooka": "Азбука", "google": "Google Books", "archive": "Архив"}
+LABEL = {"ast": "АСТ", "eksmo": "Эксмо", "azbooka": "Азбука", "google": "Google Books", "archive": "Архив", "fantlab": "Фантлаб"}
 DAY = 86400
 
 
@@ -235,7 +235,7 @@ def process(rows, store, archive, workers, retry_errors=False):
                 )
                 store.save(row, rec)
         pending.append((row, rec))
-    for phase in ("primary", "google", "others"):
+    for phase in ("primary", "fantlab", "google", "others"):
         jobs = []
         for row, rec in pending:
             fields = missing(row, rec)
@@ -248,8 +248,8 @@ def process(rows, store, archive, workers, retry_errors=False):
                 sites = (
                     [first]
                     if phase == "primary"
-                    else ["google"]
-                    if phase == "google"
+                    else [phase]
+                    if phase in ("google", "fantlab")
                     else [s for s in SITES if s != first]
                 )
                 for site in sites:

@@ -81,11 +81,11 @@ class EditionQueueTests(unittest.TestCase):
             first = fetch.call_count, google.call_count
             process([self.row], Store(self.store.directory), {}, 1)
             self.assertEqual(first, (fetch.call_count, google.call_count))
-            self.assertEqual(first, (3, 1))
+            self.assertEqual(first, (4, 1))
 
     def test_retry_only_failed_source_once(self):
         rec = self.store.record(self.row)
-        for site in ("ast", "eksmo", "azbooka", "google"):
+        for site in ("ast", "eksmo", "azbooka", "google", "fantlab"):
             remember(rec, site, "9785170973088", {"status": "error" if site == "ast" else "not_found"})
         self.store.save(self.row, rec)
         with (
