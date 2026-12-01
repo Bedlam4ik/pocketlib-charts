@@ -62,16 +62,22 @@ def meta(doc, key):
     return tag.get("content", "") if tag else ""
 
 
+def author_tokens(value):
+    # Initials can be printed on either side of a surname.
+    value = norm(unidecode(value)).replace("dzh", "j").replace("kh", "h")
+    return value.split()
+
+
 def author_matches(authors, credit):
-    words = norm(unidecode(credit)).split()
+    words = author_tokens(credit)
     for name in authors:
-        parts = norm(unidecode(name)).split()
+        parts = author_tokens(name)
         if not parts:
             continue
         # A type-set name can be in either order. Allow transliteration differences
         # in a surname and require a second matching initial when available.
         surnames = {parts[-1]}
-        if "," in name or "  " in name:
+        if "," in name or "  " in name or (len(parts) == 2 and len(parts[-1]) == 1):
             surnames.add(parts[0])
         for surname in surnames:
             for pos, word in enumerate(words):
@@ -91,7 +97,15 @@ def author_matches(authors, credit):
 
 
 def title_matches(wanted, found):
-    expected, actual = norm(wanted), norm(found)
+    def normalized(title):
+        digits = {"один":"1","два":"2","три":"3","четыре":"4","пять":"5","шесть":"6","семь":"7","восемь":"8","девять":"9","десять":"10"}
+        title = re.sub(r"\bномер\s+(" + "|".join(digits) + r")\b", lambda m: digits[m[1].lower()], title, flags=re.I)
+        return norm(re.sub(r"(?:№|\bномер|\bNo\.?)\s*(?=\d)", " ", title, flags=re.I))
+
+    expected, actual = normalized(wanted), normalized(found)
+    illustrated = re.fullmatch(r"(.+?)\s+с иллюстрациями\s+([А-ЯЁ][а-яё-]+(?:\s+[А-ЯЁ][а-яё-]+){1,2})", found)
+    if illustrated and normalized(illustrated[1]) == expected:
+        return True
     if not expected or not actual:
         return False
     if expected == actual:

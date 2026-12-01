@@ -50,6 +50,10 @@ class EditionQueueTests(unittest.TestCase):
         self.assertNotIn("cover", rec["fields"])
 
     def test_exact_titles_credits_and_isbn(self):
+        self.assertTrue(title_matches("Бойня номер пять", "Бойня №5"))
+        self.assertTrue(title_matches("Коралина", "Коралина с иллюстрациями Криса Ридделла"))
+        self.assertFalse(title_matches("Дом №2", "Дом №3"))
+        self.assertTrue(author_matches(["Кинг С."], "С. Кинг"))
         self.assertTrue(author_matches(["Stephen King"], "Кинг Стивен"))
         self.assertFalse(author_matches(["Fonda Lee"], "Яна Жексембинова"))
         self.assertFalse(title_matches("Дневник слабака", "Дневник слабака. Книга 2"))

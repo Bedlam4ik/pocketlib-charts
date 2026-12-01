@@ -294,7 +294,7 @@ def main():
     already_archived = set(archive)
     for source in (old_rows, previous):
         for key, row in source.items():
-            if key not in already_archived:
+            if key not in already_archived and row.get("source") != "FantLab":
                 remember(archive, row)
     rows = list(cards(books, filters, archive))
     enrich_missing(rows, archive)
@@ -306,7 +306,8 @@ def main():
     store = Store("edition-enrichment")
     with store.writer():
         process(rows, store, archive, workers=8)
-        publish_mood(rows)
+        from fantlab_curated import add_curated
+        publish_mood(add_curated(rows))
         apply_to_charts(store)
 
 
