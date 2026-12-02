@@ -2,9 +2,11 @@
 
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -376,65 +378,129 @@ def reviewed_hardcover_ids(previous, seed):
     return {work_id: hardcover_id for work_id, hardcover_id in result.items() if len(owners[hardcover_id]) == 1}
 
 
-def build(source, previous, seed=None):
-    trusted = reviewed_editions(previous, seed)
-    hardcover_ids = reviewed_hardcover_ids(previous, seed)
-    lanes = GENRES | DISCOVERY
-    listings = {genre: source.popular(tag) for genre, tag in lanes.items()}
-    if "splatterpunk" in listings:
+CATALOG_ERRORS = (requests.RequestException, OSError, EOFError, KeyError, TypeError, ValueError)
+
+
+def lane_candidates(source, genre, tag, previous):
+    listing = list(source.popular(tag))
+    if genre == "splatterpunk":
         known = {b["source_work_id"] for b in previous.get("books", [])
                  if b.get("fantlab_tags", {}).get("233", 0) >= 700}
         known.update(read_json(ROOT / "fantlab-splatter-candidates.json"))
-        listed = {item["work_id"] for item in listings["splatterpunk"]}
-        listings["splatterpunk"] = list(listings["splatterpunk"])
-        for wid in sorted(known - listed):
-            work = source.card("work", wid)
-            rating = work.get("rating") or {}
-            listings["splatterpunk"].append({"work_id": wid, "form": work["work_type"],
-                                            "votes": int(rating.get("voters") or 0),
-                                            "rating": float(rating.get("rating") or 0)})
-    cards = {}
+        listed = {item["work_id"] for item in listing}
+        listing.extend({"work_id": wid} for wid in sorted(known - listed))
+    return listing
+
+
+def candidate_book(source, candidate, genre, trusted, hardcover_ids, local_only):
+    if candidate.get("form") in EXCLUDED_FORMS:
+        return None
+    wid = candidate["work_id"]
+    work = source.card("work", wid, local_only=local_only)
+    if (not work or work["work_type"] in EXCLUDED_FORMS or not int(work.get("work_published") or 0)
+            or int(work.get("work_preparing") or 0)):
+        return None
+    if genre == "splatterpunk":
+        signals = classifier_fields(work)
+        if (signals["fantlab_tags"].get("233", 0) < 700 or signals["fantlab_tags"].get("31", 0) < 600
+                or intense_comedy(signals)):
+            return None
+    edition = choose_edition(source, work, trusted.get(wid, set()), local_only=local_only)
+    if edition is None:
+        return None
+    if "rating" not in candidate:
+        rating = work.get("rating") or {}
+        candidate = {"votes": int(rating.get("voters") or 0), "rating": float(rating.get("rating") or 0)}
+    book = make_book(work, edition, candidate)
+    if wid in hardcover_ids:
+        book["hardcover_id"] = hardcover_ids[wid]
+    return book
+
+
+def refresh(source, previous, seed, lanes, save):
+    trusted = reviewed_editions(previous, seed)
+    hardcover_ids = reviewed_hardcover_ids(previous, seed)
+    previous_books = {b["source_work_id"]: b for b in previous.get("books", [])}
+    members = {}
+    books = {}
+    errors = []
     counts = {}
     discovery_counts = {}
-    for genre, candidates in listings.items():
-        selected = 0
-        local_only = bool(seed and genre not in CORE_GENRES)
-        for candidate in candidates:
-            if candidate["form"] in EXCLUDED_FORMS:
-                continue
-            wid = candidate["work_id"]
-            if wid not in cards:
-                work = source.card("work", wid, local_only=local_only)
-                if not work:
-                    continue
-                if genre == "splatterpunk":
-                    signals = classifier_fields(work)
-                    if (signals["fantlab_tags"].get("233", 0) < 700
-                            or signals["fantlab_tags"].get("31", 0) < 600 or intense_comedy(signals)):
+    legacy_discovery_failed = False
+    for genre, tag in (GENRES | DISCOVERY).items():
+        state = lanes.setdefault(genre, {"results": {}})
+        if state.get("finished_at") and time.time() - state["finished_at"] > 6 * 86400:
+            state = lanes[genre] = {"results": {}}
+        selected = []
+        initial_errors = len(errors)
+        try:
+            if "listing" not in state:
+                state["listing"] = lane_candidates(source, genre, tag, previous)
+                save()
+            for candidate in state["listing"]:
+                key = str(candidate["work_id"])
+                if key not in state["results"]:
+                    try:
+                        book = candidate_book(source, candidate, genre, trusted, hardcover_ids,
+                                              bool(seed and genre not in CORE_GENRES))
+                    except CATALOG_ERRORS as error:
+                        errors.append(f"{genre} work {key}: {error}")
                         continue
-                edition = (choose_edition(source, work, trusted.get(wid, set()), local_only=local_only) if work["work_type"] not in EXCLUDED_FORMS
-                           and int(work.get("work_published") or 0) and not int(work.get("work_preparing") or 0) else None)
-                if edition or not local_only:
-                    cards[wid] = make_book(work, edition, candidate) if edition else None
-            if (book := cards.get(wid)) is not None:
-                if genre == "splatterpunk" and (book["fantlab_tags"].get("233", 0) < 700
-                                               or book["fantlab_tags"].get("31", 0) < 600 or intense_comedy(book)):
-                    continue
-                if wid in hardcover_ids:
-                    book["hardcover_id"] = hardcover_ids[wid]
-                if genre in GENRES:
-                    book["genres"].append(genre)
-                    book["genre_weights"].append(book["fantlab_tags"].get(str(lanes[genre]), 0))
-                selected += 1
-            if genre != "splatterpunk" and selected == TARGET:
-                break
-        counts_for_lane = counts if genre in GENRES else discovery_counts
-        counts_for_lane[genre] = selected
-        if genre in CORE_GENRES and selected < TARGET:
-            raise ValueError(f"Only {selected} eligible FantLab books for {genre}")
-    books = sorted((b for b in cards.values() if b), key=lambda b: (-b["rating_count"], b["id"]))
-    return {"version": 1, "source": "FantLab", "books": books, "genre_counts": counts,
-            "discovery_counts": discovery_counts}
+                    state["results"][key] = book
+                    save()
+                if state["results"][key] is not None:
+                    selected.append(state["results"][key])
+                if genre != "splatterpunk" and len(selected) == TARGET:
+                    break
+            if genre in CORE_GENRES and len(selected) < TARGET:
+                raise ValueError(f"only {len(selected)} verified works")
+        except CATALOG_ERRORS as error:
+            errors.append(f"{genre}: {error}")
+        # Keep last published membership for a partial lane. New confirmed
+        # candidates stay in the journal until this lane is complete.
+        failed = len(errors) > initial_errors
+        if failed:
+            ids = previous.get("lane_ids", {}).get(genre)
+            if ids is None:
+                # Older snapshots stored explicit genres but no discovery membership.
+                legacy_discovery_failed |= genre in DISCOVERY
+                ids = [wid for wid, book in previous_books.items() if
+                       (genre in (book.get("genres") or []) if genre in GENRES else
+                        str(tag) in (book.get("fantlab_tags") or {}))]
+            members[genre] = ids
+            for wid in ids:
+                books.setdefault(wid, previous_books[wid])
+        else:
+            if "finished_at" not in state:
+                state["finished_at"] = time.time()
+                save()
+            members[genre] = [book["source_work_id"] for book in selected]
+            books.update((book["source_work_id"], book) for book in selected)
+        target = counts if genre in GENRES else discovery_counts
+        old_counts = "genre_counts" if genre in GENRES else "discovery_counts"
+        target[genre] = previous.get(old_counts, {}).get(genre, len(members[genre])) if failed else len(members[genre])
+    if legacy_discovery_failed:
+        for wid, book in previous_books.items():
+            books.setdefault(wid, book)
+    output = []
+    for wid, book in books.items():
+        genres = [g for g in GENRES if wid in members[g]]
+        output.append(dict(book, genres=genres, genre_weights=[book["fantlab_tags"].get(str(GENRES[g]), 0)
+                                                               for g in genres]))
+    output.sort(key=lambda book: (-book["rating_count"], book["id"]))
+    # Do not advertise inferred discovery membership as exact on legacy recovery.
+    recorded = {k: ids for k, ids in members.items() if not (
+        legacy_discovery_failed and k in DISCOVERY and k not in previous.get("lane_ids", {})
+        and any(e.startswith((k + ":", k + " work ")) for e in errors))}
+    return {"version": 1, "source": "FantLab", "books": output, "lane_ids": recorded,
+            "genre_counts": counts, "discovery_counts": discovery_counts}, errors
+
+
+def build(source, previous, seed=None):
+    snapshot, errors = refresh(source, previous, seed, {}, lambda: None)
+    if errors:
+        raise ValueError("; ".join(errors))
+    return snapshot
 
 
 def main():
@@ -442,15 +508,63 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "fantlab-native.json.gz")
     parser.add_argument("--cache", type=Path, default=ROOT / ".rsl-cache" / "fantlab-native")
     parser.add_argument("--seed-from", type=Path, help="Reuse reviewed local FantLab comparison data")
+    parser.add_argument("--publish-checkpoints", action="store_true",
+                        help="Back up the journal to the workflow branch during a refresh")
     args = parser.parse_args()
+    journal = args.output.with_name("fantlab-progress.json.gz")
+    # A changed parser must revalidate old decisions. Separate guest, member and seed input.
+    version = hashlib.sha256(b"".join((ROOT / name).read_bytes() for name in
+                             ("fantlab_catalog.py", "fantlab_signals.py", "fantlab-splatter-candidates.json"))).hexdigest()
+    mode = [bool(os.environ.get("FANTLAB_SITE_COOKIE")), str(args.seed_from or "")]
+    last_backup = time.monotonic()
+    dirty = False
+
+    def backup():
+        nonlocal dirty, last_backup
+        if args.publish_checkpoints and dirty:
+            subprocess.run(["bash", str(ROOT / "publish-charts.sh"), journal.name], cwd=journal.parent, check=True)
+            last_backup = time.monotonic()
+            dirty = False
+
+    def save():
+        nonlocal dirty
+        atomic_bytes(journal, gzip.compress(encode(progress), compresslevel=1, mtime=0))
+        dirty = True
+        if time.monotonic() - last_backup >= 120:
+            backup()
+
     try:
         previous = json.loads(gzip.decompress(args.output.read_bytes())) if args.output.is_file() else {}
         source = FantLab(args.cache, args.seed_from)
-        with source.session:
-            snapshot = build(source, previous, args.seed_from)
-        atomic_bytes(args.output, gzip.compress(encode(snapshot), mtime=0))
+        try:
+            progress = json.loads(gzip.decompress(journal.read_bytes())) if journal.is_file() else {}
+        except (gzip.BadGzipFile, EOFError, ValueError) as error:
+            print(f"Unreadable FantLab journal, using last published catalogue: {error}", file=sys.stderr)
+            progress = {}
+        if progress.get("version") != version or progress.get("mode") != mode:
+            progress = {"version": version, "mode": mode, "started": time.time(), "lanes": {}}
+        try:
+            with source.session:
+                snapshot, errors = refresh(source, previous, args.seed_from, progress["lanes"], save)
+        except BaseException:
+            backup()
+            raise
+        if snapshot["books"]:
+            atomic_bytes(args.output, gzip.compress(encode(snapshot), mtime=0))
+        if errors:
+            summary = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary:
+                with open(summary, "a", encoding="utf8") as report:
+                    report.write("### FantLab: incomplete refresh\n\n")
+                    for failure in errors:
+                        report.write(f"- {failure}\n")
+            for msg in errors:
+                print(f"FantLab partial refresh: {msg}", file=sys.stderr)
+            return 1
+        # Publish the completed catalogue and cleared journal together.
+        atomic_bytes(journal, gzip.compress(encode({}), mtime=0))
     except (requests.RequestException, OSError, EOFError, KeyError, TypeError, ValueError) as error:
-        print(f"FantLab update did not replace {args.output.name}: {error}", file=sys.stderr)
+        print(f"FantLab refresh failed for {args.output.name}: {error}", file=sys.stderr)
         return 1
     print(f"Saved {len(snapshot['books'])} FantLab works: {snapshot['genre_counts']}; discovery: {snapshot['discovery_counts']}")
     return 0

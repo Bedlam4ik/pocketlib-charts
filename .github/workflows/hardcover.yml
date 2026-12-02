@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: .rsl-cache
           key: rsl-cards-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -38,7 +38,22 @@ jobs:
         continue-on-error: true
         env:
           FANTLAB_SITE_COOKIE: ${{ secrets.FANTLAB_SITE_COOKIE }}
-        run: python3 fantlab_catalog.py
+        run: python3 fantlab_catalog.py --publish-checkpoints
+      - name: Publish FantLab progress before starting other sources
+        id: fantlab_publish
+        if: always() && steps.fantlab.outcome != 'skipped'
+        continue-on-error: true
+        run: |
+          files=(fantlab-native.json.gz)
+          if [[ -f fantlab-progress.json.gz ]]; then files+=(fantlab-progress.json.gz); fi
+          bash publish-charts.sh "${files[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.fantlab_publish.outcome == 'failure'
+        with:
+          name: fantlab-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            fantlab-native.json.gz
+            fantlab-progress.json.gz
       - name: Build Hardcover charts
         id: hardcover
         continue-on-error: true
@@ -70,9 +85,14 @@ jobs:
           if [[ -f refresh-review.json ]]; then files+=(refresh-review.json); fi
           if [[ -d edition-enrichment ]]; then files+=(edition-enrichment); fi
           if [[ "$MOOD_RESULT" == success ]]; then
-            files+=(fantlab-native.json.gz hardcover-mood.json.gz mood-sync .mood-last-refresh)
+            files+=(hardcover-mood.json.gz mood-sync .mood-last-refresh)
           fi
           bash publish-charts.sh "${files[@]}"
+      - uses: actions/cache/save@v4
+        if: always() && steps.fantlab.outcome != 'skipped'
+        with:
+          path: .rsl-cache
+          key: rsl-cards-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Report incomplete refresh
-        if: steps.fantlab.outcome == 'failure' || steps.hardcover.outcome == 'failure' || steps.mood.outcome == 'failure'
+        if: always() && (steps.fantlab.outcome == 'failure' || steps.fantlab_publish.outcome == 'failure' || steps.hardcover.outcome == 'failure' || steps.mood.outcome == 'failure')
         run: exit 1
