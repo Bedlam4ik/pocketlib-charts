@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 
 from edition_archive import load_archive, remember, save_archive
+from reviewed_editions import rejected
 from mood_sync import publish_mood
 from update import (
     cached_lookup, retry_deferred_goodreads, restore_goodreads_pause, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
@@ -168,6 +169,7 @@ def cards(books, aliases, previous):
             "russian_isbns": local_isbns, "cover_url": local_cover or cover(book), "russian_cover": bool(local_cover),
             "edition_source": "Hardcover" if edition else old.get("edition_source") or old.get("fallback_source"),
             "edition_source_url": old.get("edition_source_url") if old.get("title") == local_title else None,
+            **({k:old[k] for k in ("edition_relation","collection_title") if old.get(k)} if same_title and set(local_isbns or []).intersection(old.get("russian_isbns") or []) else {}),
             "description_source_url": old.get("description_source_url") if description and description == old.get("description") else None,
             "cover_source_url": old.get("cover_source_url") if local_cover and old.get("cover_url") == local_cover else None,
             "description_source": old.get("description_source") if description == old.get("description") else "Hardcover" if description else None,
@@ -221,7 +223,7 @@ def enrich_missing(rows, archive):
             found = catalogue_fallback(row, numbers, authors, record)
         if not found:
             sg = cached_lookup(record, "storygraph", lambda: storygraph_edition(numbers, title, authors, raise_errors=True))
-            if sg:
+            if sg and not rejected(row["id"], sg[1]):
                 found = (*sg, "The StoryGraph", None)
         if not found:
             fl = cached_lookup(record, "fantlab", lambda: fantlab_russian_edition(find_fantlab_work(row, numbers, authors)))
@@ -241,6 +243,8 @@ def enrich_missing(rows, archive):
         if found:
             title, identifiers, source, description = found
             row.update(title=title, russian_isbns=identifiers, edition_status="russian_found", fallback_source=source, edition_source=source)
+            if record.get("edition_relation") and record.get("edition_source_url"):
+                row["edition_relation"] = record["edition_relation"]
             if record.get("edition_source_url"):
                 row["edition_source_url"] = record["edition_source_url"]
             if russian_text(description):

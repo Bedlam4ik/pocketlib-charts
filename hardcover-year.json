@@ -1745,23 +1745,17 @@
         "9781250185433",
         "1250185432"
       ],
-      "cover_url": "https://assets.hardcover.app/edition/32113589/13522a982c0457168acefd900d17bade066eb68b.jpeg",
-      "title": "Стратегия отхода",
+      "title": "Нестандартный протокол",
       "edition_status": "russian_found",
-      "russian_edition_id": 32113589,
-      "russian_cover": true,
-      "description": "Оставшись без неотложных дел, беглый автостраж решает помочь своим бывшим нанимателям в расследовании тёмных делишек корпорации «СерКриз». Помимо прочего за ней числится неудачный проект терраформирования планеты Майла. Возможно, на самом деле «СерКриз» и не собиралась там ничего терраформировать, а занималась противозаконной деятельностью. Сейчас проект перекуплен другой фирмой, и «СерКриз» может захотеть вмешаться в её работу, чтобы замести следы. Автостраж с пересадками летит на Майлу, где познакомится с людьми и ботами, которые назовут его своим другом, и с теми, которые станут его врагами.",
-      "description_source": "Фантлаб",
-      "description_language": "ru",
-      "edition_source_url": null,
-      "translation_url": null,
-      "translation_kind": null,
-      "edition_source": "Hardcover",
+      "russian_cover": false,
+      "edition_source": "Эксмо",
       "russian_isbns": [
-        "9785041137878",
-        "5041137870"
+        "9785041137878"
       ],
-      "rank": 54
+      "rank": 54,
+      "edition_source_url": "https://eksmo.ru/book/strategiya-otkhoda-ITD1107832/",
+      "edition_relation": "contents",
+      "collection_title": "Стратегия отхода"
     },
     {
       "id": 374131,
@@ -2279,14 +2273,16 @@
       "description": "Вернувшись с Майлу, Киллербот обнаруживает, что на него ведётся охота, а доктор Мензах куда-то пропала. По-видимому, она похищена корпорацией «СерКриз». Киллербот решает сделать всё возможное для её освобождения и направляется на станцию Тран-Роллин-Хайфа, где расположена штаб-квартира «СерКриз». Уже по пути он узнаёт, что туда же отправились и другие старые знакомые: Пин-Ли, Ратти и Гуратин. Итак, он на верном пути!",
       "description_source": "Фантлаб",
       "description_language": "ru",
-      "edition_source_url": null,
+      "edition_source_url": "https://eksmo.ru/book/strategiya-otkhoda-ITD1107832/",
       "translation_url": null,
       "translation_kind": null,
-      "edition_source": "Фантлаб",
+      "edition_source": "Эксмо",
       "russian_isbns": [
         "9785041137878"
       ],
-      "rank": 70
+      "rank": 70,
+      "edition_relation": "contents",
+      "collection_title": "Стратегия отхода"
     },
     {
       "id": 459452,

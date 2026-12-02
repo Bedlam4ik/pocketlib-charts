@@ -132,12 +132,13 @@ def description(value):
 def collection_only(row, annotation):
     anthology = re.search(
         r"в (?:этот )?(?:сборник|сборник также) (?:вошли|включены)|в книгу вошл[аи].{0,140}(?:и рассказы|а также)"
-        r"|в (?:настоящее |это )?издание вошли,? помимо",
+        r"|в (?:данное |настоящее |это )?издание вошли(?:,? помимо| (?:две|три|четыре|пять) (?:книги|книг|романа|романов|повести))"
+        r"|(?:два романа|две повести|три романа)[^.]{0,60}под одной обложкой",
         annotation or "",
         re.IGNORECASE,
     )
     collection_work = re.search(
-        r"сборник|антология|collection|stories|anthology",
+        r"сборник|антология|collection|stories|anthology|quartet|omnibus|complete trilogy|тетралогия|трилогия",
         row["title"] + " " + (row.get("original_title") or ""),
         re.IGNORECASE,
     )

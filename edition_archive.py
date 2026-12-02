@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 import re
+from reviewed_editions import review
 import tempfile
 import time
 from pathlib import Path
@@ -41,6 +42,8 @@ def save_archive(archive, directory=Path(".")):
 
 def remember(archive, row):
     record = archive.setdefault(row["id"], {"id": row["id"]})
+    review(record)
+    review(row)
     for key in ("original_title", "authors"):
         if row.get(key):
             record[key] = row[key]
@@ -54,14 +57,14 @@ def remember(archive, row):
         return
     if not row.get("title"):
         return
-    if record.get("title") and record["title"] != row["title"]:
+    if record.get("title") and (record["title"] != row["title"] or (row.get("russian_isbns") and record.get("russian_isbns") and set(row["russian_isbns"]).isdisjoint(record["russian_isbns"]))):
         # Keep metadata belonging to the selected edition together.
-        for key in ("russian_isbns", "russian_edition_id", "cover_url", "russian_cover", "edition_source",
+        for key in ("edition_relation", "collection_title", "russian_isbns", "russian_edition_id", "cover_url", "russian_cover", "edition_source",
                     "edition_source_url", "fallback_source", "translation_kind", "translation_url", "cover_source_url",
                     "description","description_language","description_source","description_source_url"):
             record.pop(key, None)
     record.update(title=row["title"], edition_status="russian_found")
-    for key in ("russian_isbns", "russian_edition_id", "edition_source", "edition_source_url", "fallback_source"):
+    for key in ("edition_relation", "collection_title", "russian_isbns", "russian_edition_id", "edition_source", "edition_source_url", "fallback_source"):
         if row.get(key):
             record[key] = row[key]
     if row.get("cover_source_url"):

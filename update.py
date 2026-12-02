@@ -1,6 +1,7 @@
 """Publish ordered Hardcover charts suitable for PocketLib."""
 from concurrent.futures import ThreadPoolExecutor
 from edition_archive import GoodreadsDeferred, due, load_archive, mark, remember, save_archive
+from reviewed_editions import rejected
 from html import unescape
 from http.client import HTTPException
 from http.cookiejar import CookieJar
@@ -440,7 +441,7 @@ def hardcover_russian_editions(book, work):
     editions = []
     for row in book["editions"]:
         title = compact(row.get("title"))
-        if not title or row.get("id") in REJECTED_HARDCOVER_EDITION_IDS:
+        if rejected(book.get("id"), isbns(row)) or not title or row.get("id") in REJECTED_HARDCOVER_EDITION_IDS:
             continue
         catalogue_titles = set().union(*(titles_by_isbn.get(isbn, set()) for isbn in isbn_keys(isbns(row))))
         if not catalogue_titles or title in catalogue_titles:
@@ -597,7 +598,7 @@ def retry_deferred_goodreads(rows, archive, wait=True):
         record = archive[row["id"]]
         result = cached_lookup(record, "goodreads_editions",
                                lambda: goodreads_edition(row.get("isbns") or [], row.get("authors") or []))
-        if result:
+        if result and not rejected(row["id"], result[1]):
             title, numbers, url = result
             row.update(title=title, russian_isbns=numbers, edition_status="russian_found",
                        edition_source="Goodreads", fallback_source="Goodreads", edition_source_url=url)
@@ -606,7 +607,7 @@ def retry_deferred_goodreads(rows, archive, wait=True):
 
 def catalogue_fallback(book, numbers, authors, record=None):
     found = cached_lookup(record, "litres", lambda: litres_edition(book, numbers, authors))
-    if found:
+    if found and not rejected(book["id"], found[1]):
         return found
     known = VERIFIED_LOCAL_TITLES.get(book["id"])
     if known:
@@ -620,7 +621,7 @@ def catalogue_fallback(book, numbers, authors, record=None):
         ("azbooka", "Азбука", lambda: azbooka_edition(original, authors)),
     ):
         edition = cached_lookup(record, key, lookup)
-        if edition:
+        if edition and not rejected(book["id"], edition[1]):
             title, identifiers, url = edition
             if record is not None:
                 record["edition_source_url"] = url
@@ -632,7 +633,7 @@ def catalogue_fallback(book, numbers, authors, record=None):
         for site in ("eksmo", "rsl", "ast", "corpus"):
             key = site + ("_title_search" if stage == "title" else "_work_search")
             result = cached_lookup(record, key, lambda: discover(site, original, authors[0], stage=stage, isbns=numbers))
-            if result:
+            if result and not rejected(book["id"], [result[1]]):
                 title, isbn, relation, url = result
                 if record is not None:
                     record.update(edition_source_url=url, edition_relation=relation)
@@ -763,7 +764,7 @@ def card(book, previous=None, record=None):
         status, edition_source = "russian_found", previous.get("edition_source") or previous.get("fallback_source")
     if not localized_title:
         storygraph = cached_lookup(record, "storygraph", lambda: storygraph_edition(original_isbns, book["title"], authors, raise_errors=True))
-        if storygraph:
+        if storygraph and not rejected(book["id"], storygraph[1]):
             localized_title, localized_isbns = storygraph
             status, edition_source = "russian_found", "The StoryGraph"
     try:
@@ -802,7 +803,7 @@ def card(book, previous=None, record=None):
             edition_source, status = previous.get("edition_source"), "russian_found"
         if not localized_isbns and compact(localized_title) == compact(previous.get("title")):
             localized_isbns = previous.get("russian_isbns") or []
-        if not description_source and previous.get("description_language") == "ru":
+        if not description_source and previous.get("description_language") == "ru" and compact(previous.get("title")) == compact(localized_title) and (not localized_isbns or not previous.get("russian_isbns") or set(localized_isbns).intersection(previous["russian_isbns"])):
             description, description_source = previous.get("description"), previous.get("description_source") or previous.get("edition_source") or previous.get("fallback_source") or "Каталог"
             if description_source == "АСТ" and (description or "").rstrip().endswith(("...", "…")):
                 full_description, source = publisher_description(book["id"])
@@ -819,8 +820,7 @@ def card(book, previous=None, record=None):
                 description, description_source = annotation, edition_source
     other_editions = (match or {}).get("editions") or []
     if localized_title and not description_source:
-        numbers = localized_isbns + [isbn for row in russian_editions for isbn in isbns(row)]
-        numbers += [isbn for row in other_editions for isbn in (row.get("isbn") or "").split(",")]
+        numbers = localized_isbns
         numbers = isbn_keys(numbers)[:16]
         if publisher_edition:
             description_from_publisher, publisher = boys_and_books_description(publisher_edition[1]), "Boys&Books"
@@ -880,6 +880,7 @@ def card(book, previous=None, record=None):
         "cover_url": localized_cover or (cover(book) if status != "unconfirmed" else None),
         "russian_cover": bool(localized_cover),
         "edition_status": status,
+        "edition_relation": (record or {}).get("edition_relation") if extra_source else None,
         "edition_source_url": (record or {}).get("edition_source_url") if extra_source else None,
         "translation_kind": (translation or {}).get("kind"),
         "translation_url": (translation or {}).get("url"),
@@ -913,7 +914,7 @@ def chart_card(book, record):
                 "cover_url": record.get("cover_url") or cover(book),
                 **{k: record.get(k) for k in ("title", "edition_status", "russian_edition_id", "russian_cover",
                                                "description", "description_source", "description_language",
-                                               "edition_source_url", "translation_url", "translation_kind")},
+                                               "edition_source_url", "translation_url", "translation_kind", "edition_relation", "collection_title")},
                 "edition_source": record.get("edition_source") or record.get("fallback_source"),
                 "russian_isbns": record.get("russian_isbns") or [],
             }

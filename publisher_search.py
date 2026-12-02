@@ -529,6 +529,9 @@ def detail(site, html, titles, names, possible_isbns=None):
             if norm(full) not in allowed and any(norm(full).startswith(t + " ") for t in allowed if t):
                 if marc(doc, {"490", "830"}, {"a"}) or marc(doc, {"245"}, {"n", "p"}):
                     return
+    # An explicitly composite original cannot confirm an individual work by the local title alone.
+    if site != "rsl" and not original and any(re.search(r"\bomnibus\b|\s\+\s", name, re.I) for name in originals):
+        return
     if site == "rsl" and not original:
         # Some MARC records omit the parallel title but preserve both parts of
         # an eponymous autobiography plus the language of the translated text.
