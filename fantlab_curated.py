@@ -82,6 +82,11 @@ def add_curated(rows, native=None, curated=None):
     by_key = {}
     for row in rows:
         by_key.setdefault(work_key(row), []).append(row)
+    by_edition = {}
+    for row in rows:
+        if row.get("edition_relation") != "contents":
+            for isbn in row.get("russian_isbns") or []:
+                by_edition.setdefault((isbn, row["title"].casefold()), set()).add(row["id"])
     native_rows = {b["id"]: dict(b) for b in native}
     for old in curated:
         current = native_rows.get(old["id"])
@@ -103,6 +108,14 @@ def add_curated(rows, native=None, curated=None):
         matched = by_id.get(book.get("hardcover_id")) or by_work.get(book["fantlab_work_id"])
         if matched is None and not book.get("hardcover_id") and len(candidates) == 1:
             matched = candidates[0]
+        if matched is None and not book.get("hardcover_id") and book.get("edition_relation") != "contents":
+            owners = set().union(*(by_edition.get((isbn, book["title"].casefold()), set())
+                                   for isbn in book.get("russian_isbns") or []))
+            if len(owners) == 1:
+                candidate = by_id[next(iter(owners))]
+                authors = {name.casefold() for name in book.get("original_authors") or []}
+                if authors and authors == {name.casefold() for name in candidate["authors"]}:
+                    matched = candidate
         if matched is not None and matched.get("fantlab_work_id", book["fantlab_work_id"]) == book["fantlab_work_id"]:
             use_confirmed_edition(matched, book)
             merge_signals(matched, book)

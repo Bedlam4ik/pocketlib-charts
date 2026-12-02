@@ -3,12 +3,13 @@
 import argparse
 import gzip
 import json
+import os
 import re
 import sys
 import time
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -57,12 +58,12 @@ class FantLab:
         self.session.headers["User-Agent"] = "PocketLib/1.0 (https://github.com/Bedlam4ik/pocketlib-charts)"
         self.next_request = 0.0
 
-    def request(self, url, params=None):
+    def request(self, url, params=None, headers=None):
         for attempt in range(2):
             time.sleep(max(0, self.next_request - time.monotonic()))
             self.next_request = time.monotonic() + 0.55
             try:
-                response = self.session.get(url, params=params, timeout=(5, 12))
+                response = self.session.get(url, params=params, headers=headers, timeout=(5, 12))
                 response.raise_for_status()
                 return response.content
             except requests.RequestException as error:
@@ -79,6 +80,17 @@ class FantLab:
 
     def popular(self, tag):
         tags = {18: (1, 18), 233: (31, 233)}.get(tag, (tag,))
+        if tag == 233:
+            # Keep the guest page and a member result in separate caches.
+            cookie = os.environ.get("FANTLAB_SITE_COOKIE", "").strip()
+            path = "splatter-member.json" if cookie else "splatter-guest.json"
+            if (data := self.cached(path, 6)) is not None:
+                return data
+            raw = self.request(f"{SITE}/bygenre", {**{f"wg{k}": "on" for k in tags}, "sort": "marks"},
+                               headers={"Cookie": cookie} if cookie else None)
+            rows = member_ranking(self, raw, cookie) if cookie else parse_popular(raw)
+            atomic_bytes(self.cache / path, encode(rows))
+            return rows
         path = "rank-" + "-".join(map(str, tags)) + ".json"
         if (data := self.cached(path, 6)) is not None:
             return data
@@ -109,7 +121,45 @@ class FantLab:
         return data
 
 
+def member_ranking(source, raw, cookie):
+    rows = []
+    seen_pages = set()
+    while True:
+        page, total, table = ranking_table(raw)
+        start = len(rows) + 1
+        if total == 0 and not rows and not page:
+            return []
+        if not page or [r["rank"] for r in page] != list(range(start, start + len(page))):
+            raise ValueError("Incomplete member ranking or expired FantLab session")
+        rows.extend(page)
+        if len(rows) == total:
+            if len({r["work_id"] for r in rows}) != total:
+                raise ValueError("Duplicate FantLab work in member ranking")
+            return rows
+        next_page = len(seen_pages) + 2
+        for link in table.find_all("a", href=True):
+            href = urljoin(SITE, link["href"])
+            dest = urlsplit(href)
+            if (dest.scheme != "https" or dest.netloc != "fantlab.ru" or dest.path != "/bygenre"
+                    or href in seen_pages):
+                continue
+            query = parse_qs(dest.query)
+            if (query.get("page") == [str(next_page)] or link.get_text(strip=True) == str(next_page)):
+                seen_pages.add(href)
+                raw = source.request(href, headers={"Cookie": cookie})
+                break
+        else:
+            raise ValueError("FantLab member ranking is incomplete; check FANTLAB_SITE_COOKIE")
+
+
 def parse_popular(raw):
+    rows, count, _ = ranking_table(raw)
+    if [r["rank"] for r in rows] != list(range(1, (count if len(rows) > 50 else min(50, count)) + 1)):
+        raise ValueError("FantLab ranking page is incomplete")
+    return rows
+
+
+def ranking_table(raw):
     doc = BeautifulSoup(raw, "html.parser", from_encoding="utf-8")
     header = doc.find(string=re.compile(r"Найденные произведения \(\d+\s+шт\.\)"))
     if not header:
@@ -132,12 +182,10 @@ def parse_popular(raw):
         rows.append({"work_id": int(link["href"][5:]), "form": form,
                      "rank": int(rank.get_text(strip=True).rstrip(".")),
                      "votes": int("".join(rating[2].split())), "rating": float(rating[1])})
-    if [r["rank"] for r in rows] != list(range(1, min(50, count) + 1)):
-        raise ValueError("FantLab ranking page is incomplete")
     votes = [r["votes"] for r in rows]
     if votes != sorted(votes, reverse=True) or len({r["work_id"] for r in rows}) != len(rows):
         raise ValueError("Unexpected FantLab popularity order or duplicate work")
-    return rows
+    return rows, count, doc
 
 
 def norm(value):
@@ -164,15 +212,18 @@ def valid_isbn(raw):
     return None
 
 
-def published_editions(work):
+def published_editions(work, collections=False):
     keys = title_keys(work)
     editions = {}
     for block in (work.get("editions_blocks") or {}).values():
         if not isinstance(block, dict) or block.get("block") not in MEDIA:
             continue
         for row in block.get("list") or []:
-            if (row.get("lang_code") != "ru" or int(row.get("type") or 0) != 10 or int(row.get("samizdat") or 0)
-                    or norm(row.get("name")) not in keys or not 0 < int(row.get("year") or 0) <= time.gmtime().tm_year):
+            if (row.get("lang_code") != "ru" or int(row.get("samizdat") or 0)
+                    or not 0 < int(row.get("year") or 0) <= time.gmtime().tm_year):
+                continue
+            standalone = int(row.get("type") or 0) == 10 and norm(row.get("name")) in keys
+            if standalone == collections:
                 continue
             # A planned release can carry a year before it reaches print.
             if row.get("plandate") or row.get("plandate_txt"):
@@ -207,11 +258,29 @@ def choose_edition(source, work, trusted, local_only=False):
         if eid in trusted:
             cover = cover_url(f"/images/editions/big/{eid}") if row.get("pic_num") else ""
             raw_isbns = re.split(r"[,;|]", row.get("isbn") or "")
-            return eid, row["name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover
+            return eid, row["name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover, None
         edition = source.card("edition", eid, local_only=local_only)
         if edition and edition_contains_work(edition, work):
             raw_isbns = edition.get("isbns") or []
-            return eid, edition["edition_name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover_url(edition.get("image"))
+            return eid, edition["edition_name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover_url(edition.get("image")), None
+    for row in published_editions(work, collections=True):
+        eid = int(row["edition_id"])
+        card = source.card("edition", eid, local_only=local_only)
+        if not card or card.get("lang_code") != "ru" or card.get("edition_type") not in {
+                "авторский сборник", "антология", "сборник"}:
+            continue
+        for line in card.get("content") or []:
+            if re.search(r"\b(?:отрывок|фрагмент|в сокращении)\b", BeautifulSoup(line, "html.parser").get_text(" "), re.I):
+                continue
+            doc = BeautifulSoup(line, "html.parser")
+            for link in doc.find_all("a", href=True):
+                if link["href"] not in (f"/work{work['work_id']}", f"{SITE}/work{work['work_id']}"):
+                    continue
+                title = link.get_text(" ", strip=True)
+                if not title or not card.get("edition_name"):
+                    continue
+                # The collection's cover/ISBN identify the container, not this work.
+                return eid, title, [], "", card["edition_name"]
     return None
 
 
@@ -249,7 +318,7 @@ def series_id(work):
 
 
 def make_book(work, edition, candidate):
-    eid, title, isbns, cover = edition
+    eid, title, isbns, cover, collection = edition
     work_id = int(work["work_id"])
     work_url = f"{SITE}/work{work_id}"
     description = BeautifulSoup(work.get("work_description") or "", "html.parser").get_text(" ", strip=True)
@@ -260,6 +329,7 @@ def make_book(work, edition, candidate):
     series = series_id(work)
     return {"id": ID_OFFSET + work_id, "source": "FantLab", "source_work_id": work_id,
             **({"fantlab_series_id": series} if series else {}),
+            **({"edition_relation": "contents", "collection_title": collection} if collection else {}),
             "fantlab_edition_id": eid, "fantlab_form": work["work_type"], **classifier_fields(work),
             "url": work_url, "title": title, "original_title": work.get("work_name_orig") or work["work_name"],
             "authors": authors, "original_authors": original_authors, "published": f"{year:04}-01-01" if year else None,
@@ -275,7 +345,7 @@ def make_book(work, edition, candidate):
 
 
 def reviewed_editions(previous, seed):
-    trusted = {book["source_work_id"]: {book["fantlab_edition_id"]} for book in previous.get("books", [])}
+    trusted = {book["source_work_id"]: {book["fantlab_edition_id"]} for book in previous.get("books", []) if book.get("edition_relation") != "contents"}
     if seed:
         for file in ("pop-fl.json", "aligned.json"):
             for shelf in read_json(seed / file)["genres"].values():
@@ -311,6 +381,18 @@ def build(source, previous, seed=None):
     hardcover_ids = reviewed_hardcover_ids(previous, seed)
     lanes = GENRES | DISCOVERY
     listings = {genre: source.popular(tag) for genre, tag in lanes.items()}
+    if "splatterpunk" in listings:
+        known = {b["source_work_id"] for b in previous.get("books", [])
+                 if b.get("fantlab_tags", {}).get("233", 0) >= 700}
+        known.update(read_json(ROOT / "fantlab-splatter-candidates.json"))
+        listed = {item["work_id"] for item in listings["splatterpunk"]}
+        listings["splatterpunk"] = list(listings["splatterpunk"])
+        for wid in sorted(known - listed):
+            work = source.card("work", wid)
+            rating = work.get("rating") or {}
+            listings["splatterpunk"].append({"work_id": wid, "form": work["work_type"],
+                                            "votes": int(rating.get("voters") or 0),
+                                            "rating": float(rating.get("rating") or 0)})
     cards = {}
     counts = {}
     discovery_counts = {}
@@ -325,12 +407,18 @@ def build(source, previous, seed=None):
                 work = source.card("work", wid, local_only=local_only)
                 if not work:
                     continue
+                if genre == "splatterpunk":
+                    signals = classifier_fields(work)
+                    if (signals["fantlab_tags"].get("233", 0) < 700
+                            or signals["fantlab_tags"].get("31", 0) < 600 or intense_comedy(signals)):
+                        continue
                 edition = (choose_edition(source, work, trusted.get(wid, set()), local_only=local_only) if work["work_type"] not in EXCLUDED_FORMS
                            and int(work.get("work_published") or 0) and not int(work.get("work_preparing") or 0) else None)
                 if edition or not local_only:
                     cards[wid] = make_book(work, edition, candidate) if edition else None
             if (book := cards.get(wid)) is not None:
-                if genre == "splatterpunk" and (book["fantlab_tags"].get("233", 0) < 700 or intense_comedy(book)):
+                if genre == "splatterpunk" and (book["fantlab_tags"].get("233", 0) < 700
+                                               or book["fantlab_tags"].get("31", 0) < 600 or intense_comedy(book)):
                     continue
                 if wid in hardcover_ids:
                     book["hardcover_id"] = hardcover_ids[wid]
@@ -338,7 +426,7 @@ def build(source, previous, seed=None):
                     book["genres"].append(genre)
                     book["genre_weights"].append(book["fantlab_tags"].get(str(lanes[genre]), 0))
                 selected += 1
-            if selected == TARGET:
+            if genre != "splatterpunk" and selected == TARGET:
                 break
         counts_for_lane = counts if genre in GENRES else discovery_counts
         counts_for_lane[genre] = selected

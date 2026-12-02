@@ -36,6 +36,8 @@ jobs:
       - name: Refresh native FantLab recommendations
         id: fantlab
         continue-on-error: true
+        env:
+          FANTLAB_SITE_COOKIE: ${{ secrets.FANTLAB_SITE_COOKIE }}
         run: python3 fantlab_catalog.py
       - name: Build Hardcover charts
         id: hardcover
