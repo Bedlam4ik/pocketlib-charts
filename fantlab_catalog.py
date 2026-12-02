@@ -1,0 +1,349 @@
+"""Build the PocketLib FantLab catalogue from popular books and verified editions."""
+
+import argparse
+import gzip
+import json
+import re
+import sys
+import time
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import urljoin, urlsplit
+
+import requests
+from bs4 import BeautifulSoup
+
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://fantlab.ru"
+API = "https://api.fantlab.ru"
+GENRES = {"horror": 31, "fantasy": 19, "mystery": 34, "science-fiction": 1,
+          "childrens": 107, "humor": 48, "adventure": 52, "historical-fiction": 37}
+EXCLUDED_FORMS = {"Цикл", "Условный цикл", "Межавторский цикл", "Сборник", "Антология", "Отрывок"}
+MEDIA = {"paper", "digital", "ebook"}
+ID_OFFSET = 1_000_000_000
+TARGET = 10
+
+
+def atomic_bytes(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temp = Path(stream.name)
+        stream.write(data)
+    try:
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+class FantLab:
+    def __init__(self, cache, seed=None):
+        self.cache = cache
+        self.seed = seed
+        self.session = requests.Session()
+        self.session.headers["User-Agent"] = "PocketLib/1.0 (https://github.com/Bedlam4ik/pocketlib-charts)"
+        self.next_request = 0.0
+
+    def request(self, url, params=None):
+        for attempt in range(2):
+            time.sleep(max(0, self.next_request - time.monotonic()))
+            self.next_request = time.monotonic() + 0.55
+            try:
+                response = self.session.get(url, params=params, timeout=(5, 12))
+                response.raise_for_status()
+                return response.content
+            except requests.RequestException as error:
+                status = error.response.status_code if error.response is not None else None
+                if attempt or (status is not None and status < 500):
+                    raise
+                time.sleep(0.8)
+
+    def cached(self, path, max_age):
+        file = self.cache / path
+        if file.is_file() and time.time() - file.stat().st_mtime <= max_age * 86400:
+            return read_json(file)
+        return None
+
+    def popular(self, tag):
+        path = f"rank-{tag}.json"
+        if (data := self.cached(path, 6)) is not None:
+            return data
+        source = self.seed / "fl-http" / f"wg{tag}_sort.html.gz" if self.seed else None
+        raw = gzip.decompress(source.read_bytes()) if source and source.is_file() else self.request(
+            f"{SITE}/bygenre", {f"wg{tag}": "on", "sort": "marks"})
+        rows = parse_popular(raw)
+        atomic_bytes(self.cache / path, encode(rows))
+        return rows
+
+    def card(self, resource, identifier):
+        path = f"{resource}-{identifier}.json"
+        if (data := self.cached(path, 21)) is not None:
+            return data
+        seed = self.seed / "fl-work" / f"{identifier}.json" if self.seed and resource == "work" else None
+        data = read_json(seed) if seed and seed.is_file() else json.loads(
+            self.request(f"{API}/{resource}/{identifier}/extended"))
+        if int(data[f"{resource}_id"]) != identifier:
+            raise ValueError(f"Unexpected FantLab {resource} ID for {identifier}")
+        if resource == "work" and not {"authors", "classificatory", "editions_blocks", "work_name", "work_type"} <= data.keys():
+            raise ValueError(f"Incomplete FantLab work card {identifier}")
+        if resource == "edition" and not {"content", "edition_name", "edition_type", "lang_code"} <= data.keys():
+            raise ValueError(f"Incomplete FantLab edition card {identifier}")
+        atomic_bytes(self.cache / path, encode(data))
+        return data
+
+
+def parse_popular(raw):
+    doc = BeautifulSoup(raw, "html.parser", from_encoding="utf-8")
+    header = doc.find(string=re.compile(r"Найденные произведения \(\d+\s+шт\.\)"))
+    if not header:
+        raise ValueError("FantLab returned no ranked works table")
+    count = int(re.search(r"\((\d+)", header)[1])
+    table = header.find_parent("table")
+    rows = []
+    for row in table.select("tr"):
+        link = row.find("a", href=re.compile(r"^/work\d+$"))
+        rank = row.select_one("span.hidden-numbers")
+        if not link or not rank:
+            continue
+        score = row.find("nobr")
+        rating = re.fullmatch(r"([\d.]+)\s+\(([\d\s]+)\)", score.get_text(" ", strip=True)) if score else None
+        if not rating:
+            raise ValueError("FantLab ranking row lacks rating count")
+        meta = link.find_parent("td").find("font", color="gray")
+        form = meta.get_text(" ", strip=True).strip("()") if meta else ""
+        form = re.sub(r",\s*\d{4}\s*г\.$", "", form)
+        rows.append({"work_id": int(link["href"][5:]), "form": form,
+                     "rank": int(rank.get_text(strip=True).rstrip(".")),
+                     "votes": int("".join(rating[2].split())), "rating": float(rating[1])})
+    if [r["rank"] for r in rows] != list(range(1, min(50, count) + 1)):
+        raise ValueError("FantLab ranking page is incomplete")
+    votes = [r["votes"] for r in rows]
+    if votes != sorted(votes, reverse=True) or len({r["work_id"] for r in rows}) != len(rows):
+        raise ValueError("Unexpected FantLab popularity order or duplicate work")
+    return rows
+
+
+def norm(value):
+    return "".join(c for c in (value or "").casefold().replace("ё", "е") if c.isalnum())
+
+
+def title_keys(work):
+    keys = {norm(value) for value in (work["work_name"], work.get("work_name_orig"), *(work.get("work_name_alts") or [])) if value}
+    for language in work.get("translations") or []:
+        if language.get("lang_code") == "ru":
+            keys.update(norm(t["title"]) for translation in language.get("translations") or []
+                        for t in translation.get("titles") or [] if t.get("title"))
+    return keys
+
+
+def valid_isbn(raw):
+    value = re.sub(r"[^0-9Xx]", "", raw).upper()
+    if re.fullmatch(r"\d{13}", value) and value.startswith(("978", "979")):
+        check = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(value))
+        return value if check % 10 == 0 else None
+    if re.fullmatch(r"\d{9}[\dX]", value):
+        check = sum((10 - i) * (10 if d == "X" else int(d)) for i, d in enumerate(value))
+        return value if check % 11 == 0 else None
+    return None
+
+
+def published_editions(work):
+    keys = title_keys(work)
+    editions = {}
+    for block in (work.get("editions_blocks") or {}).values():
+        if not isinstance(block, dict) or block.get("block") not in MEDIA:
+            continue
+        for row in block.get("list") or []:
+            if (row.get("lang_code") != "ru" or int(row.get("type") or 0) != 10 or int(row.get("samizdat") or 0)
+                    or norm(row.get("name")) not in keys or not 0 < int(row.get("year") or 0) <= time.gmtime().tm_year):
+                continue
+            # A planned release can carry a year before it reaches print.
+            if row.get("plandate") or row.get("plandate_txt"):
+                continue
+            editions[int(row["edition_id"])] = row
+    return sorted(editions.values(), key=lambda row: (not bool(row.get("pic_num")), not bool(row.get("isbn")),
+                                                     -int(row["year"]), int(row["edition_id"])))
+
+
+def edition_contains_work(card, work):
+    if card.get("lang_code") != "ru" or card.get("edition_type") != "авторская книга":
+        return False
+    contents = " ".join(card.get("content") or [])
+    links = {int(value) for value in re.findall(r'''href=["'](?:https://fantlab\.ru)?/work(\d+)["']''', contents)}
+    work_id = int(work["work_id"])
+    children = {int(child["work_id"]) for child in work.get("children") or [] if child.get("work_id")}
+    return work_id in links and links <= {work_id, *children}
+
+
+def cover_url(value):
+    link = urljoin(SITE, value or "")
+    target = urlsplit(link)
+    return link if target.scheme == "https" and target.netloc == "fantlab.ru" and target.path.startswith("/images/editions/") else ""
+
+
+def choose_edition(source, work, trusted):
+    candidates = published_editions(work)
+    preferred = norm(work["work_name"])
+    for row in sorted(candidates, key=lambda candidate: (int(candidate["edition_id"]) not in trusted,
+                                                           norm(candidate["name"]) != preferred))[:5]:
+        eid = int(row["edition_id"])
+        if eid in trusted:
+            cover = cover_url(f"/images/editions/big/{eid}") if row.get("pic_num") else ""
+            raw_isbns = re.split(r"[,;|]", row.get("isbn") or "")
+            return eid, row["name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover
+        edition = source.card("edition", eid)
+        if edition_contains_work(edition, work):
+            raw_isbns = edition.get("isbns") or []
+            return eid, edition["edition_name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover_url(edition.get("image"))
+    return None
+
+
+def tag_weights(work):
+    weights = {}
+    pending = [node for group in (work.get("classificatory") or {}).get("genre_group") or []
+               for node in group.get("genre") or []]
+    while pending:
+        node = pending.pop()
+        pending.extend(node.get("genre") or [])
+        if node.get("genre_id") is not None and node.get("percent") is not None:
+            key = str(int(node["genre_id"]))
+            weight = min(1000, max(0, round(float(node["percent"]) * 1000)))
+            weights[key] = max(weight, weights.get(key, 0))
+    return weights
+
+
+def series_id(work):
+    work_id = int(work["work_id"])
+    roots = work.get("work_root_saga") or []
+    if isinstance(roots, dict):
+        roots = [roots]
+    paths = (work.get("parents") or {}).get("cycles") or []
+    nearest = [parent for path in paths for parent in reversed(path)]
+    for parent in [*roots, work.get("work_parent"), *nearest]:
+        if not isinstance(parent, dict) or "цикл" not in (parent.get("work_type") or "").casefold():
+            continue
+        candidate = str(parent.get("work_id") or "")
+        if candidate.isdigit() and 0 < int(candidate) != work_id:
+            return int(candidate)
+    return None
+
+
+def make_book(work, edition, candidate):
+    eid, title, isbns, cover = edition
+    work_id = int(work["work_id"])
+    work_url = f"{SITE}/work{work_id}"
+    description = BeautifulSoup(work.get("work_description") or "", "html.parser").get_text(" ", strip=True)
+    authors = list(dict.fromkeys(a["name"] for a in work.get("authors") or [] if a.get("name") and a.get("type") == "autor"))
+    original_authors = list(dict.fromkeys(a.get("name_orig") or a["name"] for a in work.get("authors") or []
+                                         if a.get("name") and a.get("type") == "autor"))
+    year = int(work.get("work_year") or 0)
+    series = series_id(work)
+    return {"id": ID_OFFSET + work_id, "source": "FantLab", "source_work_id": work_id,
+            **({"fantlab_series_id": series} if series else {}),
+            "fantlab_edition_id": eid, "fantlab_form": work["work_type"], "fantlab_tags": tag_weights(work),
+            "url": work_url, "title": title, "original_title": work.get("work_name_orig") or work["work_name"],
+            "authors": authors, "original_authors": original_authors, "published": f"{year:04}-01-01" if year else None,
+            "rating": round(candidate["rating"] / 2, 3), "rating_count": candidate["votes"],
+            "edition_status": "russian_found", "edition_source": "FantLab", "edition_source_url": f"{SITE}/edition{eid}",
+            "isbns": [], "russian_isbns": isbns, "cover_url": cover, "russian_cover": bool(cover),
+            "cover_source_url": f"{SITE}/edition{eid}" if cover else None,
+            "description": description or None, "description_language": "ru" if description else None,
+            "description_source": "FantLab" if description else None,
+            "description_source_url": work_url if description else None,
+            "genres": [], "genre_weights": [], "moods": [], "top_moods": [], "mood_weights": [],
+            "intense": False, "intense_score": 0}
+
+
+def reviewed_editions(previous, seed):
+    trusted = {book["source_work_id"]: {book["fantlab_edition_id"]} for book in previous.get("books", [])}
+    if seed:
+        for file in ("pop-fl.json", "aligned.json"):
+            for shelf in read_json(seed / file)["genres"].values():
+                if shelf["complete"]:
+                    for work in shelf["books"]:
+                        trusted.setdefault(work["id"], set()).update(e["id"] for e in work["russian_editions"])
+    return trusted
+
+
+def reviewed_hardcover_ids(previous, seed):
+    result = {int(book["source_work_id"]): int(book["hardcover_id"]) for book in previous.get("books", []) if book.get("hardcover_id")}
+    if seed:
+        for i, card in read_json(seed / "details.json").items():
+            if card.get("source_level") != "full" or card.get("match_state") != "matched":
+                continue
+            candidates = card.get("matches") or []
+            if len(candidates) == 1 and candidates[0].get("author_evidence") == "all" and candidates[0].get("titles_matched"):
+                result[int(i)] = int(candidates[0]["id"])
+        for shelf in read_json(seed / "pop-fl.json")["genres"].values():
+            for work in shelf.get("books") or []:
+                candidates = work.get("hardcover_matches") or []
+                if (work.get("hardcover_match_state") == "matched" and len(candidates) == 1
+                        and candidates[0].get("author_evidence") == "all" and candidates[0].get("titles_matched")):
+                    result[int(work["id"])] = int(candidates[0]["id"])
+    owners = {}
+    for work_id, hardcover_id in result.items():
+        owners.setdefault(hardcover_id, []).append(work_id)
+    return {work_id: hardcover_id for work_id, hardcover_id in result.items() if len(owners[hardcover_id]) == 1}
+
+
+def build(source, previous, seed=None):
+    trusted = reviewed_editions(previous, seed)
+    hardcover_ids = reviewed_hardcover_ids(previous, seed)
+    listings = {genre: source.popular(tag) for genre, tag in GENRES.items()}
+    cards = {}
+    counts = {}
+    for genre, candidates in listings.items():
+        selected = 0
+        for candidate in candidates:
+            if candidate["form"] in EXCLUDED_FORMS:
+                continue
+            wid = candidate["work_id"]
+            if wid not in cards:
+                work = source.card("work", wid)
+                edition = (choose_edition(source, work, trusted.get(wid, set())) if work["work_type"] not in EXCLUDED_FORMS
+                           and int(work.get("work_published") or 0) and not int(work.get("work_preparing") or 0) else None)
+                cards[wid] = make_book(work, edition, candidate) if edition else None
+            if (book := cards[wid]) is not None:
+                if wid in hardcover_ids:
+                    book["hardcover_id"] = hardcover_ids[wid]
+                book["genres"].append(genre)
+                book["genre_weights"].append(book["fantlab_tags"].get(str(GENRES[genre]), 0))
+                selected += 1
+            if selected == TARGET:
+                break
+        counts[genre] = selected
+        if selected < TARGET:
+            raise ValueError(f"Only {selected} eligible FantLab books for {genre}")
+    books = sorted((b for b in cards.values() if b), key=lambda b: (-b["rating_count"], b["id"]))
+    return {"version": 1, "source": "FantLab", "books": books, "genre_counts": counts}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "fantlab-native.json.gz")
+    parser.add_argument("--cache", type=Path, default=ROOT / ".rsl-cache" / "fantlab-native")
+    parser.add_argument("--seed-from", type=Path, help="Reuse reviewed local FantLab comparison data")
+    args = parser.parse_args()
+    try:
+        previous = json.loads(gzip.decompress(args.output.read_bytes())) if args.output.is_file() else {}
+        source = FantLab(args.cache, args.seed_from)
+        with source.session:
+            snapshot = build(source, previous, args.seed_from)
+        atomic_bytes(args.output, gzip.compress(encode(snapshot), mtime=0))
+    except (requests.RequestException, OSError, EOFError, KeyError, TypeError, ValueError) as error:
+        print(f"FantLab update did not replace {args.output.name}: {error}", file=sys.stderr)
+        return 1
+    print(f"Saved {len(snapshot['books'])} FantLab works: {snapshot['genre_counts']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

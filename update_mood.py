@@ -317,6 +317,9 @@ def main():
     if os.getenv("FORCE_MISSING_SINCE"):
         present = {r["id"] for r in rows}
         rows.extend(dict(old) for key,old in old_rows.items() if key not in present and old.get("edition_status") == "unconfirmed")
+    from fantlab_curated import add_curated, native_books, seed_confirmed
+    native = native_books()
+    seed_confirmed(rows, native)
     enrich_missing(rows, archive)
     retry_deferred_goodreads(rows, archive)
     for row in rows:
@@ -330,11 +333,10 @@ def main():
         process(rows + chart_only, store, archive, workers=8)
         for row in chart_only:
             remember(archive, row)
-        from fantlab_curated import add_curated
         for row in rows:
             remember(archive, row)
         save_archive(archive)
-        final = add_curated(rows)
+        final = add_curated(rows, native)
         from refresh_review import write_report
         write_report(old_rows, final, archive)
         publish_mood(final)

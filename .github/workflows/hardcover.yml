@@ -1,4 +1,4 @@
-name: Weekly Hardcover charts and catalogue
+name: Weekly FantLab catalogue and Hardcover charts
 on:
   push:
     branches: [main]
@@ -33,6 +33,10 @@ jobs:
       - name: Request one fresh pass for unconfirmed works
         if: inputs.retry_missing || startsWith(github.event.head_commit.message, '[replace-refresh]')
         run: echo "FORCE_MISSING_SINCE=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Refresh native FantLab recommendations
+        id: fantlab
+        continue-on-error: true
+        run: python3 fantlab_catalog.py
       - name: Build Hardcover charts
         id: hardcover
         continue-on-error: true
@@ -64,9 +68,9 @@ jobs:
           if [[ -f refresh-review.json ]]; then files+=(refresh-review.json); fi
           if [[ -d edition-enrichment ]]; then files+=(edition-enrichment); fi
           if [[ "$MOOD_RESULT" == success ]]; then
-            files+=(hardcover-mood.json.gz mood-sync .mood-last-refresh)
+            files+=(fantlab-native.json.gz hardcover-mood.json.gz mood-sync .mood-last-refresh)
           fi
           bash publish-charts.sh "${files[@]}"
       - name: Report incomplete refresh
-        if: steps.hardcover.outcome == 'failure' || steps.mood.outcome == 'failure'
+        if: steps.fantlab.outcome == 'failure' || steps.hardcover.outcome == 'failure' || steps.mood.outcome == 'failure'
         run: exit 1
