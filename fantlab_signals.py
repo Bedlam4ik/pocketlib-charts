@@ -30,6 +30,17 @@ MOOD_SIGNALS = {
 }
 
 
+# Each theme describes an explicit classifier choice, including settings
+# whose parent and child votes can both support the same reader-facing option.
+THEME_TAGS = {
+    "fl-contact": ("136",), "fl-quest": ("111",), "fl-growing-up": ("112",),
+    "fl-save-world": ("113",), "fl-intrigue": ("68",), "fl-expedition": ("260",),
+    "fl-ai": ("137",), "fl-other-world": ("88", "91"),
+    "fl-space": ("89", "90", "127"), "fl-future": ("102", "103", "104"),
+    "fl-past": ("94", "95", "96", "97", "98", "99"),
+}
+
+
 def _weight(tags, key):
     value = tags.get(key)
     return value if type(value) is int and 0 <= value <= 1000 else 0
@@ -81,6 +92,9 @@ def apply_signals(row):
         presets.add("p-uplift")
 
     presets.update(moods)
+    for key, identifiers in THEME_TAGS.items():
+        if any(_weight(tags, identifier) >= 600 for identifier in identifiers):
+            presets.add(key)
     if "historical-fiction" in genres:
         presets.add("p-period")
     if "horror" in genres and ("dark" in moods or "tense" in moods):
