@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://fantlab.ru"
 API = "https://api.fantlab.ru"
 GENRES = {"horror": 31, "fantasy": 19, "mystery": 34, "science-fiction": 1,
-          "childrens": 107, "humor": 48, "adventure": 52, "historical-fiction": 37}
+          "childrens": 107, "humor": 48, "adventure": 52, "historical-fiction": 37,
+          "dystopian": 18, "paranormal": 30, "romance": 36, "thriller": 225}
+CORE_GENRES = set(GENRES) - {"dystopian", "paranormal", "romance", "thriller"}
+DISCOVERY = {"popular-science": 277, "lyrical": 239}
 EXCLUDED_FORMS = {"Цикл", "Условный цикл", "Межавторский цикл", "Сборник", "Антология", "Отрывок"}
 MEDIA = {"paper", "digital", "ebook"}
 ID_OFFSET = 1_000_000_000
@@ -73,21 +76,25 @@ class FantLab:
         return None
 
     def popular(self, tag):
-        path = f"rank-{tag}.json"
+        tags = (1, 18) if tag == 18 else (tag,)
+        path = "rank-" + "-".join(map(str, tags)) + ".json"
         if (data := self.cached(path, 6)) is not None:
             return data
-        source = self.seed / "fl-http" / f"wg{tag}_sort.html.gz" if self.seed else None
+        seed_key = "_".join(f"wg{key}" for key in tags)
+        source = self.seed / "fl-http" / f"{seed_key}_sort.html.gz" if self.seed else None
         raw = gzip.decompress(source.read_bytes()) if source and source.is_file() else self.request(
-            f"{SITE}/bygenre", {f"wg{tag}": "on", "sort": "marks"})
+            f"{SITE}/bygenre", {**{f"wg{key}": "on" for key in tags}, "sort": "marks"})
         rows = parse_popular(raw)
         atomic_bytes(self.cache / path, encode(rows))
         return rows
 
-    def card(self, resource, identifier):
+    def card(self, resource, identifier, local_only=False):
         path = f"{resource}-{identifier}.json"
         if (data := self.cached(path, 21)) is not None:
             return data
         seed = self.seed / "fl-work" / f"{identifier}.json" if self.seed and resource == "work" else None
+        if local_only and not (seed and seed.is_file()):
+            return None
         data = read_json(seed) if seed and seed.is_file() else json.loads(
             self.request(f"{API}/{resource}/{identifier}/extended"))
         if int(data[f"{resource}_id"]) != identifier:
@@ -189,7 +196,7 @@ def cover_url(value):
     return link if target.scheme == "https" and target.netloc == "fantlab.ru" and target.path.startswith("/images/editions/") else ""
 
 
-def choose_edition(source, work, trusted):
+def choose_edition(source, work, trusted, local_only=False):
     candidates = published_editions(work)
     preferred = norm(work["work_name"])
     for row in sorted(candidates, key=lambda candidate: (int(candidate["edition_id"]) not in trusted,
@@ -199,8 +206,8 @@ def choose_edition(source, work, trusted):
             cover = cover_url(f"/images/editions/big/{eid}") if row.get("pic_num") else ""
             raw_isbns = re.split(r"[,;|]", row.get("isbn") or "")
             return eid, row["name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover
-        edition = source.card("edition", eid)
-        if edition_contains_work(edition, work):
+        edition = source.card("edition", eid, local_only=local_only)
+        if edition and edition_contains_work(edition, work):
             raw_isbns = edition.get("isbns") or []
             return eid, edition["edition_name"], sorted({n for isbn in raw_isbns if (n := valid_isbn(isbn))}), cover_url(edition.get("image"))
     return None
@@ -297,33 +304,42 @@ def reviewed_hardcover_ids(previous, seed):
 def build(source, previous, seed=None):
     trusted = reviewed_editions(previous, seed)
     hardcover_ids = reviewed_hardcover_ids(previous, seed)
-    listings = {genre: source.popular(tag) for genre, tag in GENRES.items()}
+    lanes = GENRES | DISCOVERY
+    listings = {genre: source.popular(tag) for genre, tag in lanes.items()}
     cards = {}
     counts = {}
+    discovery_counts = {}
     for genre, candidates in listings.items():
         selected = 0
+        local_only = bool(seed and genre not in CORE_GENRES)
         for candidate in candidates:
             if candidate["form"] in EXCLUDED_FORMS:
                 continue
             wid = candidate["work_id"]
             if wid not in cards:
-                work = source.card("work", wid)
-                edition = (choose_edition(source, work, trusted.get(wid, set())) if work["work_type"] not in EXCLUDED_FORMS
+                work = source.card("work", wid, local_only=local_only)
+                if not work:
+                    continue
+                edition = (choose_edition(source, work, trusted.get(wid, set()), local_only=local_only) if work["work_type"] not in EXCLUDED_FORMS
                            and int(work.get("work_published") or 0) and not int(work.get("work_preparing") or 0) else None)
-                cards[wid] = make_book(work, edition, candidate) if edition else None
-            if (book := cards[wid]) is not None:
+                if edition or not local_only:
+                    cards[wid] = make_book(work, edition, candidate) if edition else None
+            if (book := cards.get(wid)) is not None:
                 if wid in hardcover_ids:
                     book["hardcover_id"] = hardcover_ids[wid]
-                book["genres"].append(genre)
-                book["genre_weights"].append(book["fantlab_tags"].get(str(GENRES[genre]), 0))
+                if genre in GENRES:
+                    book["genres"].append(genre)
+                    book["genre_weights"].append(book["fantlab_tags"].get(str(lanes[genre]), 0))
                 selected += 1
             if selected == TARGET:
                 break
-        counts[genre] = selected
-        if selected < TARGET:
+        counts_for_lane = counts if genre in GENRES else discovery_counts
+        counts_for_lane[genre] = selected
+        if genre in CORE_GENRES and selected < TARGET:
             raise ValueError(f"Only {selected} eligible FantLab books for {genre}")
     books = sorted((b for b in cards.values() if b), key=lambda b: (-b["rating_count"], b["id"]))
-    return {"version": 1, "source": "FantLab", "books": books, "genre_counts": counts}
+    return {"version": 1, "source": "FantLab", "books": books, "genre_counts": counts,
+            "discovery_counts": discovery_counts}
 
 
 def main():
@@ -341,7 +357,7 @@ def main():
     except (requests.RequestException, OSError, EOFError, KeyError, TypeError, ValueError) as error:
         print(f"FantLab update did not replace {args.output.name}: {error}", file=sys.stderr)
         return 1
-    print(f"Saved {len(snapshot['books'])} FantLab works: {snapshot['genre_counts']}")
+    print(f"Saved {len(snapshot['books'])} FantLab works: {snapshot['genre_counts']}; discovery: {snapshot['discovery_counts']}")
     return 0
 
 

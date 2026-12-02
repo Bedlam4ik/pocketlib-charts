@@ -16,7 +16,13 @@ EDITION_FIELDS = (
 
 def native_books():
     with gzip.open(ROOT / "fantlab-native.json.gz", "rt", encoding="utf8") as src:
-        return json.load(src)["books"]
+        rows = {b["id"]: b for b in json.load(src)["books"]}
+    for reviewed in json.loads((ROOT / "fantlab-reviewed-works.json").read_bytes())["books"]:
+        row = rows.setdefault(reviewed["id"], dict(reviewed))
+        row["reviewed_genres"] = reviewed["reviewed_genres"]
+        if reviewed.get("hardcover_id"):
+            row.setdefault("hardcover_id", reviewed["hardcover_id"])
+    return list(rows.values())
 
 
 def use_confirmed_edition(row, native):
@@ -82,6 +88,13 @@ def add_curated(rows, native=None, curated=None):
             merge_signals(current, old)
     for book in native_rows.values():
         apply_signals(book)
+        reviewed = book.pop("reviewed_genres", [])
+        book.pop("review_evidence", None)
+        if reviewed:
+            labels = ["memoir" if g == "biography-memoir" else g for g in reviewed]
+            merge_weights(book, {"genres": labels, "genre_weights": [1000] * len(labels)},
+                          "genres", "genre_weights")
+            book["fantlab_genres"] = sorted(set(book.get("fantlab_genres", [])) | set(reviewed))
         book["fantlab_work_id"] = book["id"] - OFFSET
         candidates = by_key.get(work_key(book), [])
         matched = by_id.get(book.get("hardcover_id"))

@@ -1,0 +1,901 @@
+{
+  "version": 1,
+  "source": "FantLab",
+  "genre_counts": {
+    "classics": 4,
+    "drama": 2,
+    "history": 2,
+    "true-crime": 4,
+    "poetry": 3,
+    "biography-memoir": 2
+  },
+  "books": [
+    {
+      "id": 1000186604,
+      "source": "FantLab",
+      "source_work_id": 186604,
+      "fantlab_series_id": 631317,
+      "fantlab_edition_id": 214084,
+      "fantlab_form": "Роман",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work186604",
+      "title": "Убить пересмешника",
+      "original_title": "To Kill a Mockingbird",
+      "authors": [
+        "Харпер Ли"
+      ],
+      "original_authors": [
+        "Harper Lee"
+      ],
+      "published": "1960-01-01",
+      "rating": 4.395,
+      "rating_count": 1729,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition214084",
+      "isbns": [],
+      "russian_isbns": [
+        "9785170904112"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/214084?r=1561279542",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition214084",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "classics"
+      ],
+      "hardcover_id": 149361,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work186604",
+        "edition_url": "https://fantlab.ru/edition214084",
+        "edition_year": 2018,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785170904112"
+        ],
+        "hardcover_url": "https://hardcover.app/books/to-kill-a-mockingbird"
+      }
+    },
+    {
+      "id": 1000009633,
+      "source": "FantLab",
+      "source_work_id": 9633,
+      "fantlab_edition_id": 446057,
+      "fantlab_form": "Повесть",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work9633",
+      "title": "Скотный Двор",
+      "original_title": "Animal Farm",
+      "authors": [
+        "Джордж Оруэлл"
+      ],
+      "original_authors": [
+        "George Orwell"
+      ],
+      "published": "1945-01-01",
+      "rating": 4.29,
+      "rating_count": 4242,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition446057",
+      "isbns": [],
+      "russian_isbns": [
+        "9785847516235"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/446057?r=1741423995",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition446057",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "classics"
+      ],
+      "hardcover_id": 356467,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work9633",
+        "edition_url": "https://fantlab.ru/edition446057",
+        "edition_year": 2025,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785171126049"
+        ],
+        "hardcover_url": "https://hardcover.app/books/animal-farm"
+      }
+    },
+    {
+      "id": 1000217259,
+      "source": "FantLab",
+      "source_work_id": 217259,
+      "fantlab_series_id": 709652,
+      "fantlab_edition_id": 235352,
+      "fantlab_form": "Повесть",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work217259",
+      "title": "Сердце тьмы",
+      "original_title": "Heart of Darkness",
+      "authors": [
+        "Джозеф Конрад"
+      ],
+      "original_authors": [
+        "Joseph Conrad"
+      ],
+      "published": "1899-01-01",
+      "rating": 3.835,
+      "rating_count": 398,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition235352",
+      "isbns": [],
+      "russian_isbns": [
+        "9785040976829"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/235352?r=1616275032",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition235352",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "classics"
+      ],
+      "hardcover_id": 31677,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work217259",
+        "edition_url": "https://fantlab.ru/edition235352",
+        "edition_year": 2018,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785040976829"
+        ],
+        "hardcover_url": "https://hardcover.app/books/heart-of-darkness"
+      }
+    },
+    {
+      "id": 1000096537,
+      "source": "FantLab",
+      "source_work_id": 96537,
+      "fantlab_edition_id": 59442,
+      "fantlab_form": "Пьеса",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work96537",
+      "title": "Гамлет",
+      "original_title": "The Tragedy of Hamlet, Prince of Denmark",
+      "authors": [
+        "Уильям Шекспир"
+      ],
+      "original_authors": [
+        "William Shakespeare"
+      ],
+      "published": "1623-01-01",
+      "rating": 4.51,
+      "rating_count": 1431,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition59442",
+      "isbns": [],
+      "russian_isbns": [
+        "5876041505"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/59442?r=1492543408",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition59442",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "drama"
+      ],
+      "hardcover_id": 255674,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work96537",
+        "edition_url": "https://fantlab.ru/edition59442",
+        "edition_year": 2003,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "5876041505"
+        ],
+        "hardcover_url": "https://hardcover.app/books/hamlet"
+      }
+    },
+    {
+      "id": 1000096529,
+      "source": "FantLab",
+      "source_work_id": 96529,
+      "fantlab_edition_id": 59156,
+      "fantlab_form": "Пьеса",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work96529",
+      "title": "Отелло",
+      "original_title": "Othello, the Moore of Venice",
+      "authors": [
+        "Уильям Шекспир"
+      ],
+      "original_authors": [
+        "William Shakespeare"
+      ],
+      "published": "1622-01-01",
+      "rating": 4.275,
+      "rating_count": 710,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition59156",
+      "isbns": [],
+      "russian_isbns": [
+        "5170077327"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/59156?r=1684875621",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition59156",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "drama"
+      ],
+      "hardcover_id": 127630,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work96529",
+        "edition_url": "https://fantlab.ru/edition59156",
+        "edition_year": 2001,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "5170077327"
+        ],
+        "hardcover_url": "https://hardcover.app/books/othello-the-moor-of-venice-revised-edition-1603"
+      }
+    },
+    {
+      "id": 1000863599,
+      "source": "FantLab",
+      "source_work_id": 863599,
+      "fantlab_edition_id": 317900,
+      "fantlab_form": "Научно-популярная книга",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work863599",
+      "title": "Sapiens. Краткая история человечества",
+      "original_title": "‏קיצור תולדות האנושות‏‎",
+      "authors": [
+        "Юваль Ной Харари"
+      ],
+      "original_authors": [
+        "יובל נח הררי / Yuval Noah Harari"
+      ],
+      "published": "2011-01-01",
+      "rating": 4.05,
+      "rating_count": 330,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition317900",
+      "isbns": [],
+      "russian_isbns": [
+        "9785906837622"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/317900?r=1621276085",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition317900",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "history"
+      ],
+      "hardcover_id": 375634,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work863599",
+        "edition_url": "https://fantlab.ru/edition317900",
+        "edition_year": 2020,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785906837622"
+        ],
+        "hardcover_url": "https://hardcover.app/books/sapiens"
+      }
+    },
+    {
+      "id": 1002022306,
+      "source": "FantLab",
+      "source_work_id": 2022306,
+      "fantlab_edition_id": 439025,
+      "fantlab_form": "Научно-популярная книга",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work2022306",
+      "title": "Заря всего. Новая история человечества",
+      "original_title": "The Dawn of Everything: A New History of Humanity",
+      "authors": [
+        "Дэвид Гребер",
+        "Дэвид Уэнгроу"
+      ],
+      "original_authors": [
+        "David Rolfe Graeber",
+        "David Wengrow"
+      ],
+      "published": "2021-01-01",
+      "rating": 1.835,
+      "rating_count": 3,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition439025",
+      "isbns": [],
+      "russian_isbns": [
+        "9785911038113"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/439025?r=1737064402",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition439025",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "history"
+      ],
+      "hardcover_id": 445646,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work2022306",
+        "edition_url": "https://fantlab.ru/edition439025",
+        "edition_year": 2025,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785911038113"
+        ],
+        "hardcover_url": "https://hardcover.app/books/the-dawn-of-everything"
+      }
+    },
+    {
+      "id": 1001280207,
+      "source": "FantLab",
+      "source_work_id": 1280207,
+      "fantlab_edition_id": 505338,
+      "fantlab_form": "Документальное произведение",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work1280207",
+      "title": "Под знаменем Рая. Шокирующая история жестокой веры мормонов",
+      "original_title": "Under the Banner of Heaven",
+      "authors": [
+        "Джон Кракауэр"
+      ],
+      "original_authors": [
+        "Jon Krakauer"
+      ],
+      "published": "2003-01-01",
+      "rating": 3.665,
+      "rating_count": 3,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition505338",
+      "isbns": [],
+      "russian_isbns": [
+        "9785040931040"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/505338?r=1780854747",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition505338",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "true-crime"
+      ],
+      "hardcover_id": 1109071,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work1280207",
+        "edition_url": "https://fantlab.ru/edition505338",
+        "edition_year": 2018,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785040931040"
+        ],
+        "hardcover_url": "https://hardcover.app/books/under-the-banner-of-heaven"
+      }
+    },
+    {
+      "id": 1001216383,
+      "source": "FantLab",
+      "source_work_id": 1216383,
+      "fantlab_edition_id": 273928,
+      "fantlab_form": "Документальное произведение",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work1216383",
+      "title": "Я исчезну во тьме: дело об \"Убийце из Золотого штата\"",
+      "original_title": "I’ll Be Gone in the Dark: One Woman’s Obsessive Search for the Golden State Killer",
+      "authors": [
+        "Мишель Макнамара"
+      ],
+      "original_authors": [
+        "Michelle McNamara"
+      ],
+      "published": "2018-01-01",
+      "rating": 3.75,
+      "rating_count": 10,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition273928",
+      "isbns": [],
+      "russian_isbns": [
+        "9785171131418"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/273928?r=1581358187",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition273928",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "true-crime"
+      ],
+      "hardcover_id": 173604,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work1216383",
+        "edition_url": "https://fantlab.ru/edition273928",
+        "edition_year": 2019,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785171131418"
+        ],
+        "hardcover_url": "https://hardcover.app/books/ill-be-gone-in-the-dark"
+      }
+    },
+    {
+      "id": 1000962137,
+      "source": "FantLab",
+      "source_work_id": 962137,
+      "fantlab_edition_id": 243988,
+      "fantlab_form": "Документальное произведение",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work962137",
+      "title": "Убийцы цветочной луны. Нефть. Деньги. Кровь",
+      "original_title": "Killers of the Flower Moon: The Osage Murders and the Birth of the FBI",
+      "authors": [
+        "Дэвид Гранн"
+      ],
+      "original_authors": [
+        "David Grann"
+      ],
+      "published": "2017-01-01",
+      "rating": 3.83,
+      "rating_count": 29,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition243988",
+      "isbns": [],
+      "russian_isbns": [
+        "9785040991341"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/243988?r=1554839241",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition243988",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "true-crime"
+      ],
+      "hardcover_id": 434558,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work962137",
+        "edition_url": "https://fantlab.ru/edition243988",
+        "edition_year": 2019,
+        "edition_type": "авторская книга",
+        "note": "Сверены произведение, автор и русскоязычное издание из пробной выборки.",
+        "shared_hardcover_isbns": [
+          "9785040991341"
+        ],
+        "hardcover_url": "https://hardcover.app/books/killers-of-the-flower-moon"
+      }
+    },
+    {
+      "id": 1000280978,
+      "source": "FantLab",
+      "source_work_id": 280978,
+      "fantlab_edition_id": 109542,
+      "fantlab_form": "Поэма",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work280978",
+      "title": "Божественная комедия",
+      "original_title": "La Commedia",
+      "authors": [
+        "Данте Алигьери"
+      ],
+      "original_authors": [
+        "Dante Alighieri"
+      ],
+      "published": "1321-01-01",
+      "rating": 4.435,
+      "rating_count": 1000,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition109542",
+      "isbns": [],
+      "russian_isbns": [
+        "9785389062214"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/109542?r=1492542992",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition109542",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "poetry",
+        "classics"
+      ],
+      "hardcover_id": 30606,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work280978",
+        "edition_url": "https://fantlab.ru/edition109542",
+        "edition_year": 2013,
+        "edition_type": "авторская книга",
+        "note": "Полная поэма, перевод О. Чюминой, с примечаниями. Совпадает ISBN.",
+        "shared_hardcover_isbns": [
+          "9785389062214"
+        ],
+        "hardcover_url": "https://hardcover.app/books/the-divine-comedy"
+      }
+    },
+    {
+      "id": 1000546224,
+      "source": "FantLab",
+      "source_work_id": 546224,
+      "fantlab_edition_id": 352364,
+      "fantlab_form": "Поэма",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work546224",
+      "title": "Метаморфозы",
+      "original_title": "Metamorphoses",
+      "authors": [
+        "Овидий"
+      ],
+      "original_authors": [
+        "Publius Ovidius Naso"
+      ],
+      "published": "0008-01-01",
+      "rating": 4.395,
+      "rating_count": 85,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition352364",
+      "isbns": [],
+      "russian_isbns": [
+        "9785171351106"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/352364?r=1652815794",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition352364",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "poetry"
+      ],
+      "hardcover_id": 380111,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work546224",
+        "edition_url": "https://fantlab.ru/edition352364",
+        "edition_year": 2021,
+        "edition_type": "авторская книга",
+        "note": "Поэма Овидия; связь Hardcover подтверждают оригинальное название Metamorphoses и автор Ovid.",
+        "hardcover_url": "https://hardcover.app/books/metamorphoses-16"
+      }
+    },
+    {
+      "id": 1000763457,
+      "source": "FantLab",
+      "source_work_id": 763457,
+      "fantlab_edition_id": 168541,
+      "fantlab_form": "Мемуары/автобиография",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work763457",
+      "title": "Воспоминания о войне",
+      "original_title": "Воспоминания о войне",
+      "authors": [
+        "Николай Никулин"
+      ],
+      "original_authors": [
+        "Николай Никулин"
+      ],
+      "published": "2007-01-01",
+      "rating": 4.035,
+      "rating_count": 88,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition168541",
+      "isbns": [],
+      "russian_isbns": [
+        "9785170825363",
+        "9789851829985"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/168541?r=1492543953",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition168541",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "biography-memoir"
+      ],
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work763457",
+        "edition_url": "https://fantlab.ru/edition168541",
+        "edition_year": 2014,
+        "edition_type": "авторская книга",
+        "note": "Форма мемуаров указана в карточке произведения и в содержании издания."
+      }
+    },
+    {
+      "id": 1000000408,
+      "source": "FantLab",
+      "source_work_id": 408,
+      "fantlab_edition_id": 225008,
+      "fantlab_form": "Документальное произведение",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work408",
+      "title": "Как писать книги",
+      "original_title": "On Writing",
+      "authors": [
+        "Стивен Кинг"
+      ],
+      "original_authors": [
+        "Stephen King"
+      ],
+      "published": "2000-01-01",
+      "rating": 4.24,
+      "rating_count": 935,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition225008",
+      "isbns": [],
+      "russian_isbns": [
+        "9785171101350"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/225008?r=1536862399",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition225008",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "biography-memoir"
+      ],
+      "hardcover_id": 180214,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work408",
+        "edition_url": "https://fantlab.ru/edition225008",
+        "edition_year": 2018,
+        "edition_type": "авторская книга",
+        "note": "Мемуарная часть и советы о писательстве; автобиографическая составляющая описана в издательской аннотации. Связь по оригиналу On Writing и автору Stephen King.",
+        "support_url": "https://fantlab.ru/edition225008.pdf#page=2",
+        "hardcover_url": "https://hardcover.app/books/on-writing"
+      }
+    },
+    {
+      "id": 1000231716,
+      "source": "FantLab",
+      "source_work_id": 231716,
+      "fantlab_edition_id": 316953,
+      "fantlab_form": "Роман",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work231716",
+      "title": "Хладнокровное убийство",
+      "original_title": "In Cold Blood: A True Account of a Multiple Murder and Its Consequences",
+      "authors": [
+        "Трумен Капоте"
+      ],
+      "original_authors": [
+        "Truman Capote"
+      ],
+      "published": "1965-01-01",
+      "rating": 4.08,
+      "rating_count": 262,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition316953",
+      "isbns": [],
+      "russian_isbns": [
+        "9785389181816"
+      ],
+      "cover_url": "https://fantlab.ru/images/editions/big/316953?r=1620296064",
+      "russian_cover": true,
+      "cover_source_url": "https://fantlab.ru/edition316953",
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "true-crime"
+      ],
+      "hardcover_id": 429559,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work231716",
+        "edition_url": "https://fantlab.ru/edition316953",
+        "edition_year": 2021,
+        "edition_type": "авторская книга",
+        "note": "Документальный роман о реальном убийстве семьи Клаттеров. Совпадает ISBN.",
+        "shared_hardcover_isbns": [
+          "9785389181816"
+        ],
+        "hardcover_url": "https://hardcover.app/books/in-cold-blood"
+      }
+    },
+    {
+      "id": 1000594529,
+      "source": "FantLab",
+      "source_work_id": 594529,
+      "fantlab_edition_id": 267722,
+      "fantlab_form": "Сборник",
+      "fantlab_tags": {},
+      "url": "https://fantlab.ru/work594529",
+      "title": "Цветы зла",
+      "original_title": "Les Fleurs du mal",
+      "authors": [
+        "Шарль Бодлер"
+      ],
+      "original_authors": [
+        "Charles Pierre Baudelaire"
+      ],
+      "published": "1857-01-01",
+      "rating": 4.385,
+      "rating_count": 79,
+      "edition_status": "russian_found",
+      "edition_source": "FantLab",
+      "edition_source_url": "https://fantlab.ru/edition267722",
+      "isbns": [],
+      "russian_isbns": [],
+      "cover_url": "",
+      "russian_cover": false,
+      "cover_source_url": null,
+      "description": null,
+      "description_language": null,
+      "description_source": null,
+      "description_source_url": null,
+      "genres": [],
+      "genre_weights": [],
+      "moods": [],
+      "top_moods": [],
+      "mood_weights": [],
+      "intense": false,
+      "intense_score": 0,
+      "reviewed_genres": [
+        "poetry"
+      ],
+      "hardcover_id": 435375,
+      "review_evidence": {
+        "work_url": "https://fantlab.ru/work594529",
+        "edition_url": "https://fantlab.ru/edition267722",
+        "edition_year": 1970,
+        "edition_type": "авторский сборник",
+        "note": "Фантлаб указывает Les Fleurs du mal и автора Шарля Бодлера. Русский сборник издательства «Наука» содержит это произведение и редакторские материалы. В издании нет ISBN. Связь с Hardcover установлена для произведения.",
+        "hardcover_url": "https://hardcover.app/books/the-flowers-of-evil"
+      }
+    }
+  ]
+}
