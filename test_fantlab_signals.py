@@ -4,6 +4,13 @@ from fantlab_signals import apply_signals
 
 
 class FantlabSignalsTest(unittest.TestCase):
+    def test_single_vote_is_eligible_but_weaker_than_agreement(self):
+        def score(votes):
+            return apply_signals({"fantlab_tags": {"31": 1000, "233": 1000},
+                                  "fantlab_tag_votes": {"233": votes}})["intense_score"]
+        self.assertGreater(score(1), 0)
+        self.assertGreater(score(12), score(1))
+
     def test_real_classifier_examples(self):
         # Reduced snapshots of https://api.fantlab.ru/work/{id}/extended.
         # Weights are round(1000 * votes / classificatory.total_count).

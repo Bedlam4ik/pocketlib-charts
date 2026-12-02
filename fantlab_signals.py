@@ -104,7 +104,10 @@ def apply_signals(row):
     # supernatural monsters, and horror on their own do not establish that.
     splatterpunk = _weight(tags, "233")
     if splatterpunk >= 700 and "horror" in genres:
-        row["intense_score"] = max(row.get("intense_score") or 0, splatterpunk)
+        votes = (row.get("fantlab_tag_votes") or {}).get("233")
+        # Two prior votes temper a unanimous result from a single classifier.
+        strength = splatterpunk if votes is None else round(splatterpunk * votes / (votes + 2))
+        row["intense_score"] = max(row.get("intense_score") or 0, strength)
         row["intense"] = True
         presets.add("p-intense")
 

@@ -76,6 +76,7 @@ def add_curated(rows, native=None, curated=None):
         curated = json.loads((ROOT / "fantlab-curated.json").read_bytes())
     rows = [row for row in rows if row.get("source") != "FantLab"]
     by_id = {row["id"]: row for row in rows}
+    by_work = {r["fantlab_work_id"]: r for r in rows if r.get("fantlab_work_id")}
     by_key = {}
     for row in rows:
         by_key.setdefault(work_key(row), []).append(row)
@@ -97,12 +98,14 @@ def add_curated(rows, native=None, curated=None):
             book["fantlab_genres"] = sorted(set(book.get("fantlab_genres", [])) | set(reviewed))
         book["fantlab_work_id"] = book["id"] - OFFSET
         candidates = by_key.get(work_key(book), [])
-        matched = by_id.get(book.get("hardcover_id"))
+        matched = by_id.get(book.get("hardcover_id")) or by_work.get(book["fantlab_work_id"])
         if matched is None and not book.get("hardcover_id") and len(candidates) == 1:
             matched = candidates[0]
         if matched is not None and matched.get("fantlab_work_id", book["fantlab_work_id"]) == book["fantlab_work_id"]:
             use_confirmed_edition(matched, book)
             merge_signals(matched, book)
+            if book.get("fantlab_tag_votes"):
+                matched["fantlab_tag_votes"] = book["fantlab_tag_votes"]
             matched["fantlab_work_id"] = book["fantlab_work_id"]
             if book.get("fantlab_series_id"):
                 matched["fantlab_series_id"] = book["fantlab_series_id"]

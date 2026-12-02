@@ -12,7 +12,7 @@ from edition_archive import load_archive, remember, save_archive
 from reviewed_editions import rejected
 from mood_sync import publish_mood
 from update import (
-    cached_lookup, retry_deferred_goodreads, restore_goodreads_pause, VERIFIED_LOCAL_TITLES, catalogue_fallback, find_fantlab_work,
+    cached_lookup, retry_deferred_goodreads, restore_goodreads_pause, VERIFIED_LOCAL_TITLES, catalogue_fallback, checked_fantlab_work,
     fantlab_russian_edition, open_library_russian_edition, storygraph_edition,
     BOOKS, CORRECTED_EDITIONS, book_authors, compact, cover, graphql as hardcover_graphql,
     hardcover_russian_editions, isbn_keys, isbns, russian_text,
@@ -126,7 +126,7 @@ def cards(books, aliases, previous):
                                    if ("mood", row["tagSlug"]) in aliases))
         top_moods = list(dict.fromkeys(aliases["mood", row["tagSlug"]] for row in raw_moods[:3]
                                        if ("mood", row["tagSlug"]) in aliases))
-        if not genres and not moods:
+        if not genres and not moods and not previous.get(book["id"], {}).get("fantlab_tags"):
             continue
         editions = hardcover_russian_editions(book, None)
         edition = next(iter(editions), None)
@@ -226,7 +226,7 @@ def enrich_missing(rows, archive):
             if sg and not rejected(row["id"], sg[1]):
                 found = (*sg, "The StoryGraph", None)
         if not found:
-            fl = cached_lookup(record, "fantlab", lambda: fantlab_russian_edition(find_fantlab_work(row, numbers, authors)))
+            fl = fantlab_russian_edition(checked_fantlab_work(row, numbers, authors, record))
             if fl:
                 found = (fl["title"], fl["isbns"], "Фантлаб", fl["description"])
                 if fl.get("url"):
@@ -319,6 +319,17 @@ def main():
         rows.extend(dict(old) for key,old in old_rows.items() if key not in present and old.get("edition_status") == "unconfirmed")
     from fantlab_curated import add_curated, native_books, seed_confirmed
     native = native_books()
+    for book in native:
+        if not book.get("hardcover_id"):
+            continue
+        key = book["hardcover_id"]
+        record = archive.setdefault(key, {"id": key})
+        work_id = book["source_work_id"]
+        if record.get("fantlab_work_id", work_id) == work_id:
+            record["fantlab_work_id"] = work_id
+            for field in ("fantlab_tags", "fantlab_tag_votes"):
+                if field in book:
+                    record[field] = book[field]
     seed_confirmed(rows, native)
     enrich_missing(rows, archive)
     retry_deferred_goodreads(rows, archive)
@@ -336,6 +347,13 @@ def main():
         for row in rows:
             remember(archive, row)
         save_archive(archive)
+        from fantlab_signals import apply_signals
+        for row in rows:
+            record = archive.get(row["id"], {})
+            if record.get("fantlab_work_id"):
+                row.update({k: record[k] for k in ("fantlab_work_id", "fantlab_tags", "fantlab_tag_votes") if k in record})
+                apply_signals(row)
+                row.pop("fantlab_tags", None)
         final = add_curated(rows, native)
         from refresh_review import write_report
         write_report(old_rows, final, archive)

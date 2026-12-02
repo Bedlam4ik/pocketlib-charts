@@ -181,6 +181,27 @@ def find_fantlab_work(book, original_isbns, authors):
     return suitable[0] if len(suitable) == 1 else None
 
 
+def checked_fantlab_work(book, numbers, authors, record):
+    # The edition check controls when to retry. Keep the resolved work even
+    # when its Russian edition is missing or the edition parser fails.
+    def lookup():
+        known = (record or {}).get("fantlab_work_id")
+        if known:
+            work = catalogue_json("https://api.fantlab.ru", f"/work/{known}/extended")
+            if str(work.get("work_id")) != str(known):
+                raise ValueError("Unexpected FantLab work ID")
+        else:
+            work = find_fantlab_work(book, numbers, authors)
+        if work and record is not None:
+            from fantlab_catalog import classifier_fields
+            record["fantlab_work_id"] = int(work["work_id"])
+            if "classificatory" in work:
+                record.update(classifier_fields(work))
+        return work
+
+    return cached_lookup(record, "fantlab", lookup, lambda work: bool(fantlab_russian_edition(work)))
+
+
 def fantlab_russian_edition(work):
     if not work:
         return None
@@ -739,8 +760,7 @@ def card(book, previous=None, record=None):
     original_isbns = isbn_keys(isbns(book.get("default_physical_edition")) +
                               isbns(book.get("default_ebook_edition")))
     corrected_edition = CORRECTED_EDITIONS.get(book["id"])
-    work = cached_lookup(record, "fantlab", lambda: find_fantlab_work(book, original_isbns, authors),
-                         lambda work: bool(fantlab_russian_edition(work)))
+    work = checked_fantlab_work(book, original_isbns, authors, record)
     russian_editions = hardcover_russian_editions(book, work)
     edition = next(iter(russian_editions), None)
     description = book.get("description")

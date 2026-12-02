@@ -21,7 +21,7 @@ GENRES = {"horror": 31, "fantasy": 19, "mystery": 34, "science-fiction": 1,
           "childrens": 107, "humor": 48, "adventure": 52, "historical-fiction": 37,
           "dystopian": 18, "paranormal": 30, "romance": 36, "thriller": 225}
 CORE_GENRES = set(GENRES) - {"dystopian", "paranormal", "romance", "thriller"}
-DISCOVERY = {"popular-science": 277, "lyrical": 239}
+DISCOVERY = {"popular-science": 277, "lyrical": 239, "splatterpunk": 233}
 EXCLUDED_FORMS = {"Цикл", "Условный цикл", "Межавторский цикл", "Сборник", "Антология", "Отрывок"}
 MEDIA = {"paper", "digital", "ebook"}
 ID_OFFSET = 1_000_000_000
@@ -76,7 +76,7 @@ class FantLab:
         return None
 
     def popular(self, tag):
-        tags = (1, 18) if tag == 18 else (tag,)
+        tags = {18: (1, 18), 233: (31, 233)}.get(tag, (tag,))
         path = "rank-" + "-".join(map(str, tags)) + ".json"
         if (data := self.cached(path, 6)) is not None:
             return data
@@ -213,8 +213,8 @@ def choose_edition(source, work, trusted, local_only=False):
     return None
 
 
-def tag_weights(work):
-    weights = {}
+def classifier_fields(work):
+    weights, votes = {}, {}
     pending = [node for group in (work.get("classificatory") or {}).get("genre_group") or []
                for node in group.get("genre") or []]
     while pending:
@@ -223,8 +223,11 @@ def tag_weights(work):
         if node.get("genre_id") is not None and node.get("percent") is not None:
             key = str(int(node["genre_id"]))
             weight = min(1000, max(0, round(float(node["percent"]) * 1000)))
-            weights[key] = max(weight, weights.get(key, 0))
-    return weights
+            if key not in weights or weight >= weights[key]:
+                weights[key] = weight
+                if node.get("votes") is not None:
+                    votes[key] = int(node["votes"])
+    return {"fantlab_tags": weights, "fantlab_tag_votes": votes}
 
 
 def series_id(work):
@@ -255,7 +258,7 @@ def make_book(work, edition, candidate):
     series = series_id(work)
     return {"id": ID_OFFSET + work_id, "source": "FantLab", "source_work_id": work_id,
             **({"fantlab_series_id": series} if series else {}),
-            "fantlab_edition_id": eid, "fantlab_form": work["work_type"], "fantlab_tags": tag_weights(work),
+            "fantlab_edition_id": eid, "fantlab_form": work["work_type"], **classifier_fields(work),
             "url": work_url, "title": title, "original_title": work.get("work_name_orig") or work["work_name"],
             "authors": authors, "original_authors": original_authors, "published": f"{year:04}-01-01" if year else None,
             "rating": round(candidate["rating"] / 2, 3), "rating_count": candidate["votes"],
@@ -325,6 +328,8 @@ def build(source, previous, seed=None):
                 if edition or not local_only:
                     cards[wid] = make_book(work, edition, candidate) if edition else None
             if (book := cards.get(wid)) is not None:
+                if genre == "splatterpunk" and book["fantlab_tags"].get("233", 0) < 700:
+                    continue
                 if wid in hardcover_ids:
                     book["hardcover_id"] = hardcover_ids[wid]
                 if genre in GENRES:

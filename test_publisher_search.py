@@ -209,6 +209,23 @@ class PublisherSearchTest(unittest.TestCase):
         </tr></table></div>"""
         self.assertEqual(detail("rsl", page, ["Medium Raw"], ["Anthony Bourdain"])[1], "9785271434617")
         self.assertIsNone(detail("rsl", page, ["Kitchen Confidential"], ["Anthony Bourdain"]))
+    def test_resolved_fantlab_identity_survives_missing_edition(self):
+        from update import checked_fantlab_work
+        node = {"genre_id": 233, "percent": 1, "votes": 2}
+        work = {"work_id": 17, "classificatory": {"genre_group": [{"genre": [node]}]}}
+        record = {}
+        with patch("update.find_fantlab_work", return_value=work) as search:
+            checked_fantlab_work({}, [], [], record)
+            self.assertEqual(record["fantlab_work_id"], 17)
+            self.assertEqual(record["fantlab_tag_votes"], {"233": 2})
+            self.assertEqual(record["checks"]["fantlab"]["status"], "not_found")
+            self.assertIsNone(checked_fantlab_work({}, [], [], record))
+            record["checks"]["fantlab"]["at"] = 0
+            with patch("update.catalogue_json", return_value=work) as fetch:
+                checked_fantlab_work({}, [], [], record)
+                fetch.assert_called_once_with("https://api.fantlab.ru", "/work/17/extended")
+            search.assert_called_once()
+
     def test_text_and_screenplay_with_same_author(self):
         from update import find_fantlab_work
         novel = {"work_id": 1, "work_name_orig": "One Title", "work_type_name": "novel",
