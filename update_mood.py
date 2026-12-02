@@ -147,7 +147,9 @@ def cards(books, aliases, previous):
             local_title = old.get("title")
             edition = None
         same_title = compact(old.get("title")) == compact(local_title)
-        description = old.get("description") if same_title and old.get("description_language") == "ru" else None
+        saved_translation = (not local_title and old.get("translation_kind") and old.get("translation_url")
+                             and old.get("original_title") == book["title"])
+        description = old.get("description") if (same_title or saved_translation) and old.get("description_language") == "ru" else None
         if not description and russian_text(book.get("description")):
             description = book["description"]
         local_cover = cover(edition)
@@ -171,6 +173,7 @@ def cards(books, aliases, previous):
             "description_source": old.get("description_source") if description == old.get("description") else "Hardcover" if description else None,
             "description": description,
             "description_language": "ru" if russian_text(description) else None,
+            **({k: old[k] for k in ("translation_kind", "translation_url")} if saved_translation else {}),
             "intense": score > 0, "intense_score": score,
             "genres": genres, "moods": moods, "top_moods": top_moods,
             "genre_weights": tag_weights(tags.get("Genre") or [], aliases, "genre", genres),

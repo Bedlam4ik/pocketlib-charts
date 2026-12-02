@@ -317,8 +317,11 @@ def identities(title, author):
                  redirects=1, prop="pageprops", ppprop="wikibase_item", format="json")).json()["query"]
     redirects = {x["from"]: x["to"] for x in result.get("redirects", [])+result.get("normalized", [])}
     qids = {x["title"]: x.get("pageprops", {}).get("wikibase_item") for x in result["pages"].values()}
+    section_redirects = {x["from"] for x in result.get("redirects", []) if x.get("tofragment")}
     def entity_id(name):
         for _ in range(4):
+            if name in section_redirects:
+                return None
             name = redirects.get(name, name)
         return qids.get(name)
     author_id = entity_id(author)
@@ -333,7 +336,10 @@ def identities(title, author):
     if any(x.get("id") == "Q5" for x in values(person, "P31")):
         names.extend(labels(person, "ru"))
         names.extend(labels(person, "en"))
-    for work in entities.values():
+    work_ids = {entity_id(page) for page in pages[1:]}
+    for qid, work in entities.items():
+        if qid not in work_ids or any(v.get("id") == "Q277759" for v in values(work, "P31")):
+            continue
         if part or not author_id or not any(x.get("id") == author_id for x in values(work, "P50")):
             continue
         for lang in ("en","ru"):
