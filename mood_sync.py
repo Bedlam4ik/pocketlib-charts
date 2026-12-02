@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -14,6 +15,42 @@ def blob_id(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+def prepare_menu(menu, rows):
+    if menu.get("version") != 1:
+        raise ValueError("Unknown menu version")
+    ids = {b["id"] for b in rows}
+    for group in ("genres", "moods", "presets"):
+        choices = menu[group]
+        keys = [c["key"] for c in choices]
+        if len(keys) > 32 or len(keys) != len(set(keys)):
+            raise ValueError(f"Invalid {group} keys")
+        if group == "genres" and sum(len(k) + 1 for k in keys) > 511:
+            raise ValueError("Genre keys exceed the request limit")
+        for choice in choices:
+            key, label = choice["key"], choice["label"]
+            if not re.fullmatch(r"[a-z][a-z0-9-]{0,37}", key) or not label.strip() or len(label.encode()) >= 96 or any(ord(c) < 32 for c in label):
+                raise ValueError(f"Invalid menu entry {key}")
+            if group == "presets" and not key.startswith("p-"):
+                raise ValueError(f"Invalid preset {key}")
+            if "rule" in choice:
+                rule = choice.pop("rule")
+                if group != "presets" or "books" in choice or not (rule.get("all") or rule.get("any")) or not set(rule) <= {"all", "any", "exclude"}:
+                    raise ValueError(f"Invalid rule for {key}")
+                scored = []
+                for row in rows:
+                    tags = set(row.get("genres") or []) | set(row.get("moods") or []) | set(row.get("fantlab_presets") or [])
+                    if (set(rule.get("all", [])) <= tags and (not rule.get("any") or tags.intersection(rule["any"]))
+                            and not tags.intersection(rule.get("exclude", []))):
+                        scored.append(row)
+                choice["books"] = [r["id"] for r in sorted(scored, key=lambda r: (-int(r.get("rating_count") or 0), r["id"]))[:500]]
+            listed = choice.get("books", [])
+            if "books" in choice and (group != "presets" or not listed or len(listed) > 500 or len(set(listed)) != len(listed) or not set(listed) <= ids):
+                raise ValueError(f"Invalid or empty preset membership: {key}")
+    if not any(menu[k] for k in ("genres", "moods", "presets")):
+        raise ValueError("Empty menu")
+    return menu
+
+
 def publish_mood(rows, directory=Path(".")):
     path = directory / "hardcover-mood.json.gz"
     index = directory / "mood-sync" / "index.json"
@@ -22,7 +59,13 @@ def publish_mood(rows, directory=Path(".")):
     if not rows or len({row["id"] for row in rows}) != len(rows):
         raise ValueError("Empty catalogue or duplicate book IDs")
     unchanged = old == rows
+    menu_path = directory / "mood-menu.json"
+    menu = prepare_menu(json.loads(menu_path.read_bytes()), rows) if menu_path.exists() else None
     if unchanged and index.exists():
+        last = json.loads(index.read_bytes())
+        if menu is not None and last.get("menu") != menu:
+            last["menu"] = menu
+            index.write_bytes(encode(last))
         return
     full = previous if unchanged else gzip.compress(encode({"version": 1, "books": rows}), mtime=0)
     if len(full) >= 1_000_000:
@@ -56,4 +99,4 @@ def publish_mood(rows, directory=Path(".")):
         temp = path.with_suffix(".tmp")
         temp.write_bytes(full)
         temp.replace(path)
-    index.write_bytes(encode({"full": target, "size": len(full), "patches": patches}))
+    index.write_bytes(encode({"full": target, "size": len(full), "patches": patches, **({"menu": menu} if menu is not None else {})}))

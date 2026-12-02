@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "genres": [
+    {
+      "key": "fantasy",
+      "label": "Фэнтези"
+    },
+    {
+      "key": "science-fiction",
+      "label": "Фантастика"
+    },
+    {
+      "key": "mystery",
+      "label": "Детективы"
+    },
+    {
+      "key": "horror",
+      "label": "Ужасы"
+    },
+    {
+      "key": "adventure",
+      "label": "Приключения"
+    },
+    {
+      "key": "thriller",
+      "label": "Триллеры"
+    },
+    {
+      "key": "childrens",
+      "label": "Детские книги"
+    },
+    {
+      "key": "dystopian",
+      "label": "Антиутопия"
+    },
+    {
+      "key": "romance",
+      "label": "Любовные романы"
+    },
+    {
+      "key": "paranormal",
+      "label": "Мистика"
+    },
+    {
+      "key": "humor",
+      "label": "Юмор"
+    },
+    {
+      "key": "history",
+      "label": "История"
+    },
+    {
+      "key": "classics",
+      "label": "Классика"
+    },
+    {
+      "key": "drama",
+      "label": "Драма"
+    },
+    {
+      "key": "poetry",
+      "label": "Поэзия"
+    },
+    {
+      "key": "biography-memoir",
+      "label": "Биографии и мемуары"
+    },
+    {
+      "key": "true-crime",
+      "label": "Тру-крайм"
+    }
+  ],
+  "moods": [
+    {
+      "key": "fl-funny",
+      "label": "Юмористическое"
+    },
+    {
+      "key": "fl-reflective",
+      "label": "Философское"
+    },
+    {
+      "key": "fl-adventurous",
+      "label": "Приключенческое"
+    },
+    {
+      "key": "fl-romantic",
+      "label": "Романтическое"
+    },
+    {
+      "key": "fl-informative",
+      "label": "Познавательное"
+    },
+    {
+      "key": "fl-tense",
+      "label": "Напряжённое"
+    },
+    {
+      "key": "fl-dark",
+      "label": "Мрачное"
+    },
+    {
+      "key": "fl-mysterious",
+      "label": "Загадочное"
+    }
+  ],
+  "presets": [
+    {
+      "key": "p-intense",
+      "label": "Для крепких нервов"
+    }
+  ]
+}
