@@ -11,6 +11,12 @@ class FantlabSignalsTest(unittest.TestCase):
         self.assertGreater(score(1), 0)
         self.assertGreater(score(12), score(1))
 
+    def test_comedy_veto_keeps_black_humor_alone(self):
+        for extra, admitted in (({"51": 700, "50": 500}, False), ({"48": 700}, False),
+                                ({"279": 900}, True), ({"51": 700}, True)):
+            row = apply_signals({"fantlab_tags": {"233": 800, "31": 1000, **extra}})
+            self.assertEqual("p-intense" in row["fantlab_presets"], admitted)
+
     def test_real_classifier_examples(self):
         # Reduced snapshots of https://api.fantlab.ru/work/{id}/extended.
         # Weights are round(1000 * votes / classificatory.total_count).

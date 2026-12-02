@@ -3,7 +3,7 @@ import gzip
 import json
 from pathlib import Path
 
-from fantlab_signals import apply_signals
+from fantlab_signals import apply_signals, intense_comedy
 
 ROOT = Path(__file__).resolve().parent
 OFFSET = 1_000_000_000
@@ -55,6 +55,8 @@ def merge_weights(target, other, keys, weights):
 
 
 def merge_signals(row, book):
+    if intense_comedy(row) or intense_comedy(book):
+        row["intense_excluded_humor"] = True
     merge_weights(row, book, "genres", "genre_weights")
     merge_weights(row, book, "moods", "mood_weights")
     for key in ("top_moods", "fantlab_genres", "fantlab_presets"):
@@ -113,4 +115,11 @@ def add_curated(rows, native=None, curated=None):
             for key in ("fantlab_tags", "hardcover_id", "source_work_id"):
                 book.pop(key, None)
             rows.append(book)
+    for row in rows:
+        if intense_comedy(row):
+            row["intense_excluded_humor"] = True
+            row["intense"] = False
+            row["intense_score"] = 0
+            if "p-intense" in (row.get("fantlab_presets") or []):
+                row["fantlab_presets"].remove("p-intense")
     return rows

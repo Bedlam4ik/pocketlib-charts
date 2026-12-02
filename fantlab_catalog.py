@@ -13,6 +13,8 @@ from urllib.parse import urljoin, urlsplit
 import requests
 from bs4 import BeautifulSoup
 
+from fantlab_signals import intense_comedy
+
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://fantlab.ru"
@@ -328,7 +330,7 @@ def build(source, previous, seed=None):
                 if edition or not local_only:
                     cards[wid] = make_book(work, edition, candidate) if edition else None
             if (book := cards.get(wid)) is not None:
-                if genre == "splatterpunk" and book["fantlab_tags"].get("233", 0) < 700:
+                if genre == "splatterpunk" and (book["fantlab_tags"].get("233", 0) < 700 or intense_comedy(book)):
                     continue
                 if wid in hardcover_ids:
                     book["hardcover_id"] = hardcover_ids[wid]

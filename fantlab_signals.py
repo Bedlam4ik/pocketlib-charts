@@ -46,6 +46,13 @@ def _weight(tags, key):
     return value if type(value) is int and 0 <= value <= 1000 else 0
 
 
+def intense_comedy(row):
+    tags = row.get("fantlab_tags") or {}
+    return (row.get("intense_excluded_humor", False) or _weight(tags, "48") >= 600
+            or (_weight(tags, "51") >= 600 and _weight(tags, "50") >= 500)
+            or "funny" in (row.get("top_moods") or [])[:3])
+
+
 def _collect(tags, rules):
     result = {}
     for source, (target, threshold) in rules.items():
@@ -103,7 +110,9 @@ def apply_signals(row):
     # Splatterpunk explicitly denotes extreme and bloody horror. Adult-only,
     # supernatural monsters, and horror on their own do not establish that.
     splatterpunk = _weight(tags, "233")
-    if splatterpunk >= 700 and "horror" in genres:
+    if intense_comedy(row):
+        row["intense_excluded_humor"] = True
+    if splatterpunk >= 700 and "horror" in genres and not intense_comedy(row):
         votes = (row.get("fantlab_tag_votes") or {}).get("233")
         # Two prior votes temper a unanimous result from a single classifier.
         strength = splatterpunk if votes is None else round(splatterpunk * votes / (votes + 2))
