@@ -1,0 +1,14 @@
+{
+  "status": "queued",
+  "total": 2023,
+  "pending": 1414,
+  "counts": {
+    "cached": 164,
+    "missing_author": 5,
+    "found": 278,
+    "empty": 31,
+    "error": 2,
+    "unmatched": 129
+  },
+  "updated": "2026-12-03 16:12:36"
+}

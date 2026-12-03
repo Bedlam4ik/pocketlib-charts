@@ -1,0 +1,40 @@
+name: FantLab classification backfill
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fantlab-classes.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fantlab-classes
+  cancel-in-progress: false
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install dependencies
+        run: python3 -m pip install requests beautifulsoup4 Pillow text-unidecode
+      - name: Resume classification and publish every 20 books
+        env:
+          PUBLISH_CLASSIFICATIONS: "1"
+        run: python3 -u backfill_snapshot.py
+      - name: Save recovery copy
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fantlab-classes-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            classification-progress.json.gz
+            classification-report.json
+      - name: Show progress
+        if: always()
+        run: |
+          if test -f classification-report.json; then
+            sed 's/^/    /' classification-report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
