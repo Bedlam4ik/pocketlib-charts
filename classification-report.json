@@ -1,13 +1,13 @@
 {
   "status": "running",
   "total": 2023,
-  "pending": 76,
+  "pending": 56,
   "counts": {
     "cached": 164,
     "missing_author": 5,
     "found": 574,
-    "empty": 267,
-    "unmatched": 937
+    "empty": 270,
+    "unmatched": 954
   },
-  "updated": "2026-12-03 13:32:04"
+  "updated": "2026-12-03 13:32:19"
 }
