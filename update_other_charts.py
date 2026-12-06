@@ -203,6 +203,8 @@ def publish(source, loader):
     old = {b["url"]: b for b in previous.get("books", [])}
 
     def prepare(book):
+        site = "Яндекс Книги" if source == "yandex-week" else "Bestseller"
+        description_source = site
         text = book["description"]
         saved = old.get(book["url"], {})
         missing_description = not text or text.endswith(("...", "…"))
@@ -222,13 +224,22 @@ def publish(source, loader):
         if missing_description:
             if previous_complete:
                 book["description"] = previous_description
-            if len(description) > len(book["description"]):
+                description_source = saved.get("description_source") or description_source
+            current = book["description"]
+            complete = description and not description.endswith(("...", "…"))
+            if description and (not current or (complete and current.endswith(("...", "…"))) or
+                                (complete and len(description) > len(current) and description.startswith(current))):
                 book["description"] = description
+                description_source = site
+        if book["description"]:
+            book["description_source"] = description_source
 
     with ThreadPoolExecutor(max_workers=5) as workers:
         list(workers.map(prepare, books))
     if len({book["url"] for book in books}) != len(books):
         raise ValueError(f"Duplicate books in the {source} chart")
+    from chart_feedback import enrich_charts
+    enrich_charts(books, previous.get("books", []))
     feed = {"schema_version": 1, "source": source, "revision": revision, "books": books}
     filename.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Published {source}: {len(books)} books")

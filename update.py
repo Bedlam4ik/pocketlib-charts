@@ -772,6 +772,7 @@ def card(book, previous=None, record=None):
     description_source = "Hardcover" if russian_text(description) else None
     fantlab_checked = False
     match = None
+    matched_edition_url = None
     if corrected_edition and not edition:
         # Keep the verified edition available if Hardcover has no usable result.
         localized_title, isbn = corrected_edition
@@ -795,6 +796,7 @@ def card(book, previous=None, record=None):
             if not localized_title:
                 localized_title, localized_isbns, localized_cover = match["title"], match["isbns"], match["cover"]
                 status, edition_source = "russian_found", "Фантлаб"
+                matched_edition_url = match["url"]
             if not description_source and match["description"]:
                 description, description_source = match["description"], "Фантлаб"
         elif work and not localized_title:
@@ -901,7 +903,7 @@ def card(book, previous=None, record=None):
         "russian_cover": bool(localized_cover),
         "edition_status": status,
         "edition_relation": (record or {}).get("edition_relation") if extra_source else None,
-        "edition_source_url": (record or {}).get("edition_source_url") if extra_source else None,
+        "edition_source_url": (record or {}).get("edition_source_url") if extra_source else matched_edition_url,
         "translation_kind": (translation or {}).get("kind"),
         "translation_url": (translation or {}).get("url"),
         "edition_source": edition_source,
@@ -974,10 +976,12 @@ def main():
     archive = load_archive()
     restore_goodreads_pause(archive)
     already_archived = set(archive)
+    previous_cards = []
     for period in ("year", "month"):
         path = Path(f"hardcover-{period}.json")
         if path.exists():
             for row in json.loads(path.read_text(encoding="utf-8"))["books"]:
+                previous_cards.append(row)
                 if row["id"] not in already_archived:
                     remember(archive, row)
 
@@ -992,6 +996,8 @@ def main():
         cards = dict(zip(ids, workers.map(build, ids)))
     retry_deferred_goodreads(cards.values(), archive)
     save_archive(archive)
+    from chart_feedback import enrich_charts
+    enrich_charts(cards.values(), previous_cards)
 
     for period in ("month", "year"):
         data = {

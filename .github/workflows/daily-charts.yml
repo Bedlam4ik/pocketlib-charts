@@ -1,6 +1,9 @@
 name: Daily Yandex and NYT charts
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [chart_feedback.py, update_other_charts.py, .github/workflows/daily-charts.yml]
   schedule:
     - cron: '11 8 * * *'
 permissions:
@@ -14,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Install review parser
+        run: python3 -m pip install beautifulsoup4
       - name: Build NYT and Yandex charts
         id: charts
         continue-on-error: true
