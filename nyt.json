@@ -46,13 +46,34 @@
           },
           {
             "label": "4,68 Goodreads",
-            "vote_count": 62972,
+            "vote_count": 63781,
             "stars": 468,
             "source_url": "/book/show/251612960-peculiar-stars"
           }
         ],
-        "reviews": [],
-        "checked_at": {}
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Shut up this was so worth it 🤭🤭🤭 I'm giddy with how it ended, the way it made me feel. It's rare…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Yeah no I can’t do this DNF at 30%",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "Goodreads": 1796576536
+        }
       }
     },
     {
@@ -75,13 +96,34 @@
         "ratings": [
           {
             "label": "4,13 Goodreads",
-            "vote_count": 35558,
+            "vote_count": 35667,
             "stars": 413,
             "source_url": "/book/show/248286863-the-french-illusion"
           }
         ],
-        "reviews": [],
-        "checked_at": {}
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "When I’m not reading legal thrillers, I enjoy espionage and spy stories. As a writer, I have been influenced by Ken Follett,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I haven’t been very pleased with the last few novels of Grisham, but because I have typically enjoyed his earlier legal thrillers,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "Goodreads": 1796576536
+        }
       }
     },
     {
@@ -167,7 +209,7 @@
           },
           {
             "label": "4,4 Goodreads",
-            "vote_count": 530930,
+            "vote_count": 531675,
             "stars": 440,
             "source_url": "/book/show/251172932-threshing-day"
           }
@@ -190,11 +232,30 @@
             "spoiler": false,
             "safe_text": "",
             "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Nobody fucking talk to me. That was supposed to be fun. I sobbed my eyes out the whole time I feel sick.…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "A novella but it’s also a compendium on the dragon (and we get bonded dragons communicating in every chapter???) Yeah. I could…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
           }
         ],
         "checked_at": {
           "ФантЛаб": 1796548599,
-          "LiveLib": 1796548599
+          "LiveLib": 1796548599,
+          "Goodreads": 1796576536
         }
       }
     },
@@ -257,7 +318,7 @@
           },
           {
             "label": "4,36 Goodreads",
-            "vote_count": 418821,
+            "vote_count": 419080,
             "stars": 436,
             "source_url": "/book/show/211721809-the-dungeon-anarchist-s-cookbook"
           }
@@ -280,10 +341,29 @@
             "spoiler": false,
             "safe_text": "",
             "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Still very well written and I like the characters, but this one didn't really work for me. The book gave me the…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "\"They will not break me. Fuck them all. They will not break me. But I will break them. This is my promise…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
           }
         ],
         "checked_at": {
-          "ФантЛаб": 1796548599
+          "ФантЛаб": 1796548599,
+          "Goodreads": 1796576536
         }
       }
     },
@@ -325,13 +405,34 @@
         "ratings": [
           {
             "label": "4,39 Goodreads",
-            "vote_count": 101916,
+            "vote_count": 102215,
             "stars": 439,
             "source_url": "/book/show/245670591-hollow-bones"
           }
         ],
-        "reviews": [],
-        "checked_at": {}
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "hollow bones? more like hollow chest because it feels like my heart was ripped out of me over and over again❤️‍🩹 there’s…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Are you kidding me? Sobbing on a plane by page 20, twist after twist I never saw coming.",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "Goodreads": 1796576536
+        }
       }
     }
   ]

@@ -13,7 +13,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 51
+          "count": 55
         },
         {
           "label": "Не советую",
@@ -25,7 +25,7 @@
         }
       ],
       "reactions": {
-        "recommend": 51,
+        "recommend": 55,
         "do_not_recommend": 13
       },
       "description_source": "Яндекс Книги",
@@ -47,7 +47,7 @@
           },
           {
             "label": "4,16 Goodreads",
-            "vote_count": 1283,
+            "vote_count": 1284,
             "stars": 416,
             "source_url": "/book/show/199076976-murder-by-poison-pen"
           }
@@ -70,10 +70,29 @@
             "spoiler": false,
             "safe_text": "",
             "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Enjoyable, comfortable story about an English parish and how its parishioners are threatened by someone writing nasty threatening letters to and about…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "This is like a boring episode of Midsomer Murders. That about sums it up. And Ellie Quicke is not a riveting example…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
           }
         ],
         "checked_at": {
-          "LiveLib": 1796548605
+          "LiveLib": 1796548605,
+          "Goodreads": 1796576542
         }
       }
     },
@@ -87,11 +106,11 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 123
+          "count": 132
         },
         {
           "label": "Не советую",
-          "count": 29
+          "count": 30
         },
         {
           "label": "Не оторваться",
@@ -99,8 +118,8 @@
         }
       ],
       "reactions": {
-        "recommend": 123,
-        "do_not_recommend": 29
+        "recommend": 132,
+        "do_not_recommend": 30
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -125,9 +144,9 @@
             "source_url": "/work/1018302745-lovushka-dlya-glavnogo-diva-viktor-dashkevich"
           },
           {
-            "label": "4,06 Goodreads",
-            "vote_count": 86,
-            "stars": 406,
+            "label": "4,03 Goodreads",
+            "vote_count": 87,
+            "stars": 403,
             "source_url": "/book/show/259510328"
           }
         ],
@@ -185,11 +204,11 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 193
+          "count": 203
         },
         {
           "label": "Не советую",
-          "count": 17
+          "count": 18
         },
         {
           "label": "В отпуск",
@@ -197,8 +216,8 @@
         }
       ],
       "reactions": {
-        "recommend": 193,
-        "do_not_recommend": 17
+        "recommend": 203,
+        "do_not_recommend": 18
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -296,7 +315,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 48
+          "count": 49
         },
         {
           "label": "Не оторваться",
@@ -308,7 +327,7 @@
         }
       ],
       "reactions": {
-        "recommend": 48,
+        "recommend": 49,
         "do_not_recommend": 1
       },
       "description_source": "Яндекс Книги",
@@ -369,7 +388,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 297
+          "count": 301
         },
         {
           "label": "Романтично",
@@ -381,7 +400,7 @@
         }
       ],
       "reactions": {
-        "recommend": 297
+        "recommend": 301
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -407,19 +426,19 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 68
+          "count": 69
         },
         {
           "label": "Романтично",
-          "count": 14
+          "count": 15
         },
         {
           "label": "Весело",
-          "count": 13
+          "count": 14
         }
       ],
       "reactions": {
-        "recommend": 68
+        "recommend": 69
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -466,19 +485,19 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 7194
+          "count": 7228
         },
         {
           "label": "До слез",
-          "count": 1755
+          "count": 1757
         },
         {
           "label": "Не оторваться",
-          "count": 1533
+          "count": 1535
         }
       ],
       "reactions": {
-        "recommend": 7194
+        "recommend": 7228
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -505,7 +524,7 @@
           },
           {
             "label": "4,5 Goodreads",
-            "vote_count": 1510755,
+            "vote_count": 1511631,
             "stars": 450,
             "source_url": "/book/show/230414872"
           }
@@ -546,11 +565,30 @@
             "spoiler": true,
             "safe_text": "",
             "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "“Sure as the sun will rise tomorrow.” I honestly have no words to describe this masterpiece. It was honestly so good, like…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "The tale of survival, of death and despair, Where the Capitol’s twisted games poison the air. A broken boy, a hollow shell,…",
+            "spoiler": true,
+            "safe_text": "",
+            "prepared": true
           }
         ],
         "checked_at": {
           "ФантЛаб": 1796548605,
-          "LiveLib": 1796548605
+          "LiveLib": 1796548605,
+          "Goodreads": 1796576542
         }
       }
     },
@@ -564,7 +602,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 284
+          "count": 299
         },
         {
           "label": "Не оторваться",
@@ -576,7 +614,7 @@
         }
       ],
       "reactions": {
-        "recommend": 284,
+        "recommend": 299,
         "do_not_recommend": 6
       },
       "description_source": "Яндекс Книги",
@@ -605,7 +643,7 @@
           },
           {
             "label": "3,99 Goodreads",
-            "vote_count": 687,
+            "vote_count": 688,
             "stars": 399,
             "source_url": "/book/show/2364246._"
           }
@@ -646,11 +684,30 @@
             "spoiler": false,
             "safe_text": "",
             "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "2.5 stars I'm kinda really disappointed. Zero representation. Like, none. Of any kind. At all. Women are seen as just bodies. There…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Mind blowing fantasy with dynamic and epic scenes. But a lot of included stereotypes makes it less interesting.",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
           }
         ],
         "checked_at": {
           "ФантЛаб": 1796548605,
-          "LiveLib": 1796548605
+          "LiveLib": 1796548605,
+          "Goodreads": 1796576542
         }
       }
     },
@@ -664,7 +721,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 383
+          "count": 384
         },
         {
           "label": "Не советую",
@@ -676,7 +733,7 @@
         }
       ],
       "reactions": {
-        "recommend": 383,
+        "recommend": 384,
         "do_not_recommend": 67
       },
       "description_source": "Яндекс Книги"
