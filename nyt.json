@@ -45,10 +45,13 @@
             "source_url": "/book/1017974932-peculiar-stars-rebekka-yarros"
           },
           {
-            "label": "4,68 Goodreads",
-            "vote_count": 63781,
-            "stars": 468,
-            "source_url": "/book/show/251612960-peculiar-stars"
+            "label": "4,67 Goodreads",
+            "vote_count": 67536,
+            "stars": 467,
+            "source_url": "/book/show/251612960-peculiar-stars",
+            "source_work_id": 290922881,
+            "source_book_id": 251612960,
+            "scope": "work"
           }
         ],
         "reviews": [
@@ -72,7 +75,27 @@
           }
         ],
         "checked_at": {
-          "Goodreads": 1796576536
+          "ФантЛаб": 1796640111,
+          "Goodreads": 1796640111
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:2381499",
+            "path": "",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          },
+          "LiveLib": {
+            "key": "book:1017974932",
+            "path": "/book/1017974932-peculiar-stars-rebekka-yarros",
+            "rating_at": 1796640111
+          },
+          "Goodreads": {
+            "key": "work:290922881",
+            "path": "/book/show/251612960-peculiar-stars",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          }
         }
       }
     },
@@ -96,9 +119,12 @@
         "ratings": [
           {
             "label": "4,13 Goodreads",
-            "vote_count": 35667,
+            "vote_count": 36071,
             "stars": 413,
-            "source_url": "/book/show/248286863-the-french-illusion"
+            "source_url": "/book/show/248286863-the-french-illusion",
+            "source_work_id": 282700309,
+            "source_book_id": 248286863,
+            "scope": "work"
           }
         ],
         "reviews": [
@@ -122,7 +148,22 @@
           }
         ],
         "checked_at": {
-          "Goodreads": 1796576536
+          "ФантЛаб": 1796640111,
+          "Goodreads": 1796640111
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:2345328",
+            "path": "",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          },
+          "Goodreads": {
+            "key": "work:282700309",
+            "path": "/book/show/248286863-the-french-illusion",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          }
         }
       }
     },
@@ -138,7 +179,7 @@
         "ratings": [
           {
             "label": "4,02 LiveLib",
-            "vote_count": 226,
+            "vote_count": 228,
             "stars": 402,
             "source_url": "/work/1007322880-karl-obhodchik-podzemelij-mett-dinniman"
           }
@@ -164,7 +205,15 @@
           }
         ],
         "checked_at": {
-          "LiveLib": 1796548599
+          "LiveLib": 1796640111
+        },
+        "source_checks": {
+          "LiveLib": {
+            "key": "work:1007322880",
+            "path": "/work/1007322880-karl-obhodchik-podzemelij-mett-dinniman",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          }
         }
       }
     },
@@ -196,22 +245,25 @@
         "first_publication_year": "2026",
         "ratings": [
           {
-            "label": "3,33 ФантЛаб",
+            "label": "3,34 ФантЛаб",
             "vote_count": 3,
             "stars": 334,
             "source_url": ""
           },
           {
-            "label": "4,48 LiveLib",
-            "vote_count": 65,
-            "stars": 448,
+            "label": "4,49 LiveLib",
+            "vote_count": 66,
+            "stars": 449,
             "source_url": "/book/1018446871-threshing-day-rebekka-yarros"
           },
           {
             "label": "4,4 Goodreads",
-            "vote_count": 531675,
+            "vote_count": 534094,
             "stars": 440,
-            "source_url": "/book/show/251172932-threshing-day"
+            "source_url": "/book/show/251172932-threshing-day",
+            "source_work_id": 289536331,
+            "source_book_id": 251172932,
+            "scope": "work"
           }
         ],
         "reviews": [
@@ -253,9 +305,29 @@
           }
         ],
         "checked_at": {
-          "ФантЛаб": 1796548599,
-          "LiveLib": 1796548599,
-          "Goodreads": 1796576536
+          "ФантЛаб": 1796640111,
+          "LiveLib": 1796640111,
+          "Goodreads": 1796640111
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:2421499",
+            "path": "",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          },
+          "LiveLib": {
+            "key": "book:1018446871",
+            "path": "/book/1018446871-threshing-day-rebekka-yarros",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          },
+          "Goodreads": {
+            "key": "work:289536331",
+            "path": "/book/show/251172932-threshing-day",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          }
         }
       }
     },
@@ -305,7 +377,7 @@
         "first_publication_year": "2021",
         "ratings": [
           {
-            "label": "3,65 ФантЛаб",
+            "label": "3,66 ФантЛаб",
             "vote_count": 35,
             "stars": 366,
             "source_url": ""
@@ -318,9 +390,12 @@
           },
           {
             "label": "4,36 Goodreads",
-            "vote_count": 419080,
+            "vote_count": 419936,
             "stars": 436,
-            "source_url": "/book/show/211721809-the-dungeon-anarchist-s-cookbook"
+            "source_url": "/book/show/211721809-the-dungeon-anarchist-s-cookbook",
+            "source_work_id": 89168980,
+            "source_book_id": 211721809,
+            "scope": "work"
           }
         ],
         "reviews": [
@@ -362,8 +437,27 @@
           }
         ],
         "checked_at": {
-          "ФантЛаб": 1796548599,
-          "Goodreads": 1796576536
+          "ФантЛаб": 1796640111,
+          "Goodreads": 1796640111
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807249",
+            "path": "",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          },
+          "LiveLib": {
+            "key": "work:1009485004",
+            "path": "/work/1009485004-povarennaya-kniga-anarhista-podzemelya-mett-dinniman",
+            "rating_at": 1796640111
+          },
+          "Goodreads": {
+            "key": "work:89168980",
+            "path": "/book/show/211721809-the-dungeon-anarchist-s-cookbook",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          }
         }
       }
     },
@@ -405,9 +499,12 @@
         "ratings": [
           {
             "label": "4,39 Goodreads",
-            "vote_count": 102215,
+            "vote_count": 103507,
             "stars": 439,
-            "source_url": "/book/show/245670591-hollow-bones"
+            "source_url": "/book/show/245670591-hollow-bones",
+            "source_work_id": 274902779,
+            "source_book_id": 245670591,
+            "scope": "work"
           }
         ],
         "reviews": [
@@ -431,7 +528,22 @@
           }
         ],
         "checked_at": {
-          "Goodreads": 1796576536
+          "ФантЛаб": 1796640111,
+          "Goodreads": 1796640111
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:2248935",
+            "path": "",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          },
+          "Goodreads": {
+            "key": "work:274902779",
+            "path": "/book/show/245670591-hollow-bones",
+            "rating_at": 1796640111,
+            "reviews_at": 1796640111
+          }
         }
       }
     }
