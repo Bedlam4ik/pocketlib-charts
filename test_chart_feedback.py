@@ -40,8 +40,8 @@ class ChartFeedbackTest(unittest.TestCase):
         })
         with (
             patch.object(feedback, "fantlab_identity", return_value=None),
-            patch.object(feedback, "livelib_feedback", return_value=(None, [])),
-            patch.object(feedback, "goodreads_feedback", return_value=(None, [])),
+            patch.object(feedback, "livelib_feedback", return_value=None),
+            patch.object(feedback, "goodreads_feedback", return_value=None),
         ):
             feedback.enrich_charts([book], [previous])
         self.assertEqual(book["feedback"]["ratings"], previous["feedback"]["ratings"])
@@ -51,11 +51,165 @@ class ChartFeedbackTest(unittest.TestCase):
         text = " ".join(["Длинное описание сюжета"] * 20)
         payload = {"items": [{"work_id": 1, "response_text": "[spoiler]" + text + "[/spoiler]"} for _ in range(5)]}
         with patch.object(feedback, "fetch_json", return_value=payload):
-            rating, reviews = feedback.fantlab_feedback({"work_id": 1, "rating": {"rating": 8, "voters": 120}})
-        self.assertEqual(rating["vote_count"], 120)
+            result = feedback.fantlab_feedback({"work_id": 1, "rating": {"rating": 8, "voters": 120}})
+        reviews = result.reviews
+        self.assertEqual(result.rating["vote_count"], 120)
         self.assertEqual(len(reviews), 2)
         self.assertTrue(all(r["spoiler"] and r["prepared"] and "сюжета" not in r["safe_text"] for r in reviews))
+        self.assertTrue(all(r["text"] == r["safe_text"] and "сюжета" not in json.dumps(r, ensure_ascii=False) for r in reviews))
         self.assertLess(len(json.dumps(reviews, ensure_ascii=False).encode()), 1600)
+
+    def test_labels_use_the_same_decimal_rounding_as_stars(self):
+        for score, scale, label, stars in [("6.67", 10, "3,34", 334), ("7.31", 10, "3,66", 366),
+                                           ("4.405", 5, "4,41", 441)]:
+            with self.subTest(score=score):
+                result = feedback.rating("Fixture", score, 10, scale=scale)
+                self.assertEqual(result["label"], label + " Fixture")
+                self.assertEqual(result["stars"], stars)
+        for count in [True, 1.5, -1, "NaN", "Infinity"]:
+            self.assertIsNone(feedback.rating("Fixture", 4.5, count))
+        for score in ["NaN", "Infinity", True, 10.01]:
+            self.assertIsNone(feedback.rating("Fixture", score, 5, scale=10))
+
+    def test_fantlab_preview_redacts_nested_multiple_unclosed_and_escaped_spoilers(self):
+        cases = (
+            ("Intro [spoiler]SECRET_A [spoiler=inner]SECRET_NESTED[/spoiler] SECRET_B[/spoiler] End [spoiler]SECRET_C[/spoiler] Tail", "Tail"),
+            ("Intro [spoiler]SECRET_UNCLOSED", "Intro"),
+            (r"Intro \[spoiler]SECRET_ESCAPED\[/spoiler] Tail", "Tail"),
+            ("Intro &lbrack;spoiler&rbrack;SECRET_ENCODED&lbrack;/spoiler&rbrack; Tail", "Tail"),
+            ("SECRET_UNMATCHED[/spoiler] Tail", "[Спойлер скрыт]"),
+            ("Intro [spoiler SECRET_MALFORMED", "[Спойлер скрыт]"),
+        )
+        for text, allowed in cases:
+            with self.subTest(text=text), patch.object(feedback, "fetch_json", return_value={"items": [
+                {"work_id": 1, "response_text": text},
+            ]}):
+                row, = feedback.fantlab_feedback({"work_id": 1}, want_rating=False).reviews
+                self.assertTrue(row["spoiler"])
+                self.assertEqual(row["text"], row["safe_text"])
+                self.assertIn(allowed, row["text"])
+                self.assertNotIn("SECRET", json.dumps(row))
+
+    def test_html_preview_drops_text_marked_by_ancestor_child_or_neighboring_button(self):
+        for body in (
+            '<article data-spoiler="true"><div class="ReviewText__content">SECRET_ON_ANCESTOR</div></article>',
+            '<article aria-hidden="true"><div class="ReviewText__content">SECRET_IN_HIDDEN_CONTAINER</div></article>',
+            '<div class="ReviewText__content">An opening line <span class="spoilerText">SECRET_IN_CHILD</span></div>',
+            '<article><div class="ReviewText__content">SECRET_NEAR_BUTTON</div><div><button aria-label="Show spoiler">Show</button></div></article>',
+        ):
+            with self.subTest(body=body):
+                row, = feedback.html_reviews(body, "Goodreads")
+                self.assertTrue(row["spoiler"])
+                self.assertEqual(row["text"], "[Спойлер скрыт]")
+                self.assertNotIn("SECRET", json.dumps(row))
+        row, = feedback.html_reviews('<div class="ReviewText__content">An ordinary review with <span hidden>SECRET_HIDDEN</span>safe text.</div>', "Goodreads")
+        self.assertEqual(row["text"], "An ordinary review with safe text.")
+
+    def test_republishing_old_cards_repairs_rating_labels_and_removes_cached_spoilers(self):
+        book = {"id": 47, "title": "Fixture", "author": "A Writer"}
+        cached = dict(book, feedback={"ratings": [
+            {"label": "3,33 ФантЛаб", "stars": 334, "vote_count": 3},
+            {"label": "3,65 LiveLib", "stars": 366, "vote_count": 42},
+        ], "reviews": [{"source": "ФантЛаб", "language": "ru", "spoiler": True,
+                        "safe_text": "SECRET_FROM_MALFORMED_OLD_TAG", "text": "SECRET_IN_OLD_PREVIEW"}]})
+        with (patch.object(feedback, "fantlab_identity", return_value=None),
+              patch.object(feedback, "livelib_feedback", return_value=None),
+              patch.object(feedback, "goodreads_feedback", return_value=None)):
+            feedback.enrich_charts([book], [cached])
+        result = book["feedback"]
+        self.assertEqual([r["label"] for r in result["ratings"]], ["3,34 ФантЛаб", "3,66 LiveLib"])
+        self.assertEqual(result["reviews"][0]["text"], "[Спойлер скрыт]")
+        self.assertNotIn("SECRET", json.dumps(result))
+
+
+    def goodreads_fixture(self, book_id, work_id, *, title="Threshing Day", author="Rebecca Yarros", votes=530930,
+                          canonical_id=None, best_book_id=None, alias=None):
+        query_key = f'getBookByLegacyId({{"legacyId":"{book_id}"}})'
+        apollo = {
+            "ROOT_QUERY": {query_key: {"__ref": "Book:current"}, "getReviews": {"edges": []}},
+            "Book:current": {"__typename": "Book", "legacyId": book_id, "title": title,
+                             "primaryContributorEdge": {"role": "Author", "node": {"__ref": "Contributor:author"}},
+                             "work": {"__ref": "Work:current"}},
+            "Work:current": {"__typename": "Work", "legacyId": work_id,
+                             "stats": {"averageRating": 4.4, "ratingsCount": votes, "textReviewsCount": 0}},
+            "Contributor:author": {"name": author},
+            "Work:related": {"legacyId": 99, "stats": {"averageRating": 5, "ratingsCount": 9000000}},
+        }
+        if best_book_id:
+            apollo["Work:current"]["bestBook"] = {"__ref": "Book:best"}
+            apollo["Book:best"] = {"__typename": "Book", "legacyId": best_book_id}
+        if alias:
+            apollo["Book:current"]["secondaryContributorEdges"] = [
+                {"role": "Author", "node": {"__ref": "Contributor:alias"}},
+            ]
+            apollo["Contributor:alias"] = {"name": alias}
+        canonical = f'{feedback.GOODREADS}/book/show/{canonical_id or book_id}-fixture'
+        return (f'<link rel="canonical" href="{canonical}"><script id="__NEXT_DATA__">'
+                + json.dumps({"props": {"pageProps": {"apolloState": apollo}}}) + '</script>')
+
+    def test_goodreads_uses_confirmed_work_stats_across_editions(self):
+        hits = [{"bookTitleBare": "Threshing Day", "author": {"name": "Rebecca Yarros"},
+                 "bookUrl": f"/book/show/{book_id}-threshing-day", "ratingsCount": i}
+                for i, book_id in enumerate([251172932, 259999240])]
+        with (patch.object(feedback, "fetch_json", return_value=hits),
+              patch.object(feedback, "fetch", side_effect=lambda url, **k: self.goodreads_fixture(k["expected_book"], 289536331))):
+            result = feedback.goodreads_feedback(["Threshing Day"], {feedback.author_key("Rebecca Yarros")})
+        self.assertEqual(result.key, "work:289536331")
+        self.assertEqual(result.rating["source_book_id"], 251172932)
+        self.assertEqual(result.rating["vote_count"], 530930)
+        self.assertEqual(result.reviews, [])
+
+    def test_goodreads_refuses_identical_names_with_different_works(self):
+        title, author = "Same title", "Same author"
+        hits = [{"bookTitleBare": title, "author": {"name": author}, "bookUrl": f"/book/show/{i}-same-title",
+                 "ratingsCount": votes} for i, votes in ((11, 10), (22, 1000000))]
+        with (patch.object(feedback, "fetch_json") as discovery,
+              patch.object(feedback, "fetch", side_effect=lambda url, **k: self.goodreads_fixture(
+                  k["expected_book"], 100+k["expected_book"], title=title, author=author))):
+            for ordering in (hits, hits[::-1]):
+                discovery.return_value = ordering
+                result = feedback.goodreads_feedback([title], {feedback.author_key(author)})
+                self.assertEqual(result.key, "")
+                self.assertIsNone(result.rating)
+
+    def test_goodreads_accepts_canonical_book_only_when_linked_by_the_work(self):
+        titles = {feedback.title_key("Голодные игры")}
+        authors = {feedback.author_key(name) for name in ("Suzanne Collins", "Сьюзен Коллинз")}
+        for best_book_id in (22, 33, None):
+            with self.subTest(best_book_id=best_book_id), patch.object(feedback, "fetch", return_value=self.goodreads_fixture(
+                11, 123, title="Голодные игры", author="Suzanne Collins", alias="Сьюзен Коллинз",
+                canonical_id=22, best_book_id=best_book_id,
+            )):
+                result = feedback.goodreads_page("/book/show/11-fixture", titles, authors)
+                self.assertEqual(result[0] if result else None, 123 if best_book_id == 22 else None)
+
+    def test_components_refresh_independently_and_old_work_reviews_are_removed(self):
+        book = {"id": 1, "title": "A title", "author": "An author"}
+        path = "/book/show/11-title"
+        entry = feedback.rating("Goodreads", "4.4", 30, path)
+        prior_review = feedback.review("Goodreads", "en", "A review for an independently verified work.")
+        fresh = dict(book, feedback={"ratings": [entry], "reviews": [prior_review], "source_checks": {
+            "Goodreads": {"key": "work:21", "path": path, "rating_at": 100000}}})
+        with (patch.object(feedback.time, "time", return_value=100001),
+              patch.object(feedback, "fantlab_identity", return_value=None),
+              patch.object(feedback, "livelib_feedback", return_value=None),
+              patch.object(feedback, "goodreads_feedback") as lookup):
+            lookup.return_value = feedback.Feedback("work:21", path)
+            feedback.enrich_charts([book], [fresh])
+            self.assertFalse(lookup.call_args.kwargs["want_rating"])
+            self.assertTrue(lookup.call_args.kwargs["want_reviews"])
+            self.assertEqual(book["feedback"]["ratings"], [entry])
+            self.assertEqual(book["feedback"]["reviews"], [prior_review])
+            lookup.return_value = feedback.Feedback("work:21", path, reviews=[])
+            feedback.enrich_charts([book], [dict(book)])
+            checks = book["feedback"]["source_checks"]["Goodreads"]
+            self.assertEqual((checks["rating_at"], checks["reviews_at"]), (100000, 100001))
+            self.assertEqual(book["feedback"]["reviews"], [])
+            older = dict(fresh, feedback={**fresh["feedback"], "source_checks": {"Goodreads": {"key": "work:21", "path": path}}})
+            lookup.return_value = feedback.Feedback("work:22", path, rating=entry, rating_checked=True)
+            feedback.enrich_charts([book], [older])
+            self.assertEqual(book["feedback"]["reviews"], [])
+            self.assertNotIn("reviews_at", book["feedback"]["source_checks"]["Goodreads"])
 
 
 if __name__ == "__main__":

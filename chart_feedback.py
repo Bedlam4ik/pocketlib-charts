@@ -1,7 +1,10 @@
 """Small, reusable reader snapshots for the prepared book charts."""
 
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
+from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal, DecimalException, ROUND_HALF_UP
 from html import unescape
 import json
 import re
@@ -16,18 +19,43 @@ FANTLAB = "https://api.fantlab.ru"
 LIVELIB = "https://www.livelib.ru"
 GOODREADS = "https://www.goodreads.com"
 SOURCES = ("ФантЛаб", "LiveLib", "Goodreads")
-SPOILER = re.compile(r"\[(/?)spoiler(?:=[^\]]*)?\]", re.I)
+SPOILER = re.compile(r"\\*\[\s*(/?)\s*spoiler\s*(?:=[^\]\r\n]*)?\]", re.I)
+SPOILER_START = re.compile(r"\\*\[\s*/?\s*spoiler\b", re.I)
+SPOILER_LABEL = "[Спойлер скрыт]"
+SPOILER_MARK = re.compile(r"spoiler|спойлер", re.I)
 LL_INSTANCE = re.compile(r'"type":"(art_works|art_editions)","instance":(\{"id":\d+,.*?"stats":\{[^{}]*\})')
 LL_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)')
 LL_PATH = re.compile(r"/(work|book)/(\d{1,12})(-[\w-]+)?", re.ASCII)
 GR_PATH = re.compile(r"/book/show/\d{1,12}(?:[-.][^/?#]*)?", re.ASCII)
+GR_BOOK_PATH = re.compile(r"(?:/en)?/book/show/(\d{1,12})(?:[-.][^/?#]*)?", re.ASCII)
+MAX_GOODREADS_CANDIDATES = 6
+RATING_TTL = REVIEWS_TTL = 20 * 3600
 
 
-def fetch(url, *, partial=False):
+@dataclass
+class Feedback:
+    key: str
+    path: str = ""
+    rating: dict | None = None
+    rating_checked: bool = False
+    reviews: list | None = None
+
+
+def goodreads_book_id(url):
+    parts = urlsplit(url)
+    if parts.netloc and (parts.scheme != "https" or parts.netloc != "www.goodreads.com"):
+        return None
+    match = GR_BOOK_PATH.fullmatch(parts.path)
+    return int(match[1]) if match else None
+
+
+def fetch(url, *, partial=False, expected_book=None):
     try:
         request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PocketLib)",
                                        "Accept": "*/*"})
         with urlopen(request, timeout=6) as response:
+            if expected_book is not None and goodreads_book_id(response.geturl()) != expected_book:
+                return ""
             if not partial:
                 return response.read(2 << 20).decode("utf-8", errors="replace")
             data = bytearray()
@@ -110,54 +138,160 @@ def work_author_keys(work):
     return {author_key(n) for n in work_author_names(work)} - {()}
 
 
-def rating(name, score, count, path=""):
+def rating_label(name, stars):
+    label = f"{Decimal(stars).scaleb(-2):.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    return f"{label} {name}"
+
+
+def rating(name, score, count, path="", *, scale=5):
     try:
-        score, count = float(score), int(count)
-        if not (0 < score <= 5 and count > 0):
+        score, count = Decimal(str(score)), Decimal(str(count))
+        if not (score.is_finite() and 0 < score <= scale and count.is_finite() and
+                0 < count == count.to_integral_value()):
             return None
-    except (TypeError, ValueError, OverflowError):
+        stars = int((score * (500 // scale)).to_integral_value(rounding=ROUND_HALF_UP))
+    except (DecimalException, TypeError, ValueError, OverflowError):
         return None
-    label = f"{score:.2f}".rstrip("0").rstrip(".").replace(".", ",")
-    return {"label": f"{label} {name}", "vote_count": count, "stars": round(100 * score), "source_url": path}
+    return {"label": rating_label(name, stars), "vote_count": int(count), "stars": stars, "source_url": path}
 
 
-def review(source, language, text, *, author="", spoiler=False, safe=""):
+def redact_bbcode(text):
+    text = unescape(text)
+    tags = list(SPOILER.finditer(text))
+    if not tags and not SPOILER_START.search(text):
+        return text, False
+    if len(tags) != len(SPOILER_START.findall(text)):
+        return SPOILER_LABEL, True
+    depth, end = 0, 0
+    visible = []
+    for tag in tags:
+        if depth == 0:
+            visible.append(text[end:tag.start()])
+        if tag[1]:
+            if depth == 0:
+                return SPOILER_LABEL, True
+            depth -= 1
+        else:
+            if depth == 0:
+                visible.append(" " + SPOILER_LABEL + " ")
+            depth += 1
+        end = tag.end()
+    if depth == 0:
+        visible.append(text[end:])
+    return "".join(visible), True
+
+
+def review(source, language, text, *, author="", spoiler=False):
     def short(value):
         value = " ".join(value.split())
-        cut = " ".join(value.split()[:22])[:320].rstrip()
+        words = re.findall(r"\[Спойлер скрыт\]|\S+", value)
+        cut = " ".join(words[:22])[:320].rstrip()
+        marker = cut.rfind("[")
+        if marker >= 0 and cut[marker:] != SPOILER_LABEL and SPOILER_LABEL.startswith(cut[marker:]):
+            cut = cut[:marker].rstrip()
         return cut + ("…" if len(cut) < len(value) else "")
-    if len(text.strip()) < 15:
+    visible, marked = redact_bbcode(text)
+    if spoiler:
+        visible = SPOILER_LABEL
+    spoiler = spoiler or marked
+    if not spoiler and len(visible.strip()) < 15:
         return None
-    return {"source": source, "language": language, "author": author[:90], "text": short(text),
-            "spoiler": spoiler, "safe_text": short(safe), "prepared": True}
+    preview = short(visible)
+    row = {"source": source, "language": language, "author": author[:90], "text": preview,
+           "spoiler": spoiler, "safe_text": preview if spoiler else "", "prepared": True}
+    if spoiler:
+        row["spoiler_redacted"] = True
+    return row
 
 
-def fantlab_feedback(work):
-    current = work.get("rating") or {}
-    score = current.get("rating")
-    entry = rating("ФантЛаб", float(score or 0) / 2, current.get("voters"))
-    data = fetch_json(f'{FANTLAB}/work/{work["work_id"]}/responses?sort=rating') or {}
+def cached_review(row):
+    # Previous versions kept the complete text in the public entry. Only reuse
+    # a marked preview if this collector already published the redacted text.
+    source, language = row["source"], row.get("language", "")
+    author = row.get("author") or ""
+    text = row.get("text") or ""
+    if row.get("spoiler"):
+        if row.get("spoiler_redacted") is True and text and text == row.get("safe_text"):
+            return row
+        return review(source, language, "", author=author, spoiler=True)
+    if redact_bbcode(text)[1]:
+        return review(source, language, text, author=author)
+    return row
+
+
+def fantlab_feedback(work, *, want_rating=True, want_reviews=True):
+    result = Feedback(f'work:{work["work_id"]}')
+    if want_rating:
+        current = work.get("rating") or {}
+        if isinstance(current, dict):
+            result.rating = rating("ФантЛаб", current.get("rating"), current.get("voters"), scale=10)
+            result.rating_checked = result.rating is not None or current.get("voters") == 0
+    if not want_reviews:
+        return result
+    data = fetch_json(f'{FANTLAB}/work/{work["work_id"]}/responses?sort=rating')
+    items = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return result
     rows = []
-    for row in data.get("items", []):
-        if row.get("work_id") != work["work_id"]:
+    for row in items:
+        if not isinstance(row, dict) or row.get("work_id") != work["work_id"]:
             continue
-        raw = row.get("response_text") or ""
-        first = SPOILER.search(raw)
-        plain = lambda value: BeautifulSoup(unescape(value), "html.parser").get_text(" ", strip=True)
-        safe = plain(raw[:first.start()]) + " [Спойлер скрыт]" if first and not first[1] else ""
-        item = review("ФантЛаб", "ru", plain(SPOILER.sub("", raw)), author=row.get("user_name") or "",
-                      spoiler=bool(first), safe=safe)
+        raw, author = row.get("response_text"), row.get("user_name") or ""
+        if not isinstance(raw, str) or not isinstance(author, str):
+            continue
+        html = BeautifulSoup(unescape(raw), "html.parser")
+        marked_html = any(spoiler_marker(node) for node in html.find_all(True))
+        item = review("ФантЛаб", "ru", html.get_text(" ", strip=True), author=author, spoiler=marked_html)
         if item:
             rows.append(item)
         if len(rows) == 2:
             break
-    return entry, rows
+    if rows or not items:
+        result.reviews = rows
+    return result
+
+
+def spoiler_marker(node):
+    if not getattr(node, "name", None):
+        return False
+    if node.name == "spoiler":
+        return True
+    for key, value in (node.attrs or {}).items():
+        value = " ".join(value) if isinstance(value, list) else str(value)
+        if key.startswith("data-") and SPOILER_MARK.search(key) and value.casefold() not in {"false", "0", "no"}:
+            return True
+        if (key == "class" or key == "title" or key.startswith(("aria-", "data-"))) and SPOILER_MARK.search(value):
+            return True
+    return (node.name in {"button", "summary"} or node.get("role") == "button") and bool(
+        SPOILER_MARK.search(node.get_text(" ", strip=True)))
+
+
+def html_review_has_spoiler(node):
+    if spoiler_marker(node) or node.has_attr("hidden") or node.get("aria-hidden") == "true":
+        return True
+    if any(spoiler_marker(child) for child in node.find_all(True)):
+        return True
+    for level, ancestor in enumerate(node.parents):
+        if ancestor.name in {"html", "body", "[document]"}:
+            break
+        if spoiler_marker(ancestor) or ancestor.has_attr("hidden") or ancestor.get("aria-hidden") == "true":
+            return True
+        if level < 3 and adjacent_spoiler_control(ancestor):
+            return True
+    return adjacent_spoiler_control(node)
+
+
+def adjacent_spoiler_control(node):
+    return any(spoiler_marker(sibling) or any(spoiler_marker(control) for control in sibling.select("button, summary, [role=button]"))
+               for sibling in (node.find_previous_sibling(), node.find_next_sibling()) if sibling is not None)
 
 
 def html_reviews(body, source):
-    soup = BeautifulSoup(body, "html.parser")
+    soup = body if isinstance(body, BeautifulSoup) else BeautifulSoup(body, "html.parser")
     rows = []
     for node in soup.find_all(["div", "section"]):
+        if node.attrs is None:
+            continue
         classes = node.get("class", [])
         if source == "LiveLib":
             if not any(c.endswith("_ReviewTextContent") for c in classes) and node.get("itemprop") != "reviewBody":
@@ -167,16 +301,15 @@ def html_reviews(body, source):
             language = "en"
         else:
             continue
-        spoiler = any("spoiler" in c.casefold() for p in (node, *node.parents) for c in p.get("class", []))
-        for hidden in node.select('button, script, style, [class*="spoiler" i]'):
+        spoiler = html_review_has_spoiler(node)
+        for hidden in node.select('button, script, style, [hidden], [aria-hidden="true"]'):
             if hidden.attrs is None:
                 continue
-            spoiler |= any("spoiler" in c.casefold() for c in hidden.get("class", []))
             hidden.decompose()
         text = node.get_text(" ", strip=True)
         letters = [c for c in text if c.isalpha()]
         russian = sum("а" <= c.lower() <= "я" or c in "Ёё" for c in letters)
-        if not letters or (russian * 2 >= len(letters)) != (language == "ru"):
+        if not spoiler and (not letters or (russian * 2 >= len(letters)) != (language == "ru")):
             continue
         item = review(source, language, text, spoiler=spoiler)
         if item and all(r["text"] != item["text"] for r in rows):
@@ -186,7 +319,13 @@ def html_reviews(body, source):
     return rows
 
 
-def livelib_feedback(titles, authors):
+def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None):
+    def reviews(path):
+        url = f"https://beta.livelib.ru/{path[1]}/{path[2]}/reviews{path[3] or ''}"
+        return html_reviews(fetch(url, partial=True), "LiveLib") or None
+
+    if not want_rating and saved and (path := LL_PATH.fullmatch(saved.get("path") or "")):
+        return Feedback(f"{path[1]}:{path[2]}", path[0], reviews=reviews(path))
     for title in titles:
         body = fetch(f"{LIVELIB}/search?q={quote_plus(title)}")
         chunks = LL_CHUNK.findall(body)
@@ -203,31 +342,100 @@ def livelib_feedback(titles, authors):
                 continue
             path = LL_PATH.fullmatch(row.get("url") or "")
             stats = row.get("stats") or {}
-            if path and (entry := rating("LiveLib", float(stats.get("rating") or 0) / 2, stats.get("marks_count"), path[0])):
+            if path and (entry := rating("LiveLib", stats.get("rating"), stats.get("marks_count"), path[0], scale=10)):
                 hits.append((kind == "art_works", entry["vote_count"], entry, path))
         if hits:
             _, _, entry, path = max(hits, key=lambda hit: hit[:2])
-            url = f"https://beta.livelib.ru/{path[1]}/{path[2]}/reviews{path[3] or ''}"
-            return entry, html_reviews(fetch(url, partial=True), "LiveLib")
-    return None, []
+            return Feedback(f"{path[1]}:{path[2]}", path[0], entry, True, reviews(path) if want_reviews else None)
+    return None
 
 
-def goodreads_feedback(titles, authors):
-    for title in titles:
-        data = fetch_json(f"{GOODREADS}/book/auto_complete?format=json&q={quote_plus(title)}")
-        if not isinstance(data, list):
-            continue
-        hits = []
-        for row in data:
-            if title_key(row.get("bookTitleBare")) != title_key(title) or author_key((row.get("author") or {}).get("name")) not in authors:
-                continue
-            path = urlsplit(row.get("bookUrl") or "").path
-            if GR_PATH.fullmatch(path) and (entry := rating("Goodreads", row.get("avgRating"), row.get("ratingsCount"), path)):
-                hits.append(entry)
-        if hits:
-            entry = max(hits, key=lambda item: item["vote_count"])
-            return entry, html_reviews(fetch(GOODREADS + entry["source_url"], partial=True), "Goodreads")
-    return None, []
+def goodreads_page(path, titles, authors):
+    book_id = goodreads_book_id(path)
+    if not book_id or not GR_PATH.fullmatch(path):
+        return None
+    body = fetch(GOODREADS + "/en" + path, expected_book=book_id)
+    soup = BeautifulSoup(body, "html.parser")
+    canonical = soup.find("link", rel="canonical")
+    script = soup.find("script", id="__NEXT_DATA__")
+    canonical_id = goodreads_book_id(canonical.get("href") or "") if canonical else None
+    if not canonical_id or not script or not script.string:
+        return None
+    try:
+        state = json.loads(script.string)["props"]["pageProps"]["apolloState"]
+
+        def resolve(ref):
+            return state[ref["__ref"]]
+
+        root = state["ROOT_QUERY"]
+        book = resolve(root[f'getBookByLegacyId({{"legacyId":"{book_id}"}})'])
+        work = resolve(book["work"])
+        edges = [book["primaryContributorEdge"], *book.get("secondaryContributorEdges", [])]
+        names = [resolve(edge["node"])["name"] for edge in edges if edge["role"] == "Author"]
+        author_matches = author_key(", ".join(names)) in authors or (
+            bool(names) and all(author_key(name) in authors for name in names)
+        )
+        if (book.get("__typename") != "Book" or book.get("legacyId") != book_id or
+                title_key(book.get("title")) not in titles or not author_matches or
+                work.get("__typename") != "Work" or type(work.get("legacyId")) is not int or work["legacyId"] <= 0):
+            return None
+        if canonical_id != book_id:
+            best_book = resolve(work["bestBook"])
+            if best_book.get("__typename") != "Book" or best_book.get("legacyId") != canonical_id:
+                return None
+        return work["legacyId"], work.get("stats") or {}, root.get("getReviews"), soup
+    except (ValueError, TypeError, KeyError, AttributeError):
+        return None
+
+
+def goodreads_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None):
+    wanted = {title_key(title) for title in titles}
+    if saved and (saved.get("key") or "").startswith("work:") and saved.get("path"):
+        path = saved["path"]
+        page = goodreads_page(path, wanted, authors)
+        if page is None:
+            return None
+        if f"work:{page[0]}" != saved["key"]:
+            return Feedback("")
+    else:
+        candidates = {}
+        for title in titles:
+            data = fetch_json(f"{GOODREADS}/book/auto_complete?format=json&q={quote_plus(title)}")
+            if not isinstance(data, list):
+                return None
+            for row in data:
+                if not isinstance(row, dict) or title_key(row.get("bookTitleBare")) not in wanted:
+                    continue
+                if author_key((row.get("author") or {}).get("name")) not in authors:
+                    continue
+                url = row.get("bookUrl") or ""
+                book_id = goodreads_book_id(url)
+                if book_id:
+                    candidates.setdefault(book_id, re.sub(r"^/en/", "/", urlsplit(url).path))
+        if not candidates or len(candidates) > MAX_GOODREADS_CANDIDATES:
+            return None
+        matches = {}
+        for path in candidates.values():
+            page = goodreads_page(path, wanted, authors)
+            if page is None:
+                return None
+            matches.setdefault(page[0], (path, page))
+            if len(matches) > 1:
+                return Feedback("")
+        path, page = next(iter(matches.values()))
+    work_id, stats, review_connection, soup = page
+    result = Feedback(f"work:{work_id}", path)
+    if want_rating:
+        result.rating = rating("Goodreads", stats.get("averageRating"), stats.get("ratingsCount"), path)
+        result.rating_checked = result.rating is not None or stats.get("ratingsCount") == 0
+        if result.rating:
+            result.rating.update(source_work_id=work_id, source_book_id=goodreads_book_id(path), scope="work")
+    if want_reviews:
+        if stats.get("textReviewsCount") == 0:
+            result.reviews = []
+        elif isinstance(review_connection, dict) and review_connection.get("edges"):
+            result.reviews = html_reviews(soup, "Goodreads") or None
+    return result
 
 
 def known_metadata(work, book):
@@ -279,54 +487,120 @@ def known_metadata(work, book):
 
 
 def identity(book):
+    if book.get("id"):
+        return "id", book["id"]
+    if book.get("url"):
+        return "url", book["url"]
     return tuple(title_key(t) for t in title_variants(book)), frozenset(names_for(book))
 
 
 def enrich_charts(books, previous=()):
-    previous = {identity(b): b for b in previous}
+    def newest_check(book):
+        saved = book.get("feedback") or {}
+        return max((t for v in (saved.get("source_checks") or {}).values()
+                    for t in (v.get("rating_at", 0), v.get("reviews_at", 0))), default=0)
+
+    books, previous = list(books), list(previous)
+    occurrences = Counter(identity(book) for book in books)
+    prior_occurrences = Counter(identity(book) for book in previous)
+    previous = {identity(b): b for b in sorted(previous, key=newest_check)
+                if isinstance(identity(b)[0], str) or prior_occurrences[identity(b)] == 1}
     now = int(time.time())
 
     def build(book):
-        earlier = previous.get(identity(book), {})
+        key = identity(book)
+        earlier = previous.get(key, {}) if occurrences[key] == 1 else {}
         saved = earlier.get("feedback") or {}
-        ratings = {r["label"].split(" ", 1)[-1]: r for r in saved.get("ratings", [])}
-        reviews = {source: [r for r in saved.get("reviews", []) if r.get("source") == source] for source in SOURCES}
-        checked = dict(saved.get("checked_at") or {})
+        ratings = {}
+        for row in saved.get("ratings", []):
+            name = (row.get("label") or "").partition(" ")[2]
+            stars = row.get("stars")
+            if name in SOURCES and type(stars) is int and 0 <= stars <= 500:
+                ratings[name] = dict(row, label=rating_label(name, stars))
+        reviews = {source: [] for source in SOURCES}
+        for row in saved.get("reviews", []):
+            source = row.get("source")
+            if source in reviews and (preview := cached_review(row)):
+                reviews[source].append(preview)
+        checks = {s: dict(v) for s, v in (saved.get("source_checks") or {}).items() if s in SOURCES}
+        # Legacy Goodreads ratings were accepted without resolving the work ID.
+        if not (checks.get("Goodreads", {}).get("key") or "").startswith("work:"):
+            ratings.pop("Goodreads", None)
+            reviews.pop("Goodreads", None)
+            checks.pop("Goodreads", None)
+
+        def due_for(source):
+            current = checks.get(source, {})
+            return (now - current.get("rating_at", 0) >= RATING_TTL,
+                    now - current.get("reviews_at", 0) >= REVIEWS_TTL)
+
         metadata_keys = ("first_publication_year", "edition_year", "genres", "description", "fantlab_work_id", "work_authors", "russian_edition")
         data = {k: saved[k] for k in metadata_keys if k in saved}
         if set(book.get("russian_isbns") or []) != set(earlier.get("russian_isbns") or []):
             data.pop("edition_year", None)
             data.pop("russian_edition", None)
-        due = {s for s in SOURCES if now - checked.get(s, 0) >= 20 * 3600}
+        due = {source: due_for(source) for source in SOURCES}
         titles, authors = title_variants(book), names_for(book)
-        if due and titles and authors:
-            work = fantlab_identity(titles, authors)
-            if work:
+        if any(any(parts) for parts in due.values()) and titles and authors:
+            work = None
+            if not data.get("fantlab_work_id") or due["ФантЛаб"][0]:
+                try:
+                    work = fantlab_identity(titles, authors)
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    work = None
+            elif due["ФантЛаб"][1]:
+                work = {"work_id": data["fantlab_work_id"]}
+            if work and "work_name" in work:
                 if data.get("fantlab_work_id") not in (None, work["work_id"]):
-                    ratings, reviews, checked = {}, {}, {}
-                    due = set(SOURCES)
+                    ratings, reviews, checks = {}, {}, {}
+                    due = dict.fromkeys(SOURCES, (True, True))
                 data = known_metadata(work, book)
                 titles = list(dict.fromkeys(t for t in (work.get("work_name"), work.get("work_name_orig"), *titles) if t))
-                authors |= work_author_keys(work)
-            jobs = {"LiveLib": lambda: livelib_feedback(titles, authors), "Goodreads": lambda: goodreads_feedback(titles[::-1], authors)}
-            if work:
-                jobs["ФантЛаб"] = lambda: fantlab_feedback(work)
+            authors |= {author_key(n) for n in data.get("work_authors", [])} - {()}
             for source in SOURCES:
-                if source not in due or source not in jobs:
+                want_rating, want_reviews = due[source]
+                if not (want_rating or want_reviews):
                     continue
+                current = checks.get(source, {})
                 try:
-                    entry, rows = jobs[source]()
+                    if source == "ФантЛаб":
+                        if not work:
+                            continue
+                        result = fantlab_feedback(work, want_rating=want_rating, want_reviews=want_reviews)
+                    else:
+                        lookup = livelib_feedback if source == "LiveLib" else goodreads_feedback
+                        result = lookup(titles if source == "LiveLib" else titles[::-1], authors,
+                                        want_rating=want_rating, want_reviews=want_reviews, saved=current)
                 except (ValueError, TypeError, KeyError, AttributeError):
                     continue
-                if entry:
-                    ratings[source] = entry
-                if rows:
-                    reviews[source] = rows
-                if entry and rows:
-                    checked[source] = now
-        if ratings or any(reviews.values()) or data:
+                if result is None:
+                    continue
+                if result.key != current.get("key"):
+                    ratings.pop(source, None)
+                    reviews.pop(source, None)
+                    checks.pop(source, None)
+                    current = {}
+                if not result.key:
+                    continue
+                current.update(key=result.key, path=result.path)
+                if result.rating_checked:
+                    current["rating_at"] = now
+                    if result.rating is not None:
+                        ratings[source] = result.rating
+                    else:
+                        ratings.pop(source, None)
+                if result.reviews is not None:
+                    current["reviews_at"] = now
+                    reviews[source] = result.reviews
+                checks[source] = current
+        if ratings or any(reviews.values()) or data or checks:
+            checked = {s: min(v["rating_at"], v["reviews_at"]) for s, v in checks.items()
+                       if v.get("rating_at") and v.get("reviews_at")}
             book["feedback"] = {**data, "ratings": [ratings[s] for s in SOURCES if s in ratings],
-                "reviews": [r for s in SOURCES for r in reviews.get(s, [])], "checked_at": checked}
+                "reviews": [r for s in SOURCES for r in reviews.get(s, [])], "checked_at": checked,
+                "source_checks": checks}
+        else:
+            book.pop("feedback", None)
 
     with ThreadPoolExecutor(max_workers=4) as workers:
         list(workers.map(build, books))
