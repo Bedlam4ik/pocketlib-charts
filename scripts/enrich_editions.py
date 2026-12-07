@@ -315,7 +315,7 @@ def main():
     parser.add_argument("--retry-errors-once", action="store_true")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
-    store = Store("edition-enrichment")
+    store = Store("data/edition-enrichment")
     with store.writer():
         rows = json.loads(gzip.decompress(Path("hardcover-mood.json.gz").read_bytes()))["books"]
         if args.seed_pilot:

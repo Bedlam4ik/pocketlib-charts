@@ -29,5 +29,7 @@ def write_report(before, rows, archive):
                "new_works":len(current.keys()-before.keys()),"fields_gained":dict(gains),
                "description_sources":dict(sources), "source_errors":dict(Counter(
                    name for a in audit for name,c in a["checks"].items() if c["status"]=="error"))}
-    Path("refresh-review.json").write_text(json.dumps({"summary":summary,"books":audit},ensure_ascii=False,indent=2),encoding="utf8")
+    report = Path("reports/refresh-review.json")
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps({"summary":summary,"books":audit},ensure_ascii=False,indent=2),encoding="utf8")
     print(json.dumps(summary,ensure_ascii=False),flush=True)

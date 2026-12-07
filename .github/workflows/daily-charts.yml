@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [chart_feedback.py, update_other_charts.py, .github/workflows/daily-charts.yml]
+    paths: [scripts/chart_feedback.py, scripts/update_other_charts.py, .github/workflows/daily-charts.yml]
   schedule:
     - cron: '11 8 * * *'
 permissions:
@@ -22,9 +22,9 @@ jobs:
       - name: Build NYT and Yandex charts
         id: charts
         continue-on-error: true
-        run: python3 update_other_charts.py
+        run: python3 scripts/update_other_charts.py
       - name: Publish NYT and Yandex data
-        run: bash publish-charts.sh nyt.json yandex-week.json
+        run: bash scripts/publish-charts.sh nyt.json yandex-week.json
       - name: Report incomplete refresh
         if: steps.charts.outcome == 'failure'
         run: exit 1

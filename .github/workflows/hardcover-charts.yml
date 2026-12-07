@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [chart_feedback.py, .github/workflows/hardcover-charts.yml]
+    paths: [scripts/chart_feedback.py, .github/workflows/hardcover-charts.yml]
 permissions:
   contents: write
 concurrency:
@@ -20,6 +20,6 @@ jobs:
       - name: Build Hardcover charts
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
-        run: python3 update.py
+        run: python3 scripts/update.py
       - name: Publish Hardcover charts
-        run: bash publish-charts.sh hardcover-month.json hardcover-year.json russian-editions.json.gz
+        run: bash scripts/publish-charts.sh hardcover-month.json hardcover-year.json data/russian-editions.json.gz

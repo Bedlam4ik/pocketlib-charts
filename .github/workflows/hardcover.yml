@@ -2,7 +2,7 @@ name: Weekly FantLab catalogue and Hardcover charts
 on:
   push:
     branches: [main]
-    paths: [fantlab_isbn.py, refresh_review.py]
+    paths: [scripts/fantlab_isbn.py, scripts/refresh_review.py]
   workflow_dispatch:
     inputs:
       retry_missing:
@@ -38,56 +38,55 @@ jobs:
         continue-on-error: true
         env:
           FANTLAB_SITE_COOKIE: ${{ secrets.FANTLAB_SITE_COOKIE }}
-        run: python3 fantlab_catalog.py --publish-checkpoints
+        run: python3 scripts/fantlab_catalog.py --publish-checkpoints
       - name: Publish FantLab progress before starting other sources
         id: fantlab_publish
         if: always() && steps.fantlab.outcome != 'skipped'
         continue-on-error: true
         run: |
-          files=(fantlab-native.json.gz)
-          if [[ -f fantlab-progress.json.gz ]]; then files+=(fantlab-progress.json.gz); fi
-          bash publish-charts.sh "${files[@]}"
+          files=(data/fantlab-native.json.gz)
+          if [[ -f data/fantlab-progress.json.gz ]]; then files+=(data/fantlab-progress.json.gz); fi
+          bash scripts/publish-charts.sh "${files[@]}"
       - uses: actions/upload-artifact@v4
         if: always() && steps.fantlab_publish.outcome == 'failure'
         with:
           name: fantlab-recovery-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            fantlab-native.json.gz
-            fantlab-progress.json.gz
+            data/fantlab-native.json.gz
+            data/fantlab-progress.json.gz
       - name: Build Hardcover charts
         id: hardcover
         continue-on-error: true
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
-        run: python3 update.py
+        run: python3 scripts/update.py
       - name: Build genre and mood catalogue
         id: mood
         continue-on-error: true
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
         run: |
-          python3 update_mood.py
-          date +%s > .mood-last-refresh
+          python3 scripts/update_mood.py
+          date +%s > data/.mood-last-refresh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: edition-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            refresh-review.json
-            russian-editions.json.gz
-            edition-enrichment/
+            reports/refresh-review.json
+            data/russian-editions.json.gz
+            data/edition-enrichment/
       - name: Publish Hardcover data
         env:
           MOOD_RESULT: ${{ steps.mood.outcome }}
         run: |
           files=(hardcover-month.json hardcover-year.json)
-          if [[ -f russian-editions.json.gz ]]; then files+=(russian-editions.json.gz); fi
-          if [[ -f refresh-review.json ]]; then files+=(refresh-review.json); fi
-          if [[ -d edition-enrichment ]]; then files+=(edition-enrichment); fi
+          if [[ -f data/russian-editions.json.gz ]]; then files+=(data/russian-editions.json.gz); fi
+          if [[ -d data/edition-enrichment ]]; then files+=(data/edition-enrichment); fi
           if [[ "$MOOD_RESULT" == success ]]; then
-            files+=(hardcover-mood.json.gz mood-sync .mood-last-refresh)
+            files+=(hardcover-mood.json.gz mood-sync data/.mood-last-refresh)
           fi
-          bash publish-charts.sh "${files[@]}"
+          bash scripts/publish-charts.sh "${files[@]}"
       - uses: actions/cache/save@v4
         if: always() && steps.fantlab.outcome != 'skipped'
         with:

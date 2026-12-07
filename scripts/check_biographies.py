@@ -14,7 +14,7 @@ def main():
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--misses-from", type=Path)
     args = cli.parse_args()
-    audit = json.loads(Path("biographies-edition-audit.json").read_bytes())
+    audit = json.loads(Path("tests/fixtures/biographies-edition-audit.json").read_bytes())
     cohort = {a["id"]: a for a in audit if a["status"] == "confirmed"}
     if args.misses_from:
         misses = {r["id"] for r in json.loads(args.misses_from.read_bytes()) if not r["found"]}

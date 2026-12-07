@@ -19,7 +19,8 @@ from bs4 import BeautifulSoup
 from fantlab_signals import intense_comedy
 
 
-ROOT = Path(__file__).resolve().parent
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = SCRIPTS.parent
 SITE = "https://fantlab.ru"
 API = "https://api.fantlab.ru"
 GENRES = {"horror": 31, "fantasy": 19, "mystery": 34, "science-fiction": 1,
@@ -386,7 +387,7 @@ def lane_candidates(source, genre, tag, previous):
     if genre == "splatterpunk":
         known = {b["source_work_id"] for b in previous.get("books", [])
                  if b.get("fantlab_tags", {}).get("233", 0) >= 700}
-        known.update(read_json(ROOT / "fantlab-splatter-candidates.json"))
+        known.update(read_json(ROOT / "data/fantlab-splatter-candidates.json"))
         listed = {item["work_id"] for item in listing}
         listing.extend({"work_id": wid} for wid in sorted(known - listed))
     return listing
@@ -505,7 +506,7 @@ def build(source, previous, seed=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "fantlab-native.json.gz")
+    parser.add_argument("--output", type=Path, default=ROOT / "data/fantlab-native.json.gz")
     parser.add_argument("--cache", type=Path, default=ROOT / ".rsl-cache" / "fantlab-native")
     parser.add_argument("--seed-from", type=Path, help="Reuse reviewed local FantLab comparison data")
     parser.add_argument("--publish-checkpoints", action="store_true",
@@ -513,8 +514,9 @@ def main():
     args = parser.parse_args()
     journal = args.output.with_name("fantlab-progress.json.gz")
     # A changed parser must revalidate old decisions. Separate guest, member and seed input.
-    version = hashlib.sha256(b"".join((ROOT / name).read_bytes() for name in
-                             ("fantlab_catalog.py", "fantlab_signals.py", "fantlab-splatter-candidates.json"))).hexdigest()
+    version = hashlib.sha256(b"".join(path.read_bytes() for path in (
+        SCRIPTS / "fantlab_catalog.py", SCRIPTS / "fantlab_signals.py", ROOT / "data/fantlab-splatter-candidates.json"
+    ))).hexdigest()
     mode = [bool(os.environ.get("FANTLAB_SITE_COOKIE")), str(args.seed_from or "")]
     last_backup = time.monotonic()
     dirty = False
@@ -522,7 +524,7 @@ def main():
     def backup():
         nonlocal dirty, last_backup
         if args.publish_checkpoints and dirty:
-            subprocess.run(["bash", str(ROOT / "publish-charts.sh"), journal.name], cwd=journal.parent, check=True)
+            subprocess.run(["bash", str(SCRIPTS / "publish-charts.sh"), str(journal.resolve())], cwd=ROOT, check=True)
             last_backup = time.monotonic()
             dirty = False
 

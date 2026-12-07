@@ -19,10 +19,10 @@ jobs:
           fetch-depth: 0
       - name: Validate menu against the published catalogue
         run: |
-          python3 - <<'PY'
+          PYTHONPATH=scripts python3 - <<'PY'
           import gzip, json
           from mood_sync import publish_mood
           with gzip.open("hardcover-mood.json.gz", "rt") as stream:
               publish_mood(json.load(stream)["books"])
           PY
-          bash publish-charts.sh mood-sync/index.json
+          bash scripts/publish-charts.sh mood-sync/index.json

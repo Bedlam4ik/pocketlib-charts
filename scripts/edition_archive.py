@@ -8,7 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 
-FILENAME = "russian-editions.json.gz"
+FILENAME = "data/russian-editions.json.gz"
 MONTH = 30 * 86400
 DAY = 86400
 
@@ -31,6 +31,7 @@ def save_archive(archive, directory=Path(".")):
     if path.exists() and gzip.decompress(path.read_bytes()) == payload:
         return
     blob = gzip.compress(payload, mtime=0)
+    path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
         temporary = out.name
         out.write(blob)

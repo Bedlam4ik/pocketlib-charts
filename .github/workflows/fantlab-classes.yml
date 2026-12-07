@@ -23,18 +23,18 @@ jobs:
       - name: Resume classification and publish every 20 books
         env:
           PUBLISH_CLASSIFICATIONS: "1"
-        run: python3 -u backfill_snapshot.py
+        run: python3 -u scripts/backfill_snapshot.py
       - name: Save recovery copy
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: fantlab-classes-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            classification-progress.json.gz
-            classification-report.json
+            data/classification-progress.json.gz
+            reports/classification-report.json
       - name: Show progress
         if: always()
         run: |
-          if test -f classification-report.json; then
-            sed 's/^/    /' classification-report.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f reports/classification-report.json; then
+            sed 's/^/    /' reports/classification-report.json >> "$GITHUB_STEP_SUMMARY"
           fi

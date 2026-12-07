@@ -18,6 +18,7 @@ def read(name):
 
 def write(name, obj):
     path = Path(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp")
     data = json.dumps(obj, ensure_ascii=False, indent=2).encode()
     temp.write_bytes(gzip.compress(data, mtime=0) if name.endswith(".gz") else data)
@@ -27,9 +28,9 @@ def write(name, obj):
 def main():
     snapshot = read("mood-sync/index.json")["full"]
     books = read("hardcover-mood.json.gz")["books"]
-    cache = {b["id"]-10**9: b for b in read("fantlab-curated.json") if b.get("fantlab_tags")}
-    cache.update({b["source_work_id"]: b for b in read("fantlab-native.json.gz")["books"] if b.get("fantlab_tags")})
-    name = "classification-progress.json.gz"
+    cache = {b["id"]-10**9: b for b in read("data/fantlab-curated.json") if b.get("fantlab_tags")}
+    cache.update({b["source_work_id"]: b for b in read("data/fantlab-native.json.gz")["books"] if b.get("fantlab_tags")})
+    name = "data/classification-progress.json.gz"
     state = read(name) if Path(name).exists() else {"revision": snapshot, "results": {}}
     current = {b["id"]: b for b in books}
     # IDs are stable within each provider. Never reuse a conflicting work link.
@@ -62,10 +63,10 @@ def main():
         counts = Counter(r["status"] for r in archive.values())
         summary = dict(status=status, total=len(books), pending=len(books)-len(archive), counts=dict(counts), updated=time.strftime("%Y-%m-%d %H:%M:%S"))
         write(name, dict(revision=snapshot, results=archive))
-        write("classification-report.json", summary)
+        write("reports/classification-report.json", summary)
         print(summary, flush=True)
         if os.getenv("PUBLISH_CLASSIFICATIONS") == "1" and status != "starting":
-            subprocess.run(["bash", "publish-charts.sh", name, "classification-report.json"], check=True)
+            subprocess.run(["bash", "scripts/publish-charts.sh", name], check=True)
 
     save("starting")
     failures = 0

@@ -337,7 +337,7 @@ def main():
         remember(archive, row)
     save_archive(archive)
     from enrich_editions import Store, apply_to_charts, process
-    store = Store("edition-enrichment")
+    store = Store("data/edition-enrichment")
     with store.writer():
         feed_ids = {row["id"] for row in rows}
         chart_only = [row for key,row in previous.items() if key not in feed_ids]

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fantlab_signals import apply_signals, intense_comedy
 
-ROOT = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parent.parent / "data"
 OFFSET = 1_000_000_000
 EDITION_FIELDS = (
     "title", "russian_isbns", "edition_status", "edition_source", "edition_source_url",
@@ -15,9 +15,9 @@ EDITION_FIELDS = (
 
 
 def native_books():
-    with gzip.open(ROOT / "fantlab-native.json.gz", "rt", encoding="utf8") as src:
+    with gzip.open(DATA / "fantlab-native.json.gz", "rt", encoding="utf8") as src:
         rows = {b["id"]: b for b in json.load(src)["books"]}
-    for reviewed in json.loads((ROOT / "fantlab-reviewed-works.json").read_bytes())["books"]:
+    for reviewed in json.loads((DATA / "fantlab-reviewed-works.json").read_bytes())["books"]:
         row = rows.setdefault(reviewed["id"], dict(reviewed))
         row["reviewed_genres"] = reviewed["reviewed_genres"]
         if reviewed.get("hardcover_id"):
@@ -75,7 +75,7 @@ def add_curated(rows, native=None, curated=None):
     if native is None:
         native = native_books()
     if curated is None:
-        curated = json.loads((ROOT / "fantlab-curated.json").read_bytes())
+        curated = json.loads((DATA / "fantlab-curated.json").read_bytes())
     rows = [row for row in rows if row.get("source") != "FantLab"]
     by_id = {row["id"]: row for row in rows}
     by_work = {r["fantlab_work_id"]: r for r in rows if r.get("fantlab_work_id")}
