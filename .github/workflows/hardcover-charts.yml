@@ -1,0 +1,25 @@
+name: Refresh Hardcover charts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [chart_feedback.py, .github/workflows/hardcover-charts.yml]
+permissions:
+  contents: write
+concurrency:
+  group: hardcover-weekly
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install chart dependencies
+        run: python3 -m pip install requests beautifulsoup4 Pillow text-unidecode
+      - name: Build Hardcover charts
+        env:
+          HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
+        run: python3 update.py
+      - name: Publish Hardcover charts
+        run: bash publish-charts.sh hardcover-month.json hardcover-year.json russian-editions.json.gz
