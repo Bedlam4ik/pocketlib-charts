@@ -11,8 +11,8 @@
         "Matt Dinniman"
       ],
       "published": "2020-09-10",
-      "rating": 4.338062524890482,
-      "rating_count": 5022,
+      "rating": 4.333543322349293,
+      "rating_count": 5159,
       "isbns": [
         "9798217287161"
       ],
@@ -27,11 +27,128 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785044523388",
         "5044523380"
       ],
+      "feedback": {
+        "fantlab_work_id": 1807247,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "ЛитРПГ · Боевик",
+        "description": "Апокалипсис будет транслироваться по телевидению!\r\n\r\nМужчина. Кошка его бывшей подружки. Садистское игровое шоу, не похожее ни на что во вселенной: обход подземелья, где выживание зависит от убийства вашей жертвы самым увлекательным способом.\r\n\r\nВ мгновение ока все возведенные человеком сооружения на Земле – от Букингемского дворца до мельчайших сараев – рушатся, погружаясь в землю.\r\n\r\nЗдания и все люди внутри них помещены в подземелье – 18-уровневый лабиринт, наполненный ловушками, монстрами и их добычей. Подземелье такое огромное, что оно размером с земной шар.\r\n\r\nЛишь немногие осмеливаются войти внутрь. Но как только ты войдешь, ты уже не сможешь выбраться. И что еще хуже, у каждого уровня есть ограничение по времени. У тебя есть всего несколько дней, чтобы найти лестницу на следующий уровень вниз, или игра окончена. В этой игре результат зависит не от твоей силы или ловкости, а от числа подписчиков. Твоя задача — собрать аудиторию и стильно убить монстров.\r\n\r\nТы должен сражаться с энергией, с азартом. Ты должен заставить своих подписчиков аплодировать стоя. Это единственный способ уцелеть в этой игре.",
+        "first_publication_year": "2020",
+        "ratings": [
+          {
+            "label": "3,62 ФантЛаб",
+            "vote_count": 74,
+            "stars": 362,
+            "source_url": ""
+          },
+          {
+            "label": "4,02 LiveLib",
+            "vote_count": 228,
+            "stars": 402,
+            "source_url": "/work/1007322880-karl-obhodchik-podzemelij-mett-dinniman"
+          },
+          {
+            "label": "4,4 Goodreads",
+            "vote_count": 769493,
+            "stars": 440,
+            "source_url": "/book/show/221112215",
+            "source_work_id": 76027608,
+            "source_book_id": 221112215,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "heresyhub",
+            "text": "Удалое американское ЛитРПГ, сделанное с юмором. Мужик вылезает из дома за вздорной персидской котярой, которая осталась от бывшей, кое-как накинув на ноги…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Teabag",
+            "text": "С литературной точки зрения в жанре LitRPG всё неочевидно. Ничего личного, просто статистика: шанс найти что-то достойное в огромном объёме самиздата исчезающе…",
+            "spoiler": true,
+            "safe_text": "С литературной точки зрения в жанре LitRPG всё неочевидно. Ничего личного, просто статистика: шанс найти что-то достойное в огромном объёме самиздата исчезающе…",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Наткнулась на эту книгу где-то на просторах интернета, увидела, что оценки высокие, и решила попробовать. Не то чтобы я как-то сильно увлекалась…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Злобный инопланетный разум в лице корпорации \"Борант\" устроил на Земле настоящий апокалипсис. В один момент на планете были уничтожены все строения и…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I feel like I understood within 40 pages of this book all of the reasons why people love this and all of…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "What an absolutely absurd, bizarre, and outlandishly fun read this turned out to be - could it be that progression fantasy is…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807247",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1007322880",
+            "path": "/work/1007322880-karl-obhodchik-podzemelij-mett-dinniman",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:76027608",
+            "path": "/book/show/221112215",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 1
     },
     {
@@ -42,8 +159,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-06",
-      "rating": 4.368744758177243,
-      "rating_count": 3577,
+      "rating": 4.362742420103797,
+      "rating_count": 3661,
       "isbns": [
         "9780593820278",
         "0593820274"
@@ -59,41 +176,128 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785044660779",
         "5044660779"
       ],
+      "feedback": {
+        "fantlab_work_id": 1807248,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "ЛитРПГ · Фантастика · Боевик",
+        "description": "Обучение завершено. Теперь игра начнется по-настоящему.\r\n\r\nРейтинги и просмотры зашкаливают. Подземелье становится все опаснее. Мясорубка пережевавывает обходчиков миллионами. Карл и его кошка принцесса Пончик делают все возможное, чтобы выжить в новой локации — огромном мегаполисе, по улицам которого шастают жуткие твари.\r\n\r\nОни называют это Миром Обходчиков Подземелий. Для Карла и Пончика это что угодно, только не игра.",
+        "first_publication_year": "2021",
+        "ratings": [
+          {
+            "label": "3,62 ФантЛаб",
+            "vote_count": 42,
+            "stars": 362,
+            "source_url": ""
+          },
+          {
+            "label": "4,18 LiveLib",
+            "vote_count": 128,
+            "stars": 418,
+            "source_url": "/work/1007474350-karl-stsenarij-sudnogo-dnya-mett-dinniman"
+          },
+          {
+            "label": "4,45 Goodreads",
+            "vote_count": 511963,
+            "stars": 445,
+            "source_url": "/book/show/221137042",
+            "source_work_id": 87846872,
+            "source_book_id": 221137042,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Teabag",
+            "text": "Главные герои перешли на новый уровень - так заканчивается предыдущая книга. Обычное, рутинное действие, но это вызвало значительные изменения. Новый теперь не…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Selvaggio",
+            "text": "По большому счёту вторая книга цикла мало чем отличается от первой. Карл, Пончик и их питомец класса \"домашнее животное\" Монго переходят на…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "По большому счёту вторая книга цикла мало чем отличается от первой. Карл, Пончик и их питомец класса «домашнее животное» Монго переходят на…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "у большинства авторов художественной литературы есть паттерн повествования. они находят для себя комфортный шаблон истории, который работает, и используют его по максимуму,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "THE JOY THIS BOOK BRINGS ME IS CATACLYSMIC ??? Like straight into my top 5 reads ever. I’m going straight into book…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "at this point I’m not even sure what’s going on but I’m having a great time",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807248",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1007474350",
+            "path": "/work/1007474350-karl-stsenarij-sudnogo-dnya-mett-dinniman",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:87846872",
+            "path": "/book/show/221137042",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 2
-    },
-    {
-      "id": 446730,
-      "url": "https://hardcover.app/books/the-dungeon-anarchists-cookbook",
-      "original_title": "The Dungeon Anarchist's Cookbook",
-      "authors": [
-        "Matt Dinniman"
-      ],
-      "published": "2021-03-19",
-      "rating": 4.282459946595461,
-      "rating_count": 2996,
-      "isbns": [],
-      "cover_url": "https://assets.hardcover.app/book/446730/fb6d6f68-a5e5-4144-89a8-5b6b45e1cd7a.jpeg",
-      "title": "Поваренная книга анархиста Подземелья",
-      "edition_status": "russian_found",
-      "russian_edition_id": 32376369,
-      "russian_cover": true,
-      "description": "НЕЗАКОННОЕ ПОТРЕБЛЕНИЕ НАРКОТИЧЕСКИХ СРЕДСТВ, ПСИХОТРОПНЫХ ВЕЩЕСТВ, ИХ АНАЛОГОВ ПРИЧИНЯЕТ ВРЕД ЗДОРОВЬЮ, ИХ НЕЗАКОННЫЙ ОБОРОТ ЗАПРЕЩЕН И ВЛЕЧЕТ УСТАНОВЛЕННУЮ ЗАКОНОДАТЕЛЬСТВОМ ОТВЕТСТВЕННОСТЬ\nДобро пожаловать на Оружейную выставку! Список десяти лучших заполнен. Спонсорская программа открыта. Сложность нарастает. Первые три этажа меркнут по сравнению с тем, с чем сейчас столкнулись Карл и Пончик. Железный клубок. Невероятно сложная система метро, построенная из подземных железнодорожных систем мира, объединенных, а затем связанных в узел. Вверх – это вниз. Вниз – вверх. Близко – это далеко. Машины полны монстров, железнодорожные станции небезопасны, а выход всегда находится всего в нескольких остановках. Но есть надежда. Впервые краулеры работают вместе. Лут стал лучше, чем когда-либо. И разгадка всего этого может быть скрыта на страницах, казалось бы, бесполезной книги. Добро пожаловать, краулеры! Добро пожаловать на четвертый этаж Подземелья!",
-      "description_source": "Литрес",
-      "description_language": "ru",
-      "edition_source_url": null,
-      "translation_url": null,
-      "translation_kind": null,
-      "edition_source": "Hardcover",
-      "russian_isbns": [
-        "9785222420287",
-        "5222420280"
-      ],
-      "rank": 3
     },
     {
       "id": 446722,
@@ -103,8 +307,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-01",
-      "rating": 4.419805825242719,
-      "rating_count": 2575,
+      "rating": 4.418088737201365,
+      "rating_count": 2637,
       "isbns": [
         "9780593955970",
         "0593955978"
@@ -120,11 +324,232 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785222420294",
         "5222420299"
       ],
+      "feedback": {
+        "fantlab_work_id": 1807250,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "Боевик · ЛитРПГ",
+        "description": "Новое достижение! Полный провал. Вы провалили квест менее чем через пять минут после его получения. Вот это талант!\r\nЛетающая крепость, оккупированная гномами-воинами. Замок из песка. Заброшенная подводная лодка, охраняемая неисправными машинами. Склеп с привидениями, окруженный смертельными ловушками. Это должно быть легко. Один пузырь. Четыре замка. Пятнадцать дней. Захватите каждого, и лестничная клетка откроется.\r\nВот в чем дело. Это никогда не бывает легко. Карл и его команда не справятся в одиночку. Не в этот раз. Им приходится полагаться на помощь низкоуровневых краулеров, запертых вместе с ними в пузыре. Но можно ли им доверять?\r\nДобро пожаловать, краулер. Добро пожаловать на пятый этаж Подземелья.",
+        "first_publication_year": "2021",
+        "edition_year": "2023",
+        "russian_edition": {
+          "id": 407112,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition407112",
+          "isbns": [
+            "9785222420294"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,68 ФантЛаб",
+            "vote_count": 26,
+            "stars": 368,
+            "source_url": ""
+          },
+          {
+            "label": "4,07 LiveLib",
+            "vote_count": 61,
+            "stars": 407,
+            "source_url": "/work/1009501309-vrata-dikih-bogov-mett-dinniman"
+          },
+          {
+            "label": "4,51 Goodreads",
+            "vote_count": 347127,
+            "stars": 451,
+            "source_url": "/book/show/220772908-the-gate-of-the-feral-gods",
+            "source_work_id": 90715810,
+            "source_book_id": 220772908,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I’m in love with Mordecai and that’s everyone’s problem because right now he is a bird",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "2026 reread: I have never EVER seen that much character development in any series. Yes it helps that it has so many…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807250",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1009501309",
+            "path": "/work/1009501309-vrata-dikih-bogov-mett-dinniman",
+            "rating_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:90715810",
+            "path": "/book/show/220772908-the-gate-of-the-feral-gods",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 3
+    },
+    {
+      "id": 446730,
+      "url": "https://hardcover.app/books/the-dungeon-anarchists-cookbook",
+      "original_title": "The Dungeon Anarchist's Cookbook",
+      "authors": [
+        "Matt Dinniman"
+      ],
+      "published": "2021-03-19",
+      "rating": 4.277696318018899,
+      "rating_count": 3069,
+      "isbns": [],
+      "cover_url": "https://assets.hardcover.app/book/446730/fb6d6f68-a5e5-4144-89a8-5b6b45e1cd7a.jpeg",
+      "title": "Поваренная книга анархиста Подземелья",
+      "edition_status": "russian_found",
+      "russian_edition_id": 32376369,
+      "russian_cover": true,
+      "description": "НЕЗАКОННОЕ ПОТРЕБЛЕНИЕ НАРКОТИЧЕСКИХ СРЕДСТВ, ПСИХОТРОПНЫХ ВЕЩЕСТВ, ИХ АНАЛОГОВ ПРИЧИНЯЕТ ВРЕД ЗДОРОВЬЮ, ИХ НЕЗАКОННЫЙ ОБОРОТ ЗАПРЕЩЕН И ВЛЕЧЕТ УСТАНОВЛЕННУЮ ЗАКОНОДАТЕЛЬСТВОМ ОТВЕТСТВЕННОСТЬ\nДобро пожаловать на Оружейную выставку! Список десяти лучших заполнен. Спонсорская программа открыта. Сложность нарастает. Первые три этажа меркнут по сравнению с тем, с чем сейчас столкнулись Карл и Пончик. Железный клубок. Невероятно сложная система метро, построенная из подземных железнодорожных систем мира, объединенных, а затем связанных в узел. Вверх – это вниз. Вниз – вверх. Близко – это далеко. Машины полны монстров, железнодорожные станции небезопасны, а выход всегда находится всего в нескольких остановках. Но есть надежда. Впервые краулеры работают вместе. Лут стал лучше, чем когда-либо. И разгадка всего этого может быть скрыта на страницах, казалось бы, бесполезной книги. Добро пожаловать, краулеры! Добро пожаловать на четвертый этаж Подземелья!",
+      "description_source": "Литрес",
+      "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [
+        "9785222420287",
+        "5222420280"
+      ],
+      "feedback": {
+        "fantlab_work_id": 1807249,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "Фантастика · ЛитРПГ",
+        "description": "Добро пожаловать на Оружейную выставку!\r\nСписок десяти лучших заполнен. Спонсорская программа открыта. Сложность нарастает. Первые три этажа меркнут по сравнению с тем, с чем сейчас столкнулись Карл и Пончик.\r\nЖелезный клубок. Невероятно сложная система метро, построенная из подземных железнодорожных систем мира, объединенных, а затем связанных в узел. Вверх — это вниз. Вниз — вверх. Близко — это далеко. Машины полны монстров, железнодорожные станции небезопасны, а выход всегда находится всего в нескольких остановках.\r\nНо есть надежда. Впервые краулеры работают вместе. Лут стал лучше, чем когда-либо. И разгадка всего этого может быть скрыта на страницах, казалось бы, бесполезной книги. Добро пожаловать, краулеры! Добро пожаловать на четвертый этаж Подземелья!",
+        "first_publication_year": "2021",
+        "edition_year": "2023",
+        "russian_edition": {
+          "id": 407111,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition407111",
+          "isbns": [
+            "9785222420287"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,66 ФантЛаб",
+            "vote_count": 35,
+            "stars": 366,
+            "source_url": ""
+          },
+          {
+            "label": "4,07 LiveLib",
+            "vote_count": 81,
+            "stars": 407,
+            "source_url": "/work/1009485004-povarennaya-kniga-anarhista-podzemelya-mett-dinniman"
+          },
+          {
+            "label": "4,36 Goodreads",
+            "vote_count": 419936,
+            "stars": 436,
+            "source_url": "/book/show/211721809-the-dungeon-anarchist-s-cookbook",
+            "source_work_id": 89168980,
+            "source_book_id": 211721809,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "zazai",
+            "text": "Приключенский роман в стилизованной под ЛитРПГ метавселенной планетарного подземелия. В этот раз псевдо-метро : паровозы, туннели, станции, \"бухие\", стрелки, ларьки, вагоновожатые ну…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Sanderson",
+            "text": "Не могу не оставить комментарий. На гудридсах и реддитах этот роман не любят, но для меня - он самый лучший из ранних,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Still very well written and I like the characters, but this one didn't really work for me. The book gave me the…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "\"They will not break me. Fuck them all. They will not break me. But I will break them. This is my promise…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807249",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1009485004",
+            "path": "/work/1009485004-povarennaya-kniga-anarhista-podzemelya-mett-dinniman",
+            "rating_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:89168980",
+            "path": "/book/show/211721809-the-dungeon-anarchist-s-cookbook",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 4
     },
     {
@@ -135,8 +560,8 @@
         "Suzanne Collins"
       ],
       "published": "2025-03-18",
-      "rating": 4.317286036036036,
-      "rating_count": 1776,
+      "rating": 4.32144801306478,
+      "rating_count": 1837,
       "isbns": [
         "9781546171461",
         "1546171460",
@@ -154,41 +579,465 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785171708788",
         "5171708789"
       ],
+      "feedback": {
+        "fantlab_work_id": 1963307,
+        "work_authors": [
+          "Сьюзен Коллинз",
+          "Suzanne Collins"
+        ],
+        "genres": "Фантастика · Антиутопия",
+        "description": "С приближением Пятидесятых Голодных игр страх охватывает все дистрикты Панема. В этом году состоится вторая Квартальная Бойня, и каждый дистрикт обязан отправить в два раза больше трибутов. Хеймитч Эбернети старается не думать об этом, ему хочется, чтобы Жатва поскорее закончилась, тогда он сможет провести время с любимой девушкой и семьей.\r\n\r\nКогда называют имя Хеймитча, его привычный мир рушится. Он отправляется в Капитолий вместе с тремя другими трибутами из Дистрикта-12: девочкой, которая для него как сестра, парнем, зарабатывающим на ставках, и самой заносчивой девушкой в городе. Хеймитч знает, что живым не вернется, и все же продолжает борьбу, понимая, что главные его соперники находятся за пределами смертельной арены…\r\n\r\nПродолжение книги \"Баллада о певчих птицах\".",
+        "first_publication_year": "2025",
+        "edition_year": "2025",
+        "russian_edition": {
+          "id": 443913,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition443913",
+          "isbns": [
+            "9785171708788"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,56 ФантЛаб",
+            "vote_count": 74,
+            "stars": 356,
+            "source_url": ""
+          },
+          {
+            "label": "4,39 LiveLib",
+            "vote_count": 8566,
+            "stars": 439,
+            "source_url": "/work/1012799545-rassvet-zhatvy-syuzen-kollinz"
+          },
+          {
+            "label": "4,5 Goodreads",
+            "vote_count": 1514618,
+            "stars": 450,
+            "source_url": "/book/show/230414872",
+            "source_work_id": 220600716,
+            "source_book_id": 230414872,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "olga.sb",
+            "text": "Общее впечатление: вообще не люблю приквелы и читаю их исключительно у любимых авторов и в любимых сериях, поскольку такие вещи обычно рассчитаны…",
+            "spoiler": true,
+            "safe_text": "Общее впечатление: вообще не люблю приквелы и читаю их исключительно у любимых авторов и в любимых сериях, поскольку такие вещи обычно рассчитаны…",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Ясен-Красен",
+            "text": "Спустя годы Сюзанн Коллинз вернулась в мир Панема для того, чтобы совершить своего рода идеологическую подмену. «Рассвет жатвы» только прикидывается каноническим приквелом,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Честно? Я начинала чтение с осторожностью. Слишком много спин-оффов в последнее время выходят только ради галочки. Но «Рассвет жатвы» — это не…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "“Sure as the sun will rise tomorrow.” I honestly have no words to describe this masterpiece. It was honestly so good, like…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1963307",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1012799545",
+            "path": "/work/1012799545-rassvet-zhatvy-syuzen-kollinz",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:220600716",
+            "path": "/book/show/230414872",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 5
     },
     {
       "id": 637867,
       "url": "https://hardcover.app/books/the-butchers-masquerade",
-      "title": "Маскарад Мясника",
       "original_title": "The Butcher's Masquerade",
       "authors": [
         "Matt Dinniman"
       ],
       "published": "2022-02-28",
-      "rating": 4.5499350086655115,
-      "rating_count": 2308,
+      "rating": 4.548942917547569,
+      "rating_count": 2365,
       "isbns": [
         "9780593955994",
         "0593955994"
       ],
-      "russian_edition_id": 32376373,
-      "russian_isbns": [],
       "cover_url": "https://assets.hardcover.app/book/637867/fb6c0249-a428-4ec8-8c8a-8b3d8a5de17c.jpg",
-      "russian_cover": true,
+      "title": "Маскарад Мясника",
       "edition_status": "russian_found",
-      "edition_source_url": null,
-      "translation_kind": null,
-      "translation_url": null,
-      "edition_source": "Hardcover",
-      "description_source": null,
+      "russian_edition_id": 32376373,
+      "russian_cover": true,
       "description": null,
+      "description_source": null,
       "description_language": null,
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [],
+      "feedback": {
+        "fantlab_work_id": 1807251,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "Фантастика · Боевик · ЛитРПГ",
+        "first_publication_year": "2022",
+        "ratings": [
+          {
+            "label": "3,97 ФантЛаб",
+            "vote_count": 14,
+            "stars": 397,
+            "source_url": ""
+          },
+          {
+            "label": "4,34 LiveLib",
+            "vote_count": 31,
+            "stars": 434,
+            "source_url": "/work/1010118655-the-butchers-masquerade-mett-dinniman"
+          },
+          {
+            "label": "4,67 Goodreads",
+            "vote_count": 299006,
+            "stars": 467,
+            "source_url": "/book/show/220772913-the-butcher-s-masquerade",
+            "source_work_id": 94982490,
+            "source_book_id": 220772913,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "FUCK ME SIDEWAYS, I'M TOO EMOTIONALLY ATTACHED TO A MAN WHO USES HIS FEET TO ATTACK, A PRINCESS DIVA CAT THAT CAN’T…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Equal parts wacky, explosive, ridiculous, epic, hilarious, addictive, and FUN!",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807251",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1010118655",
+            "path": "/work/1010118655-the-butchers-masquerade-mett-dinniman",
+            "rating_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:94982490",
+            "path": "/book/show/220772913-the-butcher-s-masquerade",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 6
+    },
+    {
+      "id": 1817542,
+      "url": "https://hardcover.app/books/a-parade-of-horribles",
+      "title": "Парад ужасов",
+      "original_title": "A Parade of Horribles",
+      "authors": [
+        "Matt Dinniman"
+      ],
+      "published": "2026-05-11",
+      "rating": 4.415829145728643,
+      "rating_count": 1194,
+      "isbns": [
+        "9798217190065"
+      ],
+      "russian_edition_id": null,
+      "russian_isbns": [],
+      "cover_url": null,
+      "russian_cover": false,
+      "edition_status": "unconfirmed",
+      "edition_relation": null,
+      "edition_source_url": null,
+      "translation_kind": "unofficial",
+      "translation_url": "https://www.rulit.me/books/parad-uzhasov-download-1154379.html",
+      "edition_source": null,
+      "description_source": "RuLit",
+      "description": "Профессиональный вычитанный перевод 8ой книги Мэтта Диннимана из цикла \"Карл обходчик Подземелья\".\nВ восьмой книге цикла Карл и принцесса Пончик сталкиваются со стремительной деградацией архитектуры Подземелья, которая рушится из-за прогрессирующего безумия управляющего ИИ. На этот раз выживание героев зависит от участия в смертоносных гонках, где коварные трассы и выдуманные правила стравливают обходчиков друг с другом. Прорываясь сразу через два этажа - десятый и одиннадцатый - остатки человечества добиваются шокирующего для зрителей результата. За всю историю кровавого шоу никто и никогда не доживал до божественных Игр Вознесения на двенадцатом этаже, но Карл с горсткой уцелевших ломает систему и здесь! Тем временем за пределами Подземелья галактика продолжает полыхать, и новая книга наконец-то раскрывает истинные причины этого вселенского хаоса.\nВнимание: в переводе, как и в оригинале, присутствует мат.",
+      "description_language": "ru",
+      "feedback": {
+        "fantlab_work_id": 2257020,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "",
+        "description": "В то время как за пределами подземелья из-за Войны фракций нарастают хаос и массовая паника, Карл и Пончик оказываются на десятом этаже, где им предстоит пройти на удивление обычные испытания. Ну, обычные для подземелья.\r\nГонки. Доберитесь из пункта А в пункт Б и не финишируйте последним. После каждой гонки они выбирают улучшение для своего автомобиля, и трасса становится все сложнее. Все это кажется слишком обыденным, слишком простым.\r\nНе обращайте внимания на странные сбои, которые происходят все чаще. Не слушайте сплетни о том, что происходит на таинственном одиннадцатом этаже, который искусственный интеллект системы называет «Парадом ужасов». Никто, даже создатели шоу, не знает, что это значит. Известно лишь, что искусственный интеллект зловеще окрестил это «вечеринкой на все времена».\r\nВсе в порядке, Обходчик. Повторяю, все в порядке.\r\nКарлу не нравится, что все идет своим чередом. Правила этого этажа лишают его свободы действий. Так не пойдет.\r\nПоэтому Карл планирует устроить собственную вечеринку. Его план настолько опасен и безумен, что он даже не может посоветоваться с друзьями, чтобы искусственный интеллект не помешал ему. Ведь если что-то пойдет не так, это будет конец не только для Карла и Пончика. Ставки высоки как никогда.",
+        "first_publication_year": "2026",
+        "ratings": [
+          {
+            "label": "3,7 ФантЛаб",
+            "vote_count": 5,
+            "stars": 370,
+            "source_url": ""
+          },
+          {
+            "label": "4,29 LiveLib",
+            "vote_count": 7,
+            "stars": 429,
+            "source_url": "/book/1017969229-a-parade-of-horribles-mett-dinniman"
+          },
+          {
+            "label": "4,59 Goodreads",
+            "vote_count": 159121,
+            "stars": 459,
+            "source_url": "/book/show/228928465-a-parade-of-horribles",
+            "source_work_id": 240267578,
+            "source_book_id": 228928465,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Sanderson",
+            "text": "Достойное продолжение цикла. Автор сделал 7 книгу слишком масштабной, она читалась совсем не как Карл, а как нечто иное, некая военная проза…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "*Patreon Reader* Uh, Carl? Are you fucking sure? Holy shit.",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Unity, support, family, and kneecapping bitches.",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:2257020",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "book:1017969229",
+            "path": "/book/1017969229-a-parade-of-horribles-mett-dinniman",
+            "rating_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:240267578",
+            "path": "/book/show/228928465-a-parade-of-horribles",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 7
+    },
+    {
+      "id": 1464466,
+      "url": "https://hardcover.app/books/this-inevitable-ruin",
+      "title": "Этот неотвратимый крах",
+      "original_title": "This Inevitable Ruin",
+      "authors": [
+        "Matt Dinniman"
+      ],
+      "published": "2024-10-01",
+      "rating": 4.553962900505902,
+      "rating_count": 1779,
+      "isbns": [
+        "9798217190041"
+      ],
+      "russian_edition_id": null,
+      "russian_isbns": [],
+      "cover_url": null,
+      "russian_cover": false,
+      "edition_status": "unconfirmed",
+      "edition_relation": null,
+      "edition_source_url": null,
+      "translation_kind": "unofficial",
+      "translation_url": "https://www.rulit.me/books/etot-neotvratimyj-krah-download-1151434.html",
+      "edition_source": null,
+      "description_source": "RuLit",
+      "description": "Профессиональный вычитанный перевод 7ой книги Мэтта Диннимана из цикла \"Карл обходчик Подземелья\".\nПожалуй, самая эпичная книга цикла! На девятом этаже стартуют «Войны фракций»: армии, ведомые галактической элитой, сражаются за власть над центральным замком. Однако в этом сезоне правила радикально меняются - теперь проигравшие умирают по-настоящему. Впервые в истории обходчики формируют на арене собственную боевую фракцию, а NPC во главе с Коробкой Сока собирают десятую армию защитников Ларракоса. И пока в Подземелье привычно льется кровь, остальная галактика стремительно катится в бездну: Синдикат трещит по швам, целые звездные системы гибнут вслед за своими правителями, и крепко достается даже богам и их спонсорам.\nВнимание, в переводе (как и в оригинале) присутствует мат.",
+      "description_language": "ru",
+      "feedback": {
+        "fantlab_work_id": 1962067,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "",
+        "description": "Девятый этаж.\r\n\r\nДевять армий, каждая из которых возглавляется богатыми и могущественными пришельцами со всей галактики. У каждой команды одна цель: захватить и удерживать замок в самом центре поля боя. Стратегия, альянсы, ожесточенные сражения и, конечно же, предательство... Все это делает шоу просмотр еще более увлекательным.\r\n\r\nВ конце концов, ни один из этих могущественных инопланетян не умирает по-настоящему, когда играет в войну.\r\n\r\nЗа исключением этого раза. На этот раз победитель получает все. Те, кто падёт, останутся лежать в земле.\r\n\r\nПоскольку искусственный интеллект продолжает стремительно деградировать, Карл и компания пользуются хаосом. Впервые в истории обходчики дают отпор. В этом сезоне на игровом поле появилась десятая армия. Неигровые персонажи, которых обычно используют не более чем в качестве пушечного мяса, полностью осознали себя и сформировали собственную команду.\r\nДля Пончика и Кати ставки еще выше. Только одной из них будет разрешено покинуть этот уровень.\r\nЕсли они все хотят выжить, им понадобится небольшая помощь одного-двух ветеранов.\r\nЭто оно.\r\n\r\nЭто то, за что они боролись.\r\n\r\nЭто война.",
+        "first_publication_year": "2024",
+        "ratings": [
+          {
+            "label": "4,07 ФантЛаб",
+            "vote_count": 7,
+            "stars": 407,
+            "source_url": ""
+          },
+          {
+            "label": "4,29 LiveLib",
+            "vote_count": 14,
+            "stars": 429,
+            "source_url": "/book/1014605200-this-inevitable-ruin-mett-dinniman"
+          },
+          {
+            "label": "4,65 Goodreads",
+            "vote_count": 211351,
+            "stars": 465,
+            "source_url": "/book/show/232497556-this-inevitable-ruin",
+            "source_work_id": 222430286,
+            "source_book_id": 232497556,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "5 stars WHAT NOW?? SERIOUSLY, WHAT DO I DO WITH MY LIFE NOW? WHERE IS BOOK 8??? MATT, YOU BETTER HAUL YOUR…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Please... this is not cool... why does the cover not have Princess Donut!!! No, seriously!",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1962067",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "book:1014605200",
+            "path": "/book/1014605200-this-inevitable-ruin-mett-dinniman",
+            "rating_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:222430286",
+            "path": "/book/show/232497556-this-inevitable-ruin",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 8
     },
     {
       "id": 427578,
@@ -198,8 +1047,8 @@
         "Andy Weir"
       ],
       "published": "2021-01-01",
-      "rating": 4.509186351706036,
-      "rating_count": 9525,
+      "rating": 4.510834795170777,
+      "rating_count": 9691,
       "isbns": [
         "9780593135204",
         "0593135202",
@@ -217,62 +1066,138 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785171360085",
         "5171360081"
       ],
-      "rank": 7
-    },
-    {
-      "id": 430559,
-      "url": "https://hardcover.app/books/a-court-of-splintered-harmony",
-      "title": "A Court of Splintered Harmony",
-      "original_title": "A Court of Splintered Harmony",
-      "authors": [
-        "Sarah J. Maas"
-      ],
-      "published": "2026-10-27",
-      "rating": 3.3512820512820514,
-      "rating_count": 195,
-      "isbns": [
-        "9781639739134",
-        "1639739130",
-        "9781639739141",
-        "1639739149"
-      ],
-      "russian_isbns": [],
-      "russian_cover": false,
-      "edition_status": "unconfirmed",
-      "edition_source": null,
-      "rank": 8
-    },
-    {
-      "id": 1817542,
-      "url": "https://hardcover.app/books/a-parade-of-horribles",
-      "title": "Парад ужасов",
-      "original_title": "A Parade of Horribles",
-      "authors": [
-        "Matt Dinniman"
-      ],
-      "published": "2026-05-11",
-      "rating": 4.412836079791847,
-      "rating_count": 1153,
-      "isbns": [
-        "9798217190065"
-      ],
-      "russian_edition_id": null,
-      "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32462067/40a20ed0-0786-4425-b775-0af66472e853.jpg",
-      "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
-      "edition_source_url": null,
-      "translation_kind": "unofficial",
-      "translation_url": "https://www.rulit.me/books/parad-uzhasov-download-1154379.html",
-      "edition_source": null,
-      "description_source": "RuLit",
-      "description": "Профессиональный вычитанный перевод 8ой книги Мэтта Диннимана из цикла \"Карл обходчик Подземелья\".\nВ восьмой книге цикла Карл и принцесса Пончик сталкиваются со стремительной деградацией архитектуры Подземелья, которая рушится из-за прогрессирующего безумия управляющего ИИ. На этот раз выживание героев зависит от участия в смертоносных гонках, где коварные трассы и выдуманные правила стравливают обходчиков друг с другом. Прорываясь сразу через два этажа - десятый и одиннадцатый - остатки человечества добиваются шокирующего для зрителей результата. За всю историю кровавого шоу никто и никогда не доживал до божественных Игр Вознесения на двенадцатом этаже, но Карл с горсткой уцелевших ломает систему и здесь! Тем временем за пределами Подземелья галактика продолжает полыхать, и новая книга наконец-то раскрывает истинные причины этого вселенского хаоса.\nВнимание: в переводе, как и в оригинале, присутствует мат.",
-      "description_language": "ru",
+      "feedback": {
+        "fantlab_work_id": 1303446,
+        "work_authors": [
+          "Энди Вейер",
+          "Andy Weir",
+          "Енді Вейр"
+        ],
+        "genres": "Фантастика · «Твёрдая» научная фантастика · Роман-катастрофа",
+        "description": "Райланд Грейс приходит в себя на борту космического корабля. Он не помнит своего имени и понятия не имеет, как здесь оказался. Единственное, что он знает наверняка, это то, что он спал, а сейчас проснулся и компанию ему составляет парочка мертвецов. Воспоминания приходят обрывочными картинками... Похоже, когда-то он работал школьным учителем, а потом... черт, да что же случилось потом?\r\nНаконец восстановив череду произошедших событий, Райланд приходит в ужас от грандиозности вверенной ему задачи – предотвратить вымирание человеческого рода. Эта сверхсложная миссия – билет в один конец, и на Землю ему уже не вернуться. И помощи, похоже, ждать неоткуда…",
+        "first_publication_year": "2021",
+        "edition_year": "2021",
+        "russian_edition": {
+          "id": 331284,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition331284",
+          "isbns": [
+            "9785171360085"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,12 ФантЛаб",
+            "vote_count": 2452,
+            "stars": 412,
+            "source_url": ""
+          },
+          {
+            "label": "4,55 LiveLib",
+            "vote_count": 14845,
+            "stars": 455,
+            "source_url": "/work/1007039308-proekt-ave-mariya-endi-vejer"
+          },
+          {
+            "label": "4,51 Goodreads",
+            "vote_count": 1963621,
+            "stars": 451,
+            "source_url": "/book/show/54493401-project-hail-mary",
+            "source_work_id": 79106958,
+            "source_book_id": 54493401,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "4au-4au",
+            "text": "Школьный учитель физики после недельного курса спокойно выходит в открытый космос, самостоятельно разбирается в управлении новейшим космическим кораблем и перемещением между звездными…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "mka",
+            "text": "Роман очень большой по обьемy. И это дикая нудятина. Большая часть романа - рутина полета, исследований и починок. Глупостей хватает, их не…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Часто задумываюсь, а почему человечество не может жить в дружбе и согласии? Делились бы знаниями друг с другом, торговали, ездили в гости…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Совсем недавно я прочла дебютную книгу Энди Вейера \"Марсианин\" , и это было потрясающе! От \"Проекта Аве Мария\" я тоже осталась в…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I have read two books by the same author simultaneously a few times in my life. But I never had such a…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1303446",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1007039308",
+            "path": "/work/1007039308-proekt-ave-mariya-endi-vejer",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:79106958",
+            "path": "/book/show/54493401-project-hail-mary",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 9
     },
     {
@@ -284,17 +1209,18 @@
         "Matt Dinniman"
       ],
       "published": "2023-06-14",
-      "rating": 4.471120040180813,
-      "rating_count": 1991,
+      "rating": 4.470401174168297,
+      "rating_count": 2044,
       "isbns": [
         "9780593956014",
         "059395601X"
       ],
       "russian_edition_id": null,
       "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/editions/30829594/3f43c2b5-94bd-4d1b-9e64-35daa4e94b42.jpg",
+      "cover_url": null,
       "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
+      "edition_status": "unconfirmed",
+      "edition_relation": null,
       "edition_source_url": null,
       "translation_kind": "unofficial",
       "translation_url": "https://www.rulit.me/books/oko-nevesty-bedlama-download-1148010.html",
@@ -302,35 +1228,82 @@
       "description_source": "RuLit",
       "description": "Профессиональный вычитанный перевод 6ой книги Мэтта Диннимана из цикла \"Карл обходчик Подземелья\".\nНа восьмом уровне Подземелья правила вновь кардинально меняются: теперь выживание обходчиков напрямую зависит от поиска особых магических карт и ловли монстров. Карл и Пончик отчаянно пытаются собрать мощную колоду, чтобы не просто пережить этот этап, но и подготовиться к надвигающейся глобальной бойне следующего этажа. Однако в их планы грубо вмешивается Ши Мария — древняя и безумная Невеста Бедлама, чье зловещее влияние грозит поглотить рассудок каждого, кто с ней столкнется.\nВнимание, в переводе (как и в оригинале) присутствует мат.",
       "description_language": "ru",
+      "feedback": {
+        "fantlab_work_id": 1807252,
+        "work_authors": [
+          "Мэтт Динниман",
+          "Matt Dinniman"
+        ],
+        "genres": "Фантастика · «Мягкая» (гуманитарная) научная фантастика · ЛитРПГ",
+        "first_publication_year": "2023",
+        "ratings": [
+          {
+            "label": "3,9 ФантЛаб",
+            "vote_count": 10,
+            "stars": 390,
+            "source_url": ""
+          },
+          {
+            "label": "4,32 LiveLib",
+            "vote_count": 19,
+            "stars": 432,
+            "source_url": "/book/1013554171-the-eye-of-the-bedlam-bride-mett-dinniman"
+          },
+          {
+            "label": "4,61 Goodreads",
+            "vote_count": 256304,
+            "stars": 461,
+            "source_url": "/book/show/220772912-the-eye-of-the-bedlam-bride",
+            "source_work_id": 147338115,
+            "source_book_id": 220772912,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "NEW ACHIEVEMENT!!! You found another installment in one of the best book series out there! Reward? The book is the reward. That…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "When I try to describe these books, the best description I can come up with is…imagine a disaster that forces almost everyone…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807252",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "book:1013554171",
+            "path": "/book/1013554171-the-eye-of-the-bedlam-bride-mett-dinniman",
+            "rating_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:147338115",
+            "path": "/book/show/220772912-the-eye-of-the-bedlam-bride",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 10
-    },
-    {
-      "id": 1464466,
-      "url": "https://hardcover.app/books/this-inevitable-ruin",
-      "title": "Этот неотвратимый крах",
-      "original_title": "This Inevitable Ruin",
-      "authors": [
-        "Matt Dinniman"
-      ],
-      "published": "2024-10-01",
-      "rating": 4.559895833333333,
-      "rating_count": 1728,
-      "isbns": [
-        "9798217190041"
-      ],
-      "russian_edition_id": null,
-      "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32042174/54ee7e48-38e1-4303-824a-7da6156f5bfe.png",
-      "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
-      "edition_source_url": null,
-      "translation_kind": "unofficial",
-      "translation_url": "https://www.rulit.me/books/etot-neotvratimyj-krah-download-1151434.html",
-      "edition_source": null,
-      "description_source": "RuLit",
-      "description": "Профессиональный вычитанный перевод 7ой книги Мэтта Диннимана из цикла \"Карл обходчик Подземелья\".\nПожалуй, самая эпичная книга цикла! На девятом этаже стартуют «Войны фракций»: армии, ведомые галактической элитой, сражаются за власть над центральным замком. Однако в этом сезоне правила радикально меняются - теперь проигравшие умирают по-настоящему. Впервые в истории обходчики формируют на арене собственную боевую фракцию, а NPC во главе с Коробкой Сока собирают десятую армию защитников Ларракоса. И пока в Подземелье привычно льется кровь, остальная галактика стремительно катится в бездну: Синдикат трещит по швам, целые звездные системы гибнут вслед за своими правителями, и крепко достается даже богам и их спонсорам.\nВнимание, в переводе (как и в оригинале) присутствует мат.",
-      "description_language": "ru",
-      "rank": 11
     },
     {
       "id": 427473,
@@ -340,8 +1313,8 @@
         "Pierce Brown"
       ],
       "published": "2014-01-28",
-      "rating": 4.200624349635796,
-      "rating_count": 4805,
+      "rating": 4.2017132367937995,
+      "rating_count": 4903,
       "isbns": [
         "9780345539809",
         "034553980X",
@@ -359,12 +1332,142 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785389082687",
         "5389082680"
       ],
-      "rank": 12
+      "feedback": {
+        "fantlab_work_id": 518126,
+        "work_authors": [
+          "Пирс Браун",
+          "Pierce Brown",
+          "Пиърс Браун",
+          "Πιρς Μπράουν",
+          "Pirs Braun",
+          "Pīrss Brauns",
+          "Пірс Браун"
+        ],
+        "genres": "Фантастика · «Мягкая» (гуманитарная) научная фантастика · Антиутопия · Боевик",
+        "description": "Дерроу - Ныряльщик, один из сотни мужчин и женщин, живущих в обширных пещерах под поверхностью Марса. Поколение за поколением эти люди проводят всю свою жизнь, добывая ценные элементы, необходимые для того, чтобы планета могла быть терраформирована. Знания, что однажды люди смогут ходить по поверхности планеты, достаточно, чтобы оправдать их жертву. Земля умирает, и Дерроу и его люди - единственная надежда человечества.\r\n\r\nНо однажды Дерроу узнает, что все это ложь. Марс обитаем и населен поколения назад людьми, называющими себя Золотыми. Они считают Дерроу и его товарищей рабами, которых можно использовать для тяжелой работы без всяких угрызений совести.\r\n\r\nОднажды Дерроу с помощью таинственной группы повстанцев перевоплощается в Золотого и проникает в их школу командования в надежде уничтожить общество притеснителей изнутри.\r\n\r\nНо школа командования - настоящее поле боя, и Дерроу - не единственный ученик с тайными замыслами.",
+        "first_publication_year": "2014",
+        "edition_year": "2015",
+        "russian_edition": {
+          "id": 138693,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition138693",
+          "isbns": [
+            "9785389082687"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,78 ФантЛаб",
+            "vote_count": 353,
+            "stars": 378,
+            "source_url": ""
+          },
+          {
+            "label": "4,17 LiveLib",
+            "vote_count": 1937,
+            "stars": 417,
+            "source_url": "/work/1001672487-aloe-vosstanie-pirs-braun"
+          },
+          {
+            "label": "4,27 Goodreads",
+            "vote_count": 1051326,
+            "stars": 427,
+            "source_url": "/book/show/15839976-red-rising",
+            "source_work_id": 21580644,
+            "source_book_id": 15839976,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "primorec",
+            "text": "Это все та же знакомая по \"Голодным играм\", всяким \"Бегущим по лабиринту\" и прочим девергентам, инсургентам, Пятым волнам и другим подобным, которые…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "fry3000",
+            "text": "Не дотянул Пирс Браун, не дотянул... И боюсь утопил весь цикл в подростково-голодноигровой жиже... Не дотянул с сюжетом - абсолютный +- стандарт…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "В глубине марсианских недр... Главный герой - Дерроу, из касты алых, что рождаются и живут под поверхностью Марса. Сотни лет назад его…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Марсианские «Голодные игры» в римском антураже на максималках!) Неожиданная характеристика, но она подходит. «Алое восстание» врывается нещадно и открывает цикл Пирса Брауна.…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Gah!! Look at the new FairyLoot Editions I got! UPDATE: OMG! Look at the new B&N hardback edition! I can't even people!…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Actual rating: 2.5 “Darrow. Come here. Come.” He grabs my shoulder and pulls me in. “Others may have failed. But you’ll be…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:518126",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1001672487",
+            "path": "/work/1001672487-aloe-vosstanie-pirs-braun",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:21580644",
+            "path": "/book/show/15839976-red-rising",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 11
     },
     {
       "id": 88639,
@@ -374,8 +1477,8 @@
         "Suzanne Collins"
       ],
       "published": "2008-09-14",
-      "rating": 4.1380110997848005,
-      "rating_count": 8829,
+      "rating": 4.139101922863176,
+      "rating_count": 8997,
       "isbns": [
         "9780439023481",
         "0439023483"
@@ -391,11 +1494,200 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785170769780",
         "5170769784"
       ],
+      "feedback": {
+        "fantlab_work_id": 214575,
+        "work_authors": [
+          "Сьюзен Коллинз",
+          "Suzanne Collins",
+          "Сюзанна Коллінз"
+        ],
+        "genres": "Фантастика · Антиутопия · Постапокалиптика",
+        "description": "Панем. Это всё, что осталось от Северной Америки после глобальной катастрофы. Панем. Город-государство, который разделён на утопающий в роскоши и богатстве центр - Капитолий и тринадцать областей - дистриктов, обеспечивающих эту роскошную жизнь своим тяжёлым трудом.\r\n\r\n Около трёх четвертей века назад Дистрикт-13 поднял восстание против Капитолия, но его утопили в его же в собственной крови, а жители этой области были стерты с лица земли. В назидание другим дистриктам Капитолий назначил ежегодные Голодные игры, которые проводились между выбранными по жребию участниками, по два от каждого дистрикта.\r\n\r\n И вот на арену Голодных игр, от Дистрикта-12, попала главная героиня романа - Китнисс. А вместе с ней Пит, который когда-то давно спас Китнисс и её семью от голодной смерти. Но чтобы выиграть Игры и вернуться домой к семье, в которой она была главным кормильцем, юной героине придётся убить всех, в том числе и Пита...",
+        "first_publication_year": "2008",
+        "edition_year": "2012",
+        "russian_edition": {
+          "id": 80055,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition80055",
+          "isbns": [
+            "9785170769780"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,93 ФантЛаб",
+            "vote_count": 2214,
+            "stars": 393,
+            "source_url": ""
+          },
+          {
+            "label": "4,43 LiveLib",
+            "vote_count": 43168,
+            "stars": 443,
+            "source_url": "/work/1000725921-golodnye-igry-syuzen-kollinz"
+          },
+          {
+            "label": "4,36 Goodreads",
+            "vote_count": 10413108,
+            "stars": 436,
+            "source_url": "/book/show/2767052-the-hunger-games",
+            "source_work_id": 2792775,
+            "source_book_id": 2767052,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Robin Pack",
+            "text": "Бывают такие странные книги: вроде и не придерёшься, а впечатления никакого. Слишком обыкновенные, слишком \"серые\", лишённые какой-либо изюминки. У \"Голодных игр\" есть…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Angvat",
+            "text": "Богатая девочка пишет сочинение о бедности: «Жила-была бедная девочка. Ее слуги были еще беднее, горничная совсем бедная, а уж садовник…» (бородатый анекдот).…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "На моих часах 4.58. эта книга не дала мне спать всю ночь. Я не могла успокоится, пока не прочитала её до самого…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Они лишат вас свободы. Они загонят вас за железные ограды. И если вы посмеете воспротивиться, они заберут ваших детей. И заставят их…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Dystopian Perfection. In a post-apocalyptic future, life has turned extremely hard. Fighting poverty and hunger every day, sixteen years old hunter Katniss…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:214575",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1000725921",
+            "path": "/work/1000725921-golodnye-igry-syuzen-kollinz",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:2792775",
+            "path": "/book/show/2767052-the-hunger-games",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 12
+    },
+    {
+      "id": 430559,
+      "url": "https://hardcover.app/books/a-court-of-splintered-harmony",
+      "title": "A Court of Splintered Harmony",
+      "original_title": "A Court of Splintered Harmony",
+      "authors": [
+        "Sarah J. Maas"
+      ],
+      "published": "2026-10-27",
+      "rating": 3.354066985645933,
+      "rating_count": 209,
+      "isbns": [
+        "9781639739134",
+        "1639739130",
+        "9781639739141",
+        "1639739149"
+      ],
+      "russian_edition_id": null,
+      "russian_isbns": [],
+      "cover_url": null,
+      "russian_cover": false,
+      "edition_status": "unconfirmed",
+      "edition_relation": null,
+      "edition_source_url": null,
+      "translation_kind": null,
+      "translation_url": null,
+      "edition_source": null,
+      "description_source": null,
+      "description": null,
+      "description_language": null,
+      "feedback": {
+        "fantlab_work_id": 2440740,
+        "work_authors": [
+          "Сара Дж. Маас",
+          "Sarah J. Maas"
+        ],
+        "genres": "",
+        "description": "Что было сломано, будет воссоздано.\r\n\r\nГлубоко в сердце континента пробуждается Кощей Бессмертный. Хотя он был прикован к горному озеру на тысячи лет, коварная угроза его возвращения теперь распространяется по территориям фейри, привлекая могущественных союзников, одержимых желанием вернуть то, что когда-то принадлежало им: человеческие земли.\r\n\r\nНочной Двор не будет стоять в стороне, пока нападают на невинных. Но поскольку Притиан всё ещё собирает себя воедино после разрушительной войны с Хайберном, задача объединения становится с каждым днём всё труднее.\r\n\r\nЧто ещё хуже, те, кто правит Ночным Двором и защищает его, потрясены недавними предательствами и раскрытыми истинами. Разрывы, разделяющие их, кажутся непреодолимыми.\r\n\r\nНо чтобы победить ползучую тень Кощея, они должны найти путь друг к другу и возродить прежние союзы. Чтобы выжить, они должны найти способ восстановить расколотую гармонию вокруг себя.",
+        "first_publication_year": "2026",
+        "ratings": [
+          {
+            "label": "2,5 ФантЛаб",
+            "vote_count": 1,
+            "stars": 250,
+            "source_url": ""
+          }
+        ],
+        "reviews": [],
+        "checked_at": {
+          "ФантЛаб": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:2440740",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 13
     },
     {
@@ -406,8 +1698,8 @@
         "George Orwell"
       ],
       "published": "1949-06-08",
-      "rating": 4.251461538461538,
-      "rating_count": 9750,
+      "rating": 4.251762868943286,
+      "rating_count": 9927,
       "isbns": [
         "9780141036144",
         "0141036141",
@@ -425,46 +1717,59 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785170801152",
         "5170801157"
       ],
+      "feedback": {
+        "ratings": [
+          {
+            "label": "4,21 Goodreads",
+            "vote_count": 5851773,
+            "stars": 421,
+            "source_url": "/book/show/61439040-1984",
+            "source_work_id": 153313,
+            "source_book_id": 61439040,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "YOU. ARE. THE. DEAD. Oh my God. I got the chills so many times toward the end of this book. It completely…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "Goodreads": {
+            "key": "work:153313",
+            "path": "/book/show/61439040-1984",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 14
-    },
-    {
-      "id": 356467,
-      "url": "https://hardcover.app/books/animal-farm",
-      "original_title": "Animal Farm",
-      "authors": [
-        "George Orwell"
-      ],
-      "published": "1945-08-17",
-      "rating": 4.101611399653748,
-      "rating_count": 7509,
-      "isbns": [
-        "9780141036137",
-        "0141036133",
-        "9789897785962",
-        "9897785965"
-      ],
-      "cover_url": "https://assets.hardcover.app/edition/32596598/293d4bcb5128fcf04abf2abdd18cbd8912ac7e65.jpeg",
-      "title": "Скотный двор",
-      "edition_status": "russian_found",
-      "russian_edition_id": 31483679,
-      "russian_cover": true,
-      "description": "Ироничная и одновременно печальная история об осквернении идей социализма тиранами, рассказана автором в форме сказки, где в роли людей выступают животные заурядной британской фермы. Каждый зверь и каждая птица - социально-политический типаж, который мы можем встретить и в наше время, несмотря на то, что повествование отражает события в России первой половины ХХ века.\r\n\r\nПовесть легла в основу первого европейского полнометражного мультфильма.",
-      "description_source": "Фантлаб",
-      "description_language": "ru",
-      "edition_source_url": null,
-      "translation_url": null,
-      "translation_kind": null,
-      "edition_source": "Hardcover",
-      "russian_isbns": [
-        "9785171126049",
-        "5171126046"
-      ],
-      "rank": 15
     },
     {
       "id": 328491,
@@ -474,8 +1779,8 @@
         "J.K. Rowling"
       ],
       "published": "1997-06-26",
-      "rating": 4.27726984701729,
-      "rating_count": 11047,
+      "rating": 4.278222934472934,
+      "rating_count": 11232,
       "isbns": [
         "9781408855652",
         "1408855658",
@@ -493,46 +1798,116 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785353002130",
         "535300213X"
       ],
-      "rank": 16
+      "feedback": {
+        "fantlab_work_id": 3651,
+        "work_authors": [
+          "Дж. К. Роулинг",
+          "J. K. Rowling",
+          "Дж. К. Ролинг",
+          "Дж.К.Ролинг",
+          "Дж.К. Роулинг",
+          "J.K.Rowling",
+          "ج.ك. رولينج",
+          "Дж. К. Ролінґ",
+          "J.K. Rowling",
+          "Дж. К. Роўлінг"
+        ],
+        "genres": "Фэнтези · Героическое фэнтези",
+        "description": "Жизнь в чулане под лестницей, донашивание одежды за братом, отсутствие родительской заботы - может закончится хорошо. Наградой станут необычная школа и преданные друзья. А ещё - целый мир, где есть волшебное зеркало и философский камень. Но он доступен только бескорыстному человеку. Чтобы узнать, таков ли главный герой книги, необходимо дочитать её до конца.",
+        "first_publication_year": "1997",
+        "edition_year": "2000",
+        "russian_edition": {
+          "id": 1947,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition1947",
+          "isbns": [
+            "535300213X"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,27 ФантЛаб",
+            "vote_count": 9909,
+            "stars": 427,
+            "source_url": ""
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "kkk72",
+            "text": "Всем нам, любителям фантастики, знакомо странное ощущение - ощущение того, что где-то совсем рядом, среди обыденной жизни, скрывается настоящее чудо, что стоит…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Грей",
+            "text": "Отзывы на такие книги, как ГП, требуют абстракции. Прежде всего - от собственных эмоциональных впечатлений, во вторую очередь - от общественного мнения,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:3651",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 15
     },
     {
-      "id": 378044,
-      "url": "https://hardcover.app/books/golden-son",
-      "original_title": "Golden Son",
+      "id": 356467,
+      "url": "https://hardcover.app/books/animal-farm",
+      "original_title": "Animal Farm",
       "authors": [
-        "Pierce Brown"
+        "George Orwell"
       ],
-      "published": "2015-01-01",
-      "rating": 4.457534650545562,
-      "rating_count": 3391,
+      "published": "1945-08-17",
+      "rating": 4.102515393685314,
+      "rating_count": 7633,
       "isbns": [
-        "9781399725569",
-        "1399725564",
-        "9780345539823",
-        "0345539826"
+        "9780141036137",
+        "0141036133",
+        "9789897785962",
+        "9897785965"
       ],
-      "cover_url": "https://assets.hardcover.app/edition/31732158/f4eed1d1a9ed1c1f809b7c56aea2f18d74184000.jpeg",
-      "title": "Золотой Сын",
+      "cover_url": "https://assets.hardcover.app/edition/32596598/293d4bcb5128fcf04abf2abdd18cbd8912ac7e65.jpeg",
+      "title": "Скотный двор",
       "edition_status": "russian_found",
-      "russian_edition_id": 31732158,
+      "russian_edition_id": 31483679,
       "russian_cover": true,
-      "description": "Подобно горным гномам из легенд, в недрах веками трудится народ, называющий себя кастой алых. Ценой невероятных лишений он добывает гелий-3, надеясь накопить его достаточно, чтобы однажды покинуть марсианские норы, окружить планету оболочкой из воздуха и воды, создать на поверхности условия для человеческого существования. И вдруг выясняется, что Марс уже терраформирован; это сделала каста золотых, причем себя золотые считают господами, алым же отвели роль рабов. Чтобы вызволить угнетенный народ и добиться справедливости, организация Сынов Ареса отправляет наверх молодого шахтера Дэрроу, модифицировав его до такой степени, что по внешним признакам он неотличим от своих элитарных сверстников. Удача сопутствует заговорщикам, еще немного, и можно будет нанести правящей верхушке смертельный удар… Но в шаге от победы Дэрроу совершает роковую ошибку.",
+      "description": "Ироничная и одновременно печальная история об осквернении идей социализма тиранами, рассказана автором в форме сказки, где в роли людей выступают животные заурядной британской фермы. Каждый зверь и каждая птица - социально-политический типаж, который мы можем встретить и в наше время, несмотря на то, что повествование отражает события в России первой половины ХХ века.\r\n\r\nПовесть легла в основу первого европейского полнометражного мультфильма.",
       "description_source": "Фантлаб",
       "description_language": "ru",
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
-        "9785389084605",
-        "5389084608"
+        "9785171126049",
+        "5171126046"
       ],
-      "rank": 17
+      "rank": 16
     },
     {
       "id": 312460,
@@ -542,8 +1917,8 @@
         "Frank Herbert"
       ],
       "published": "1965-06-01",
-      "rating": 4.334484246870954,
-      "rating_count": 6951,
+      "rating": 4.335127478753541,
+      "rating_count": 7060,
       "isbns": [
         "9780441172719",
         "3423026189"
@@ -559,144 +1934,133 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785170103560",
         "5170103565"
       ],
-      "rank": 18
-    },
-    {
-      "id": 369692,
-      "url": "https://hardcover.app/books/mistborn",
-      "original_title": "Mistborn: The Final Empire",
-      "authors": [
-        "Brandon Sanderson"
-      ],
-      "published": "2006-07-17",
-      "rating": 4.457274247491639,
-      "rating_count": 5980,
-      "isbns": [
-        "9780765311788",
-        "076531178X"
-      ],
-      "cover_url": "https://assets.hardcover.app/edition/31342063/72539182be337136d0c25c56e34c968d5daea1b1.jpeg",
-      "title": "Пепел и сталь",
-      "edition_status": "russian_found",
-      "russian_edition_id": 31521152,
-      "russian_cover": true,
-      "description": "Когда-то давным-давно были другие времена, солнце не выглядело красным, небо не заволакивали дым и пепел, растениям не приходилось бороться за жизнь, а скаа не были рабами. Но те дни почти забылись и даже легенды о них становились всё более неопределенными и смутными.\r\nВот уже тысячу лет властитель, почитаемый, как живой бог, железной рукой направляет Последнюю империю, которую он сколотил, уничтожив все прочие государства и поработив их народы. Все попытки свергнуть кажущегося бессмертным тирана оборачивались провалами, но теперь за дело берутся не революционеры-идеалисты, а профессиональные аферисты во главе с прославленным мошенником Кельсером из севера, с краёв, где рука Вседержителя ощущается слабее, а примкнувшая к ним юная воровка Вин или леди Валетт, которая войдя в роль даже не зная, кем из них ей хочется быть, и не подозревает о своём невероятном магическом потенциале…",
-      "description_source": "Фантлаб",
-      "description_language": "ru",
-      "edition_source_url": null,
-      "translation_url": null,
-      "translation_kind": null,
-      "edition_source": "Hardcover",
-      "russian_isbns": [
-        "9785699461103",
-        "5699461108"
-      ],
-      "rank": 19
-    },
-    {
-      "id": 429306,
-      "url": "https://hardcover.app/books/harry-potter-and-the-chamber-of-secrets",
-      "original_title": "Harry Potter and the Chamber of Secrets",
-      "authors": [
-        "J.K. Rowling"
-      ],
-      "published": "1998-07-02",
-      "rating": 4.18388006150692,
-      "rating_count": 7804,
-      "isbns": [
-        "9780439064866",
-        "0439064864",
-        "9781781100226",
-        "1781100225"
-      ],
-      "cover_url": "https://assets.hardcover.app/external_data/23351478/e02e057ecd35cf65a8ce243d6af27c523600543d.jpeg",
-      "title": "Гарри Поттер и Тайная комната",
-      "edition_status": "russian_found",
-      "russian_edition_id": 31521173,
-      "russian_cover": true,
-      "description": "На втором году обучения в школе волшебников Гарри Поттер откроет в себе связь с Тёмным Лордом, проникнет вместе с друзьями в скрытые доселе места Хогвартса, а также узнает, почему читать чужие дневники может быть опасно.",
-      "description_source": "Фантлаб",
-      "description_language": "ru",
-      "edition_source_url": null,
-      "translation_url": null,
-      "translation_kind": null,
-      "edition_source": "Hardcover",
-      "russian_isbns": [
-        "9785389077812",
-        "5389077814"
-      ],
-      "rank": 20
-    },
-    {
-      "id": 175280,
-      "url": "https://hardcover.app/books/piranesi",
-      "original_title": "Piranesi",
-      "authors": [
-        "Susanna Clarke"
-      ],
-      "published": "2019-04-08",
-      "rating": 4.226506364922207,
-      "rating_count": 3535,
-      "isbns": [
-        "9781635575637",
-        "163557563X",
-        "9781635575644",
-        "1635575648"
-      ],
-      "cover_url": "https://assets.hardcover.app/edition/31197105/56e420088c861444535309db72c4249ec4017c32.jpeg",
-      "title": "Пиранези",
-      "edition_status": "russian_found",
-      "russian_edition_id": 31197105,
-      "russian_cover": true,
-      "description": "Этот Дом безграничен. Он полон Залов, Вестибюлей и Статуй. Он простирается в бесконечность, и кроме него в Мире нет ничего, ибо Дом - и есть Мир. \r\nВ Доме обитают пятнадцать человек: рассказчик, который помнит о себе только то, что его зовут не Пиранези; Другой, взыскующий Тайного Знания; и Кости Тринадцати Людей, которые жили и умерли здесь неизвестно когда... Но, может быть, когда-нибудь сюда придет и Шестнадцатый?",
-      "description_source": "Фантлаб",
-      "description_language": "ru",
-      "edition_source_url": null,
-      "translation_url": null,
-      "translation_kind": null,
-      "edition_source": "Hardcover",
-      "russian_isbns": [
-        "9785389179738",
-        "5389179730"
-      ],
-      "rank": 21
-    },
-    {
-      "id": 376219,
-      "url": "https://hardcover.app/books/harry-potter-and-the-prisoner-of-azkaban",
-      "original_title": "Harry Potter and the Prisoner of Azkaban",
-      "authors": [
-        "J.K. Rowling"
-      ],
-      "published": "1999-07-08",
-      "rating": 4.408467115484205,
-      "rating_count": 7724,
-      "isbns": [
-        "9780439655484",
-        "043965548X"
-      ],
-      "cover_url": "https://assets.hardcover.app/edition/14778609/8ce5f0d38fd53554b2e693de33785e4017107ac2.jpeg",
-      "title": "Гарри Поттер и узник Азкабана",
-      "edition_status": "russian_found",
-      "russian_edition_id": 22791881,
-      "russian_cover": true,
-      "description": "Гарри взрослеет, и вместе с тем жить в Хогвартсе всё страшнее. Из тюрьмы для волшебников Азкабан сбежал опасный преступник - Сириус Блэк. Мир наполнился слухами, что он ищет и хочет убить одного тринадцатилетнего парня, совсем обычного на первый взгляд. Его имя Гарри Поттер.",
-      "description_source": "Фантлаб",
-      "description_language": "ru",
-      "edition_source_url": null,
-      "translation_url": null,
-      "translation_kind": null,
-      "edition_source": "Hardcover",
-      "russian_isbns": [
-        "9785389077881",
-        "5389077881"
-      ],
-      "rank": 22
+      "feedback": {
+        "fantlab_work_id": 4325,
+        "work_authors": [
+          "Фрэнк Герберт",
+          "Frank Herbert",
+          "Ф.Херберт",
+          "Фрэнк Херберт",
+          "Франк Хърбърт",
+          "Френк Герберт"
+        ],
+        "genres": "Фантастика · Планетарная фантастика · «Мягкая» (гуманитарная) научная фантастика",
+        "description": "Первой сюжетной линией повествования, открывающейся читателю, является вражда двух могущественных Великих Домов: Атрейдес и Харконнен. Может создасться впечатление, что это - очередная история борьбы добра и зла, чести и коварства, благородства и корыстных интересов. Однако это впечатление - лишь первая ловушка, в которую попадает читатель.\r\nДалее вы узнаете, что главный герой - Пауль Атрейдес, наследник одного из враждующих Домов, является также важным звеном в таинственной генетической программе ордена Бене Гессерит и обладает необычными способностями. Но способностям этим лишь предстоит раскрыться.\r\nПо приказу Императора (вступившего в сговор с Харконненами и нарушившего тем самым Великую Конвенцию), Атрейдесы переселяются на Арракис - пустынную планету ужасных бурь и гигантских песчаных червей, населенную жестокими фанатиками - фрименами, называемую также Дюной. Эта планета должна стать их золотой гробницей. Почему золотой? Да потому что эта планета - единственный во всей Вселенной источник Пряности, важнейшей субстанции в Империи. Пряность, обладавшая гериатрическими свойствами, продлевала жизнь; Пряность использовалась орденом Бене Гессерит для развития особых способностей (например, правдовидения). Но, что самое главное, Пряность, которую невозможно синтезировать, а можно лишь собрать на Дюне, использовалась Космической Гильдией для осуществления межпланетных перевозок. Особым образом подготовленные Гильдией специалисты - навигаторы употребляли огромные количества Пряности и это открывало их внутреннему взору пространство и время, что позволяло им предугадывать безопасную траекторию движения для космических кораблей, несущихся с чудовищной скоростью сквозь мировое пространство. Исчезнет Пряность и любые межпланетные коммуникации во Вселенной прекратятся навсегда, что приведет к распаду Империи. А миллиарды людей, употреблявших этот наркотик (Пряность вызывает непреодолимое привыкание!) умрут. Вот почему владение Арракисом сулит золотые горы. И Харконнены, которым принадлежала ранее планета, накопили немалые запасы. Теперь они используют все свое богатство для того, чтобы уничтожить своих врагов - Атрейдесов и вернуть себе Дюну.\r\nПолучится ли это у них? Ответ можно узнать лишь из книги.",
+        "first_publication_year": "1965",
+        "ratings": [
+          {
+            "label": "4,31 ФантЛаб",
+            "vote_count": 9803,
+            "stars": 431,
+            "source_url": ""
+          },
+          {
+            "label": "4,4 LiveLib",
+            "vote_count": 14829,
+            "stars": 440,
+            "source_url": "/work/1001250306-dyuna-frenk-gerbert"
+          },
+          {
+            "label": "4,29 Goodreads",
+            "vote_count": 1736350,
+            "stars": 429,
+            "source_url": "/book/show/44767458-dune",
+            "source_work_id": 3634639,
+            "source_book_id": 44767458,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Ny",
+            "text": "Знакомство с этим знаменитым романом, о котором я столько слышал с детства, стало сплошным разочарованием. «Дюна» представляет из себя нечто среднее между…",
+            "spoiler": true,
+            "safe_text": "Знакомство с этим знаменитым романом, о котором я столько слышал с детства, стало сплошным разочарованием. «Дюна» представляет из себя нечто среднее между…",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Ron Giron",
+            "text": "Сколько хвалебных речей. И о чем? О баррочной космоопере с простеньким сюжетом. Дюна- наверное самый переооцененый роман в фантастике. Показан мир, скативший…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Я нажал на кнопку слива воды в унитазе. - Боже, сколько воды, - промелькнуло где-то. – Можно стольким налить по кружке! Хватит…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Простите меня, о уважаемые поклонники сей монументальной книги, но не могу разделить ваш восторг. Возможно, вам будет неприятно (но имхо никуда не…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "In my head, the purpose of this review is very clear. It is to convince YOU to read this book. Yes, you!…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Omg! I found a Folio Society Edition a bit cheaper and brand new! You can see all of the art online but…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:4325",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1001250306",
+            "path": "/work/1001250306-dyuna-frenk-gerbert",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:3634639",
+            "path": "/book/show/44767458-dune",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 17
     },
     {
       "id": 175780,
@@ -706,8 +2070,8 @@
         "Suzanne Collins"
       ],
       "published": "2009-09-01",
-      "rating": 4.088466132059375,
-      "rating_count": 5861,
+      "rating": 4.090886245602278,
+      "rating_count": 5969,
       "isbns": [
         "9780439023498",
         "0439023491",
@@ -725,11 +2089,919 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785170671281",
         "5170671288"
       ],
+      "feedback": {
+        "fantlab_work_id": 214576,
+        "work_authors": [
+          "Сьюзен Коллинз",
+          "Suzanne Collins",
+          "Сюзанна Коллінз"
+        ],
+        "genres": "Фантастика · Антиутопия",
+        "description": "Своей победой на 74-х Голодных играх Китнисс и Пит не только заслужили себе жизнь, но и, как считает правящая верхушка в Капитолии, бросили вызов всей системе правления Панема. И теперь главная героиня из простого подростка, против собственной воли, превращается в живой символ неповиновения правящему режиму. Повсюду, почти во всех дистриктах, зреют мятежи и недовольства. А тут ещё поползли слухи, что Дистрикт-13 не был полностью уничтожен 75 лет назад, а сумел частично сохраниться и выйти из повиновения Капитолию.\r\n\r\n Во избежании бунта, администрация Панема, во главе с президентом, решает убрать Китнисс, но убрать необходимо законным способом. И они такой способ находят...",
+        "first_publication_year": "2009",
+        "edition_year": "2010",
+        "russian_edition": {
+          "id": 49306,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition49306",
+          "isbns": [
+            "9785170671281"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,78 ФантЛаб",
+            "vote_count": 1741,
+            "stars": 378,
+            "source_url": ""
+          },
+          {
+            "label": "4,4 LiveLib",
+            "vote_count": 27429,
+            "stars": 440,
+            "source_url": "/work/1001499758-i-vspyhnet-plamya-syuzen-kollinz"
+          },
+          {
+            "label": "4,37 Goodreads",
+            "vote_count": 4411879,
+            "stars": 437,
+            "source_url": "/book/show/6148028-catching-fire",
+            "source_work_id": 6171458,
+            "source_book_id": 6148028,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "evegraph",
+            "text": "Безыдейное продолжение в общем-то неплохой подростковой книги. Если первая часть была достаточно уникальной, и почти не походила на Майеровскую сагу про вампиров,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "kira raiven",
+            "text": "Первую часть прочитала примерно год назад. Увидев недавно рекламные постеры нового фильма, решила, что надо скорее читать продолжение, и оказалось, что их…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "У трилогии (ну, двулогии пока для меня, ладно) Сьюзен Коллинз много плюсов, но много и минусов, из-за чего однозначную оценку поставить крайне…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Раз взялся за гуж, не говори, что не дюж. Голодные игры, так голодные игры. Мне, человеку, голодавшему 15 суток, ничего не стоит…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I went to see Inglourious Basterds a couple of times this past month, and there is that scene where Eli Roth and…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:214576",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1001499758",
+            "path": "/work/1001499758-i-vspyhnet-plamya-syuzen-kollinz",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:6171458",
+            "path": "/book/show/6148028-catching-fire",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 18
+    },
+    {
+      "id": 378044,
+      "url": "https://hardcover.app/books/golden-son",
+      "original_title": "Golden Son",
+      "authors": [
+        "Pierce Brown"
+      ],
+      "published": "2015-01-01",
+      "rating": 4.457456013844823,
+      "rating_count": 3467,
+      "isbns": [
+        "9781399725569",
+        "1399725564",
+        "9780345539823",
+        "0345539826"
+      ],
+      "cover_url": "https://assets.hardcover.app/edition/31732158/f4eed1d1a9ed1c1f809b7c56aea2f18d74184000.jpeg",
+      "title": "Золотой Сын",
+      "edition_status": "russian_found",
+      "russian_edition_id": 31732158,
+      "russian_cover": true,
+      "description": "Подобно горным гномам из легенд, в недрах веками трудится народ, называющий себя кастой алых. Ценой невероятных лишений он добывает гелий-3, надеясь накопить его достаточно, чтобы однажды покинуть марсианские норы, окружить планету оболочкой из воздуха и воды, создать на поверхности условия для человеческого существования. И вдруг выясняется, что Марс уже терраформирован; это сделала каста золотых, причем себя золотые считают господами, алым же отвели роль рабов. Чтобы вызволить угнетенный народ и добиться справедливости, организация Сынов Ареса отправляет наверх молодого шахтера Дэрроу, модифицировав его до такой степени, что по внешним признакам он неотличим от своих элитарных сверстников. Удача сопутствует заговорщикам, еще немного, и можно будет нанести правящей верхушке смертельный удар… Но в шаге от победы Дэрроу совершает роковую ошибку.",
+      "description_source": "Фантлаб",
+      "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [
+        "9785389084605",
+        "5389084608"
+      ],
+      "feedback": {
+        "fantlab_work_id": 522261,
+        "work_authors": [
+          "Пирс Браун",
+          "Pierce Brown",
+          "Pirs Broun",
+          "Пиърс Браун",
+          "Pīrss Brauns",
+          "Πιρς Μπράουν"
+        ],
+        "genres": "Фантастика · «Мягкая» (гуманитарная) научная фантастика · Антиутопия",
+        "description": "Подобно горным гномам из легенд, в недрах веками трудится народ, называющий себя кастой алых. Ценой невероятных лишений он добывает гелий-3, надеясь накопить его достаточно, чтобы однажды покинуть марсианские норы, окружить планету оболочкой из воздуха и воды, создать на поверхности условия для человеческого существования. И вдруг выясняется, что Марс уже терраформирован; это сделала каста золотых, причем себя золотые считают господами, алым же отвели роль рабов. Чтобы вызволить угнетенный народ и добиться справедливости, организация Сынов Ареса отправляет наверх молодого шахтера Дэрроу, модифицировав его до такой степени, что по внешним признакам он неотличим от своих элитарных сверстников. Удача сопутствует заговорщикам, еще немного, и можно будет нанести правящей верхушке смертельный удар… Но в шаге от победы Дэрроу совершает роковую ошибку.",
+        "first_publication_year": "2015",
+        "edition_year": "2016",
+        "russian_edition": {
+          "id": 138695,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition138695",
+          "isbns": [
+            "9785389084605"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,92 ФантЛаб",
+            "vote_count": 244,
+            "stars": 392,
+            "source_url": ""
+          },
+          {
+            "label": "4,38 LiveLib",
+            "vote_count": 1052,
+            "stars": 438,
+            "source_url": "/work/1002021163-zolotoj-syn-pirs-braun"
+          },
+          {
+            "label": "4,51 Goodreads",
+            "vote_count": 654919,
+            "stars": 451,
+            "source_url": "/book/show/29554957",
+            "source_work_id": 26984955,
+            "source_book_id": 29554957,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "primorec",
+            "text": "Начало революции, которая должная смести \"цветную\" систему, столетиями от рождения до смерти контролировавшую самый малый шаг каждого члена общества - от алого…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Laughing Jack",
+            "text": "После прочтения этой книги у меня появился вопрос: а нужно ли упрощать книги для подростков? Не такие уж они и глупые, могут…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Пирс Браун - это беспощадный ураган лезвий, который ускоряется с каждым новым поворотом сюжета и становится воистину чудовищным соперником. Соперником, так как…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Как же я люблю когда серии не скатываются после первой книги. Пирс Браун продолжает держать и сюжет и персонажей на высоком уровне.…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Take all these 5/5 stars ratings from me, Pierce Brown. Take it! You completely deserve it. Unbelievable… It wasn’t an exaggeration when…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "“I will die. You will die. We will all die and the universe will carry on without care. All that we have…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:522261",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1002021163",
+            "path": "/work/1002021163-zolotoj-syn-pirs-braun",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:26984955",
+            "path": "/book/show/29554957",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 19
+    },
+    {
+      "id": 376219,
+      "url": "https://hardcover.app/books/harry-potter-and-the-prisoner-of-azkaban",
+      "original_title": "Harry Potter and the Prisoner of Azkaban",
+      "authors": [
+        "J.K. Rowling"
+      ],
+      "published": "1999-07-08",
+      "rating": 4.408628149656401,
+      "rating_count": 7858,
+      "isbns": [
+        "9780439655484",
+        "043965548X"
+      ],
+      "cover_url": "https://assets.hardcover.app/edition/14778609/8ce5f0d38fd53554b2e693de33785e4017107ac2.jpeg",
+      "title": "Гарри Поттер и узник Азкабана",
+      "edition_status": "russian_found",
+      "russian_edition_id": 22791881,
+      "russian_cover": true,
+      "description": "Гарри взрослеет, и вместе с тем жить в Хогвартсе всё страшнее. Из тюрьмы для волшебников Азкабан сбежал опасный преступник - Сириус Блэк. Мир наполнился слухами, что он ищет и хочет убить одного тринадцатилетнего парня, совсем обычного на первый взгляд. Его имя Гарри Поттер.",
+      "description_source": "Фантлаб",
+      "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [
+        "9785389077881",
+        "5389077881"
+      ],
+      "feedback": {
+        "fantlab_work_id": 3653,
+        "work_authors": [
+          "Дж. К. Роулинг",
+          "J. K. Rowling",
+          "Дж. К. Ролинг",
+          "J.K. Rowling",
+          "Дж.К. Роулинг",
+          "جے کے رولنگ",
+          "ج.ك. رولينج",
+          "Дж. К. Ролінґ",
+          "Дж. К. Роўлінг"
+        ],
+        "genres": "Фэнтези · Героическое фэнтези",
+        "description": "Гарри взрослеет, и вместе с тем жить в Хогвартсе всё страшнее. Из тюрьмы для волшебников Азкабан сбежал опасный преступник - Сириус Блэк. Мир наполнился слухами, что он ищет и хочет убить одного тринадцатилетнего парня, совсем обычного на первый взгляд. Его имя Гарри Поттер.",
+        "first_publication_year": "1999",
+        "edition_year": "2014",
+        "russian_edition": {
+          "id": 127421,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition127421",
+          "isbns": [
+            "9785389077881"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,33 ФантЛаб",
+            "vote_count": 9145,
+            "stars": 433,
+            "source_url": ""
+          },
+          {
+            "label": "4,78 LiveLib",
+            "vote_count": 90166,
+            "stars": 478,
+            "source_url": "/work/1000324559-garri-potter-i-uznik-azkabana-dzh-k-rouling"
+          },
+          {
+            "label": "4,58 Goodreads",
+            "vote_count": 5110475,
+            "stars": 458,
+            "source_url": "/book/show/5.Harry_Potter_and_the_Prisoner_of_Azkaban",
+            "source_work_id": 2402163,
+            "source_book_id": 5,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "kkk72",
+            "text": "В третьей части цикла взросление Гарри и его товарищей продолжается. Волшебный мир становится все более масштабный и серьезным и неожиданно выясняется, что…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "voroncovamaria",
+            "text": "Очень серьезная проблема нашей жизни, о которой в эпопее говорится постоянно, это важность нашего выбора. У человека могут быть способности к какой-нибудь…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Сконцентрировавшись на самом счастливом воспоминании по Гарри Поттеру, попытался изобразить это волшебство сам. Вспомнилась абсолютная чепуха, из конца неволшебной палочки вырвалось лишь…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "[Запись из дневника. Минск. Конец Июля 1993 года] Всё время, как вернулась моя вторая половина, меня мучили головные боли. Мир вокруг казался…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I last read this book when I was 14 years old, given that I'm almost 32 now, I have a whole new…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:3653",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1000324559",
+            "path": "/work/1000324559-garri-potter-i-uznik-azkabana-dzh-k-rouling",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:2402163",
+            "path": "/book/show/5.Harry_Potter_and_the_Prisoner_of_Azkaban",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 20
+    },
+    {
+      "id": 175280,
+      "url": "https://hardcover.app/books/piranesi",
+      "original_title": "Piranesi",
+      "authors": [
+        "Susanna Clarke"
+      ],
+      "published": "2019-04-08",
+      "rating": 4.226094182825485,
+      "rating_count": 3610,
+      "isbns": [
+        "9781635575637",
+        "163557563X",
+        "9781635575644",
+        "1635575648"
+      ],
+      "cover_url": "https://assets.hardcover.app/edition/31197105/56e420088c861444535309db72c4249ec4017c32.jpeg",
+      "title": "Пиранези",
+      "edition_status": "russian_found",
+      "russian_edition_id": 31197105,
+      "russian_cover": true,
+      "description": "Этот Дом безграничен. Он полон Залов, Вестибюлей и Статуй. Он простирается в бесконечность, и кроме него в Мире нет ничего, ибо Дом - и есть Мир. \r\nВ Доме обитают пятнадцать человек: рассказчик, который помнит о себе только то, что его зовут не Пиранези; Другой, взыскующий Тайного Знания; и Кости Тринадцати Людей, которые жили и умерли здесь неизвестно когда... Но, может быть, когда-нибудь сюда придет и Шестнадцатый?",
+      "description_source": "Фантлаб",
+      "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [
+        "9785389179738",
+        "5389179730"
+      ],
+      "feedback": {
+        "fantlab_work_id": 1207613,
+        "work_authors": [
+          "Сюзанна Кларк",
+          "Susanna Clarke"
+        ],
+        "genres": "Магический реализм · Современный",
+        "description": "Этот Дом безграничен. Он полон Залов, Вестибюлей и Статуй. Он простирается в бесконечность, и кроме него в Мире нет ничего, ибо Дом - и есть Мир. \r\nВ Доме обитают пятнадцать человек: рассказчик, который помнит о себе только то, что его зовут не Пиранези; Другой, взыскующий Тайного Знания; и Кости Тринадцати Людей, которые жили и умерли здесь неизвестно когда... Но, может быть, когда-нибудь сюда придет и Шестнадцатый?",
+        "first_publication_year": "2020",
+        "edition_year": "2020",
+        "russian_edition": {
+          "id": 297272,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition297272",
+          "isbns": [
+            "9785389179738"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,89 ФантЛаб",
+            "vote_count": 594,
+            "stars": 389,
+            "source_url": ""
+          },
+          {
+            "label": "4,19 LiveLib",
+            "vote_count": 6109,
+            "stars": 419,
+            "source_url": "/work/1005447388-piranezi-syuzanna-klark"
+          },
+          {
+            "label": "4,19 Goodreads",
+            "vote_count": 620655,
+            "stars": 419,
+            "source_url": "/book/show/50202953-piranesi",
+            "source_work_id": 73586702,
+            "source_book_id": 50202953,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Petro Gulak",
+            "text": "Сразу скажу: это совершенно не «Стрендж и Норрелл», при всем количестве параллелей, которые нетрудно провести, ведь Кларк начала писать этот роман (большую…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "glaymore",
+            "text": "Хотел много умного написать про \"Пиранези\": и про заимствования из Борхеса, и про схожесть Дома с пиковским \"Горменгастом\", и про необычную космологию,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Людей всегда привлекала вероятность существования иных миров. Этот интерес существовал на протяжении всей истории человечества. Ничуть не меньше он и в нашу…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "☞ Чтобы понять эту книгу и восхитится ей, наверное, нужно обладать способностью очень хорошо визуализировать то, что читаешь. У меня не вышло…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "** UPDATE: WOAH WHAT!? This is not only getting a film adaptation but it is going to be STOP MOTION I AM…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "“The Beauty of the House is immeasurable; its Kindness infinite.” First of all, for those who - like me - read the…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1207613",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1005447388",
+            "path": "/work/1005447388-piranezi-syuzanna-klark",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:73586702",
+            "path": "/book/show/50202953-piranesi",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 21
+    },
+    {
+      "id": 429306,
+      "url": "https://hardcover.app/books/harry-potter-and-the-chamber-of-secrets",
+      "original_title": "Harry Potter and the Chamber of Secrets",
+      "authors": [
+        "J.K. Rowling"
+      ],
+      "published": "1998-07-02",
+      "rating": 4.184210526315789,
+      "rating_count": 7942,
+      "isbns": [
+        "9780439064866",
+        "0439064864",
+        "9781781100226",
+        "1781100225"
+      ],
+      "cover_url": "https://assets.hardcover.app/external_data/23351478/e02e057ecd35cf65a8ce243d6af27c523600543d.jpeg",
+      "title": "Гарри Поттер и Тайная комната",
+      "edition_status": "russian_found",
+      "russian_edition_id": 31521173,
+      "russian_cover": true,
+      "description": "На втором году обучения в школе волшебников Гарри Поттер откроет в себе связь с Тёмным Лордом, проникнет вместе с друзьями в скрытые доселе места Хогвартса, а также узнает, почему читать чужие дневники может быть опасно.",
+      "description_source": "Фантлаб",
+      "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [
+        "9785389077812",
+        "5389077814"
+      ],
+      "feedback": {
+        "fantlab_work_id": 3652,
+        "work_authors": [
+          "Дж. К. Роулинг",
+          "J. K. Rowling",
+          "Дж. К. Ролинг",
+          "Дж.К. Роулинг",
+          "J.K. Rowling",
+          "ج.ك. رولينج",
+          "Дж. К. Ролінґ",
+          "J.K.Rowling",
+          "Джоан Ролінґ",
+          "Дж. К. Роўлінг"
+        ],
+        "genres": "Фэнтези · Героическое фэнтези",
+        "description": "На втором году обучения в школе волшебников Гарри Поттер откроет в себе связь с Тёмным Лордом, проникнет вместе с друзьями в скрытые доселе места Хогвартса, а также узнает, почему читать чужие дневники может быть опасно.",
+        "first_publication_year": "1998",
+        "edition_year": "2014",
+        "russian_edition": {
+          "id": 122476,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition122476",
+          "isbns": [
+            "9785389077812"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,25 ФантЛаб",
+            "vote_count": 9083,
+            "stars": 425,
+            "source_url": ""
+          },
+          {
+            "label": "4,43 Goodreads",
+            "vote_count": 4726456,
+            "stars": 443,
+            "source_url": "/book/show/1410691._",
+            "source_work_id": 6231171,
+            "source_book_id": 1410691,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "kkk72",
+            "text": "Во втором томе начало проявляться удивительное и очень редкое умение Джоан Роулинг - писать каждую следующую книгу чуть сложнее и чуть серьезней,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Karnosaur123",
+            "text": "Вторая книга - ощутимый шаг вперед. Во-первых, увереннее стал стиль, чувствуется, что писательница набила руку. Во-вторых, книга стала намного ''взрослее'' - приоткрылась…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "“It is our choices, Harry, that show what we truly are, far more than our abilities.” CHILLS. (REREAD) Okay DUH 5/5 stars.…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:3652",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:6231171",
+            "path": "/book/show/1410691._",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 22
+    },
+    {
+      "id": 369692,
+      "url": "https://hardcover.app/books/mistborn",
+      "original_title": "Mistborn: The Final Empire",
+      "authors": [
+        "Brandon Sanderson"
+      ],
+      "published": "2006-07-17",
+      "rating": 4.457908582703058,
+      "rating_count": 6082,
+      "isbns": [
+        "9780765311788",
+        "076531178X"
+      ],
+      "cover_url": "https://assets.hardcover.app/edition/31342063/72539182be337136d0c25c56e34c968d5daea1b1.jpeg",
+      "title": "Пепел и сталь",
+      "edition_status": "russian_found",
+      "russian_edition_id": 31521152,
+      "russian_cover": true,
+      "description": "Когда-то давным-давно были другие времена, солнце не выглядело красным, небо не заволакивали дым и пепел, растениям не приходилось бороться за жизнь, а скаа не были рабами. Но те дни почти забылись и даже легенды о них становились всё более неопределенными и смутными.\r\nВот уже тысячу лет властитель, почитаемый, как живой бог, железной рукой направляет Последнюю империю, которую он сколотил, уничтожив все прочие государства и поработив их народы. Все попытки свергнуть кажущегося бессмертным тирана оборачивались провалами, но теперь за дело берутся не революционеры-идеалисты, а профессиональные аферисты во главе с прославленным мошенником Кельсером из севера, с краёв, где рука Вседержителя ощущается слабее, а примкнувшая к ним юная воровка Вин или леди Валетт, которая войдя в роль даже не зная, кем из них ей хочется быть, и не подозревает о своём невероятном магическом потенциале…",
+      "description_source": "Фантлаб",
+      "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [
+        "9785699461103",
+        "5699461108"
+      ],
+      "feedback": {
+        "fantlab_work_id": 46392,
+        "work_authors": [
+          "Брендон Сандерсон",
+          "Brandon Sanderson"
+        ],
+        "genres": "Фэнтези · Героическое фэнтези · Эпическое фэнтези",
+        "description": "Когда-то давным-давно были другие времена, солнце не выглядело красным, небо не заволакивали дым и пепел, растениям не приходилось бороться за жизнь, а скаа не были рабами. Но те дни почти забылись и даже легенды о них становились всё более неопределенными и смутными.\r\nВот уже тысячу лет властитель, почитаемый, как живой бог, железной рукой направляет Последнюю империю, которую он сколотил, уничтожив все прочие государства и поработив их народы. Все попытки свергнуть кажущегося бессмертным тирана оборачивались провалами, но теперь за дело берутся не революционеры-идеалисты, а профессиональные аферисты во главе с прославленным мошенником Кельсером из севера, с краёв, где рука Вседержителя ощущается слабее, а примкнувшая к ним юная воровка Вин или леди Валетт, которая войдя в роль даже не зная, кем из них ей хочется быть, и не подозревает о своём невероятном магическом потенциале…",
+        "first_publication_year": "2006",
+        "edition_year": "2010",
+        "russian_edition": {
+          "id": 52988,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition52988",
+          "isbns": [
+            "9785699461103"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,15 ФантЛаб",
+            "vote_count": 3635,
+            "stars": 415,
+            "source_url": ""
+          },
+          {
+            "label": "4,55 LiveLib",
+            "vote_count": 6654,
+            "stars": 455,
+            "source_url": "/work/1001225636-pepel-i-stal-brendon-sanderson"
+          },
+          {
+            "label": "4,48 Goodreads",
+            "vote_count": 1110666,
+            "stars": 448,
+            "source_url": "/book/show/68428.Mistborn",
+            "source_work_id": 66322,
+            "source_book_id": 68428,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Prokhor",
+            "text": "Откровенно говоря, книга не понравилась совсем. Картонный непроработанный мир, политическая система абсолютно бредовая: в провинции чисто южноамериканское рабовладение, в городе однозначно раннекапиталистическое…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Aleks_MacLeod",
+            "text": "С фантазией у Сандерсона все отлично, она, похоже, не имеет пределов и способна приобретать самые причудливые формы. Вот только не всегда автор…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "11 друзей Оушена от мира фэнтези? Почему бы и нет!) Первый том я начинал читать дважды и дважды откладывал, так как что-то…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "В последнее время на русском языке появилось достаточно много качественного переводного фэнтези. Издатели радуют нас произведениями многих молодых авторов, чьи дебюты по…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I have a Booktube channel now! Subscribe here: https://www.youtube.com/petrikleo Here it is, the beginning of the trilogy that sparked my love for…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I can't remember being this violently conflicted about a book in quite some time. There are some areas where it's so incredibly…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:46392",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1001225636",
+            "path": "/work/1001225636-pepel-i-stal-brendon-sanderson",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:66322",
+            "path": "/book/show/68428.Mistborn",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 23
     },
     {
@@ -740,8 +3012,8 @@
         "Pierce Brown"
       ],
       "published": "2016-09-27",
-      "rating": 4.445182158665305,
-      "rating_count": 2937,
+      "rating": 4.445518160613129,
+      "rating_count": 3001,
       "isbns": [
         "9780345539847",
         "0345539842",
@@ -759,43 +3031,403 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785389114418",
         "5389114418"
       ],
+      "feedback": {
+        "fantlab_work_id": 522262,
+        "work_authors": [
+          "Пирс Браун",
+          "Pierce Brown"
+        ],
+        "genres": "Фантастика · Космоопера · «Мягкая» (гуманитарная) научная фантастика · Планетарная фантастика",
+        "description": "Родившийся смиренным Красным (Red) в шахтах Марса, Дэрроу теряет свою любимую жену из-за вероломного лорда Золотых (the Golds). Дэрроу клянётся, что будет сражаться за лучшее будущее, в которое верила его жена. Он присоединяется к секретной революционной группировке, где его «переделывают» в Золотого с тем, чтобы он мог проникнуть в общество Золотых и расшатать его изнутри. Сейчас, после многих лет среди Золотых, Дэрроу готов объявить о всеобщей революции, призвать сбросить цепи гнёта.\r\nНичто в его мире не достигается легко, последняя битва будет самой трудной.",
+        "first_publication_year": "2016",
+        "edition_year": "2017",
+        "russian_edition": {
+          "id": 190246,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition190246",
+          "isbns": [
+            "9785389114418"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "3,83 ФантЛаб",
+            "vote_count": 198,
+            "stars": 383,
+            "source_url": ""
+          },
+          {
+            "label": "4,47 LiveLib",
+            "vote_count": 814,
+            "stars": 447,
+            "source_url": "/work/1002127526-utrennyaya-zvezda-pirs-braun"
+          },
+          {
+            "label": "4,55 Goodreads",
+            "vote_count": 532053,
+            "stars": 455,
+            "source_url": "/book/show/18966806-morning-star",
+            "source_work_id": 26984941,
+            "source_book_id": 18966806,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "primorec",
+            "text": "Итак, тайна личности Дэрроу больше не тайна ни для кого в этой грешной Вселенной. И судьба его висит на волоске: предательство близкого…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Laughing Jack",
+            "text": "Читала все три книги подряд, и к третьей уже невозможно терпеть постоянные эмоциональные качели. Автор занят исключительно сюжетом, а именно перетасовкой героев,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Трилогия Пирса Брауна - это алый вихрь войны, который поглощает на своём пути всех и каждого. Это бесконечная борьба, которая наполнена предательством,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "FairyLoot Edition!! And then them put together to show the scythe! BREAK THE CHAINS! OMNIS VIR LUPUS! God!!!!!!!!! This book was so…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "6⭐️ “If you’re watching, Eo, it’s time to close your eyes. The Reaper has come. And he’s brought hell with him.” God…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:522262",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1002127526",
+            "path": "/work/1002127526-utrennyaya-zvezda-pirs-braun",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:26984941",
+            "path": "/book/show/18966806-morning-star",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 24
     },
     {
       "id": 455735,
       "url": "https://hardcover.app/books/there-is-no-antimemetics-division",
-      "title": "Нет никакого Отдела Антимеметики",
       "original_title": "There Is No Antimemetics Division",
       "authors": [
         "qntm"
       ],
       "published": "2020-01-01",
-      "rating": 4.022329246935201,
-      "rating_count": 1142,
+      "rating": 4.019329896907217,
+      "rating_count": 1164,
       "isbns": [
         "9780593983751",
         "0593983750",
         "9780593983768",
         "0593983769"
       ],
-      "russian_edition_id": null,
-      "russian_isbns": [],
       "cover_url": "https://assets.hardcover.app/external_data/193765/b3af02e08dc537afe1627e9cc6a20131874e056d.jpeg",
-      "russian_cover": false,
+      "title": "Нет никакого Отдела Антимеметики",
       "edition_status": "russian_found",
-      "edition_source_url": null,
-      "translation_kind": null,
-      "translation_url": null,
-      "edition_source": "Фантлаб",
-      "description_source": "Фантлаб",
+      "russian_edition_id": null,
+      "russian_cover": null,
       "description": "Тема - противоборство вторжению, ради чего и был создан специальный Фонд. Изучая аномалии, происходящие на планете , сотрудники Фонда натолкнулись на информационный негуманоидный Разум, питающийся информацией, носителем которой являлся каждый человек, при этом уничтожая личность, превращая человека в овощ.",
+      "description_source": "Фантлаб",
       "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Фантлаб",
+      "russian_isbns": [],
+      "feedback": {
+        "fantlab_work_id": 1807577,
+        "work_authors": [
+          "qntm"
+        ],
+        "genres": "Фантастика · «Мягкая» (гуманитарная) научная фантастика · «Твёрдая» научная фантастика · Постапокалиптика · Роман-катастрофа · Хоррор/Ужасы · Лавкрафтианский хоррор",
+        "description": "Тема - противоборство вторжению, ради чего и был создан специальный Фонд. Изучая аномалии, происходящие на планете , сотрудники Фонда натолкнулись на информационный негуманоидный Разум, питающийся информацией, носителем которой являлся каждый человек, при этом уничтожая личность, превращая человека в овощ.",
+        "first_publication_year": "2021",
+        "ratings": [
+          {
+            "label": "4,38 ФантЛаб",
+            "vote_count": 37,
+            "stars": 438,
+            "source_url": ""
+          },
+          {
+            "label": "4,34 LiveLib",
+            "vote_count": 38,
+            "stars": 434,
+            "source_url": "/book/1016294197-there-is-no-antimemetics-division-qntm"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "shatterling",
+            "text": "Книга сейчас вирусится в сегменте англоязычного сай-фай буктьюба, причем часто с подводкой \"самое жуткое и\\или мозголомное, что доводилось читать за последние n-лет\".…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "vam-1970",
+            "text": "Номинант Премии Артура Ч. Кларка 2026 года. Довольно таки необычный сюжет, собранный из рассказов , написанных на протяжении 5-6 лет. Но стройная…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Видела отзывы, что, мол, пока читаешь первую половину книги, то уже мысленно записываешь её в топ года, а за вторую половину этот…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Сам по себе отдел антимеметики в рамках SCP-фонда, на мой взгляд, имел относительно незначительный успех. Объекты, которые невозможно описать или даже понять,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:1807577",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "book:1016294197",
+            "path": "/book/1016294197-there-is-no-antimemetics-division-qntm",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 25
+    },
+    {
+      "id": 463683,
+      "url": "https://hardcover.app/books/mockingjay",
+      "original_title": "Mockingjay",
+      "authors": [
+        "Suzanne Collins"
+      ],
+      "published": "2010-08-24",
+      "rating": 3.827930174563591,
+      "rating_count": 5614,
+      "isbns": [
+        "9780439023511",
+        "0439023513",
+        "9780545317801",
+        "0545317800"
+      ],
+      "cover_url": "https://assets.hardcover.app/edition/31900224/14ee8badde55ebfa94c420485a9737899553a9ff.jpeg",
+      "title": "Сойка-пересмешница",
+      "edition_status": "russian_found",
+      "russian_edition_id": 31900224,
+      "russian_cover": true,
+      "description": "Неожиданно закончились Триумфальные Голодные игры для главной героини, как, впрочем, и для всего Панема. Китнисс оказалась похищенной повстанцами из Дистрикта-13, слухи о котором оказались правдивы. Вот только Питер, чью жизнь так берегла Китнисс в течении всей игры, стал заложником у правящей верхушки во главе с президентом Панема.\r\n    Один за другим дистрикты оказываются охваченными мятежом против Капитолия. И для сплочения повстанцев им необходим символ, знамя, роль, которого, могла бы сыграть Сойка-пересмешница, в лице Китнисс. И она идёт на этот трудный для неё шаг в обмен на некоторые условия...",
+      "description_source": "Фантлаб",
+      "description_language": "ru",
+      "edition_source_url": null,
+      "translation_url": null,
+      "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
+      "edition_source": "Hardcover",
+      "russian_isbns": [
+        "9785271371103",
+        "5271371107"
+      ],
+      "feedback": {
+        "fantlab_work_id": 214577,
+        "work_authors": [
+          "Сьюзен Коллинз",
+          "Suzanne Collins",
+          "Сюзанна Коллінз"
+        ],
+        "genres": "Фантастика · Антиутопия · Постапокалиптика",
+        "description": "Неожиданно закончились Триумфальные Голодные игры для главной героини, как, впрочем, и для всего Панема. Китнисс оказалась похищенной повстанцами из Дистрикта-13, слухи о котором оказались правдивы. Вот только Питер, чью жизнь так берегла Китнисс в течении всей игры, стал заложником у правящей верхушки во главе с президентом Панема.\r\n    Один за другим дистрикты оказываются охваченными мятежом против Капитолия. И для сплочения повстанцев им необходим символ, знамя, роль, которого, могла бы сыграть Сойка-пересмешница, в лице Китнисс. И она идёт на этот трудный для неё шаг в обмен на некоторые условия...",
+        "first_publication_year": "2010",
+        "edition_year": "2012",
+        "ratings": [
+          {
+            "label": "3,61 ФантЛаб",
+            "vote_count": 1607,
+            "stars": 361,
+            "source_url": ""
+          },
+          {
+            "label": "4,22 LiveLib",
+            "vote_count": 26288,
+            "stars": 422,
+            "source_url": "/work/1000947443-sojkaperesmeshnitsa-syuzen-kollinz"
+          },
+          {
+            "label": "4,13 Goodreads",
+            "vote_count": 3941655,
+            "stars": 413,
+            "source_url": "/book/show/7260188-mockingjay",
+            "source_work_id": 8812783,
+            "source_book_id": 7260188,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Федор Алеев",
+            "text": "Огорчен... После первых двух книг трилогии, которые очень полюбились, которые приблизили мне ее героев, ожидал гораздо большего. Пожалуй, устраивает меня только финал…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Vlada24",
+            "text": "В первых двух книгах меня устроило почти всё. И динамика и нестандартный сюжет, конечно же любовная история, где чувства обострены до предела…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Голодные игры 03 После \"Сойки-пересмешницы\" я в который раз дала себе двойной зарок: а) не читать книги в любительском переводе, б) бросать…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Не деееевочка. Ну мать твою мать. И это – конец? Никак не оправлюсь от прочитанного. Как камнем к земле придавили, даже дышится…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "SPOILERS AHEAD!! What. the. f***. Words can't begin to express my disappointment. I bought Mockingjay the first day it came out and…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:214577",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1000947443",
+            "path": "/work/1000947443-sojkaperesmeshnitsa-syuzen-kollinz",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:8812783",
+            "path": "/book/show/7260188-mockingjay",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
+      "rank": 26
     },
     {
       "id": 266084,
@@ -805,8 +3437,8 @@
         "Albert Camus"
       ],
       "published": "1942-05-19",
-      "rating": 3.9746797736073876,
-      "rating_count": 3357,
+      "rating": 3.972620790629575,
+      "rating_count": 3415,
       "isbns": [
         "9780679720201",
         "0679720200",
@@ -824,74 +3456,256 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785170071227",
         "5170071221"
       ],
-      "rank": 26
-    },
-    {
-      "id": 2189587,
-      "url": "https://hardcover.app/books/the-fires-of-december",
-      "title": "The Fires of December",
-      "original_title": "The Fires of December",
-      "authors": [
-        "Brandon Sanderson"
-      ],
-      "published": "2026-09-15",
-      "rating": 4.189655172413793,
-      "rating_count": 145,
-      "isbns": [
-        "9781938570728",
-        "1938570723"
-      ],
-      "russian_edition_id": null,
-      "russian_isbns": [],
-      "cover_url": "https://assets.hardcover.app/edition/32409522/5562a0b7-5a80-4b2e-b8a2-cc8f4780b904.png",
-      "russian_cover": false,
-      "edition_status": "no_russian_in_catalog",
-      "edition_source_url": null,
-      "translation_kind": null,
-      "translation_url": null,
-      "edition_source": null,
-      "description_source": null,
-      "description": "In the next Cosmere standalone novel, Hoid has an epic tale to share: In a forgotten land sustained by colorful rivers of demon blood, a young woman named December learns a devastating plague is on its way. But who will believe her? Against impossible odds, she sets sail up the River Violet to warn the king's court, determination—and wisdom beyond her years—burning in her eyes. Along the way she’ll navigate incredulous royal officials, twisted court intrigue, and a roguish count with only her wits and her new friends: a talkative priestess and a fledgling fashion designer.",
-      "description_language": null,
+      "feedback": {
+        "fantlab_work_id": 306026,
+        "work_authors": [
+          "Альбер Камю",
+          "Albert Camus",
+          "Альберт Камю"
+        ],
+        "genres": "Реализм",
+        "description": "Повесть Альбера Камю \"Посторонний\" не просто развивает принципы экзистенциальной \"подрывной прозы\", заложенные некогда еще Гессе в романе \"Степной волк\", но и доводит эти принципы до своеобразного логического предела. \"Антиницшеанство\" писателя, опосредованное и отстраненное, здесь, как ни странно, очень четко перекликается именно с ницшеанством, - и тем более оригинальным литературно-философским памятником культуры экзистенциализма была и остается повесть \"Посторонний\".",
+        "first_publication_year": "1942",
+        "ratings": [
+          {
+            "label": "4,08 ФантЛаб",
+            "vote_count": 744,
+            "stars": 408,
+            "source_url": ""
+          },
+          {
+            "label": "4,16 LiveLib",
+            "vote_count": 16198,
+            "stars": 416,
+            "source_url": "/work/1000877678-postoronnij-alber-kamyu"
+          },
+          {
+            "label": "4,03 Goodreads",
+            "vote_count": 1566494,
+            "stars": 403,
+            "source_url": "/book/show/49552.The_Stranger",
+            "source_work_id": 3324344,
+            "source_book_id": 49552,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "voroncovamaria",
+            "text": "Я не буду ставить оценку Камю, поскольку для меня это нескромно. Камю - мой 100%ный единомышленник, моё второе \"я\", поэтому не люблю…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "stenny",
+            "text": "Интересная статья в предисловии к изданию в серии \"Современная проза. Франция\".авторства Самария Поликовского, кажется Вроде как бы Мерсо - Индивидуалист, но индивидуум,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Будет такой же летний день или вечер, так же весело будут щебетать птицы, улыбаясь, будут проходить люди, от легкого дуновения ветерка все…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "Нашу жизнь определяет во многом наше отношение к смерти. С этим связана и вера в Бога. Довольно короткое и необычайно глубокое произведение…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "‘ It was like knocking four quick times on the door of unhappiness. ’ Even if we exist in a world devoid…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "I don’t know what to do with these stars anymore. I give stars to books and then I think, ‘god, you give…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:306026",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1000877678",
+            "path": "/work/1000877678-postoronnij-alber-kamyu",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:3324344",
+            "path": "/book/show/49552.The_Stranger",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 27
     },
     {
-      "id": 427971,
-      "url": "https://hardcover.app/books/all-systems-red",
-      "original_title": "All Systems Red",
+      "id": 427393,
+      "url": "https://hardcover.app/books/dune-messiah",
+      "original_title": "Dune Messiah",
       "authors": [
-        "Martha Wells"
+        "Frank Herbert"
       ],
-      "published": "2017-01-01",
-      "rating": 4.070750647109577,
-      "rating_count": 4636,
+      "published": "1969-01-01",
+      "rating": 3.837955927051672,
+      "rating_count": 2632,
       "isbns": [
-        "9781250214713",
-        "1250214718",
-        "9780765397522",
-        "0765397528"
+        "9781690319856",
+        "1690319852",
+        "9781101157879",
+        "1101157879"
       ],
-      "cover_url": "https://assets.hardcover.app/edition/31521127/e3f6808118fa360eeddc405c70e14ebe3b66c07f.jpeg",
-      "title": "Отказ всех систем",
+      "cover_url": "https://assets.hardcover.app/edition/31643376/d23f5fa8a43366f53c40e39f5fe1ebf5f819c90d.jpeg",
+      "title": "Мессия Дюны",
       "edition_status": "russian_found",
-      "russian_edition_id": 31521127,
+      "russian_edition_id": 31900167,
       "russian_cover": true,
-      "description": "В далёком будущем, где над всем властвуют корпорации, каждая экспедиция на другую планету должна получить разрешение и снаряжение от страховой Компании. Все команды исследователей сопровождают предоставленные Компанией андроиды, обеспечивающие безопасность.\r\nОднако в обществе, где контракт получает тот, кто предложил наименьшие расходы, безопасность ― не самое главное.\r\nНа далёкой планете команда исследователей проводит эксперименты под присмотром выданного Компанией робота ― обладающего сознанием охранного устройства, взломавшего программы своего модуля управления и мысленно именующего себя \"Киллерботом\". Людей робот презирает и всё, чего он действительно хочет ― это остаться одному на достаточно долгое время, чтобы решить, кто же он.\r\nОднако когда с соседней экспедицией случается нечто дурное, выяснять, что именно там произошло, приходится учёным и их Киллерботу.",
+      "description": "«Мессия Дюны», вторая книга саги об Арракисе, открывает перед читателем мир головокружительных интриг, исход которых роковым образом повлияет на судьбу Муад’Диба.\r\n  В стане недовольных политикой Пола Атрейдеса, Императора всей известной Вселенной, зреет ужасающий заговор. Однако как осуществить его, если Правитель обладает даром предзнания, и можно ли обмануть Того, Кто видит сквозь пространство и время? Можно ли совершить невозможное и предать Мессию?..",
       "description_source": "Фантлаб",
       "description_language": "ru",
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
-        "9785041052386",
-        "5041052387"
+        "9785170994809",
+        "517099480X"
       ],
+      "feedback": {
+        "fantlab_work_id": 4326,
+        "work_authors": [
+          "Фрэнк Герберт",
+          "Frank Herbert",
+          "Фрэнк Херберт",
+          "Френк Герберт"
+        ],
+        "genres": "Фантастика · Планетарная фантастика · «Мягкая» (гуманитарная) научная фантастика",
+        "description": "«Мессия Дюны», вторая книга саги об Арракисе, открывает перед читателем мир головокружительных интриг, исход которых роковым образом повлияет на судьбу Муад’Диба.\r\n  В стане недовольных политикой Пола Атрейдеса, Императора всей известной Вселенной, зреет ужасающий заговор. Однако как осуществить его, если Правитель обладает даром предзнания, и можно ли обмануть Того, Кто видит сквозь пространство и время? Можно ли совершить невозможное и предать Мессию?..",
+        "first_publication_year": "1969",
+        "edition_year": "2016",
+        "russian_edition": {
+          "id": 180660,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition180660",
+          "isbns": [
+            "9785170994809"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,03 ФантЛаб",
+            "vote_count": 4006,
+            "stars": 403,
+            "source_url": ""
+          },
+          {
+            "label": "4,04 LiveLib",
+            "vote_count": 5661,
+            "stars": 404,
+            "source_url": "/work/1001818171-messiya-dyuny-frenk-gerbert"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "ivan2543",
+            "text": "Второй роман не похож на первый, и эта непохожесть шокирует. Мы видели Муад Диба на взлете его пророческой карьеры – мудрого и…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Velary",
+            "text": "Продолжить знакомство с \"Дюной\" явно было ошибкой. Насколько глубок, многогранен и великолепен оригинальный роман, настолько же уныл и запутан \"Мессия\". Здесь нет…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "LiveLib",
+            "language": "ru",
+            "author": "",
+            "text": "– Поговорим о второй части, но только вот прям достаточно коротко и с выделением основных мыслей жирным, потому что после прочтения первой,…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "LiveLib": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:4326",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "LiveLib": {
+            "key": "work:1001818171",
+            "path": "/work/1001818171-messiya-dyuny-frenk-gerbert",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 28
     },
     {
@@ -902,8 +3716,8 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296511627906977,
-      "rating_count": 6794,
+      "rating": 4.296454413892909,
+      "rating_count": 6910,
       "isbns": [
         "9780439358064",
         "043935806X",
@@ -921,45 +3735,212 @@
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
         "9785353031741",
         "5353031741"
       ],
+      "feedback": {
+        "fantlab_work_id": 3655,
+        "work_authors": [
+          "Дж. К. Роулинг",
+          "J. K. Rowling",
+          "Дж. К. Ролинг",
+          "Дж.К. Роулинг",
+          "Дж. Ролинг",
+          "J.K. Rowling",
+          "J.K.Rowling",
+          "Дж. К. Ролінґ"
+        ],
+        "genres": "Фэнтези · Героическое фэнтези",
+        "description": "Когда силы зла объединяются, а власть имущие слепы, добрым волшебникам нельзя стоять в стороне. Новый учебный год поставит перед Гарри и его друзьями недетские вопросы. Но они не обыкновенные ученики и им есть чем бороться с тёмными силами.",
+        "first_publication_year": "2003",
+        "edition_year": "2008",
+        "russian_edition": {
+          "id": 40745,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition40745",
+          "isbns": [
+            "9785353031741"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,23 ФантЛаб",
+            "vote_count": 8394,
+            "stars": 423,
+            "source_url": ""
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "kkk72",
+            "text": "Удивительное дело - пятая часть цикла о Гарри Поттере до боли похожа чем-то на многие произведения советских авторов 40-х - 50-х годов.…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Deliann",
+            "text": "Пятый курс наступил. Вторая война волшебников началась и серия стала в разы серьезнее. Но так ли все плохо? Пожалуй да, однако это…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:3655",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 29
     },
     {
-      "id": 460562,
-      "url": "https://hardcover.app/books/white-nights",
-      "original_title": "White Nights",
+      "id": 383236,
+      "url": "https://hardcover.app/books/harry-potter-and-the-goblet-of-fire",
+      "original_title": "Harry Potter and the Goblet of Fire",
       "authors": [
-        "Fyodor Dostoevsky"
+        "J.K. Rowling"
       ],
-      "published": "1848-01-01",
-      "rating": 3.8863711001642036,
-      "rating_count": 1218,
+      "published": "2000-07-08",
+      "rating": 4.374163594155401,
+      "rating_count": 7323,
       "isbns": [
-        "9783730615898",
-        "3730615890",
-        "9780241252109",
-        "0241252105"
+        "9780439139595",
+        "0439139597",
+        "9781781100103",
+        "1781100101"
       ],
-      "cover_url": "https://assets.hardcover.app/book/1121099/f6c83525-e133-4837-9483-be4056cd5f8a.jpg",
-      "title": "Белые ночи",
+      "cover_url": "https://assets.hardcover.app/edition/19869585/2c11d070738d7e691b11b2e17d43a0fcf3a4673c.jpeg",
+      "title": "Гарри Поттер и Кубок огня",
       "edition_status": "russian_found",
-      "russian_edition_id": 31145079,
+      "russian_edition_id": 19869585,
       "russian_cover": true,
-      "description": "В книгу включены произведения Ф. М. Достоевского, созданные в самом начале его творческого пути: дебютный роман «Бедные люди», который в одночасье сделал автора знаменитым, а также повести «Белые ночи» и «Неточка Незванова».  Эти произведения написаны до «катастрофы» 1849 года, когда молодого писателя за участие в кружке Петрашевского сослали на каторжные работы Сибирь, где он провел около десяти лет. В ранних произведениях Достоевского еще с трудом угадывается автор «Записок из подполья», «Преступления и наказания» и «Братьев Карамазовых», однако уже в них был явлен талант мощного и оригинального писателя, заслужившего восторженные отзывы критиков и успех у читателей, произведения которого исполнены сострадания и глубокого сочувствия к растоптанным, смешным, но не утратившим человеческого достоинства людям.",
-      "description_source": "Лабиринт",
+      "description": "Кубок Огня - приз за победу в Турнире трёх волшебников, который состоится в Хогвартсе при участии учеников-волшебников из других стран. Гарри ждут испытания и состязания. Завяжутся новые отношения, найдутся новые друзья. Но цена за обретённый Кубок может быть очень высока. Ведь Тёмный Лорд ждёт встречи с Мальчиком, который выжил, готовится к ней.",
+      "description_source": "Фантлаб",
       "description_language": "ru",
       "edition_source_url": null,
       "translation_url": null,
       "translation_kind": null,
+      "edition_relation": null,
+      "collection_title": null,
       "edition_source": "Hardcover",
       "russian_isbns": [
-        "9785171065751",
-        "5171065756"
+        "9785353005797",
+        "5353005791"
       ],
+      "feedback": {
+        "fantlab_work_id": 3654,
+        "work_authors": [
+          "Дж. К. Роулинг",
+          "J. K. Rowling",
+          "Дж. К. Ролинг",
+          "Дж.К. Роулинг",
+          "J.K. Rowling",
+          "Дж. К. Ролінґ",
+          "Дж. К. Роўлінг"
+        ],
+        "genres": "Фэнтези · Героическое фэнтези",
+        "description": "Кубок Огня - приз за победу в Турнире трёх волшебников, который состоится в Хогвартсе при участии учеников-волшебников из других стран. Гарри ждут испытания и состязания. Завяжутся новые отношения, найдутся новые друзья. Но цена за обретённый Кубок может быть очень высока. Ведь Тёмный Лорд ждёт встречи с Мальчиком, который выжил, готовится к ней.",
+        "first_publication_year": "2000",
+        "edition_year": "2002",
+        "russian_edition": {
+          "id": 1957,
+          "source": "ФантЛаб",
+          "url": "https://fantlab.ru/edition1957",
+          "isbns": [
+            "5353005791",
+            "9785353005797"
+          ]
+        },
+        "ratings": [
+          {
+            "label": "4,29 ФантЛаб",
+            "vote_count": 8769,
+            "stars": 429,
+            "source_url": ""
+          },
+          {
+            "label": "4,56 Goodreads",
+            "vote_count": 4404938,
+            "stars": 456,
+            "source_url": "/book/show/49837._",
+            "source_work_id": 3046572,
+            "source_book_id": 49837,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "Karnosaur123",
+            "text": "Сказка кончилась. Тот-Кого-Нельзя-Называть вернулся, и принес с собой леденящее дыхание реальности. Нет никакого смысла сравнивать эту книгу с предыдущими. С первых же…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "ФантЛаб",
+            "language": "ru",
+            "author": "tapok",
+            "text": "В чем твоя сила, мальчик, который выжил? Роулинг в цикле о Гарри Поттере прогрессирует с каждой книгой. При наличие некоторых неизбежных самоповторов…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "[Спойлер скрыт]",
+            "spoiler": true,
+            "safe_text": "[Спойлер скрыт]",
+            "prepared": true,
+            "spoiler_redacted": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Don't mind me, just crying my eyes out. This was WAY better than I remember it being, and I remember it being…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796640289,
+          "Goodreads": 1796640289
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:3654",
+            "path": "",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          },
+          "Goodreads": {
+            "key": "work:3046572",
+            "path": "/book/show/49837._",
+            "rating_at": 1796640289,
+            "reviews_at": 1796640289
+          }
+        }
+      },
       "rank": 30
     }
   ]
