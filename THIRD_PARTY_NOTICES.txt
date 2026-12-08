@@ -1,0 +1,87 @@
+PocketLibrary build dependencies and redistributed components
+
+Lucide icons and Feather derivatives
+https://github.com/lucide-icons/lucide
+Monochrome icon masks are derived from the icons in the PocketLib mockup.
+The ISC and Feather MIT notices are included as LUCIDE-LICENSE.
+
+Xray-core v26.3.27
+https://github.com/XTLS/Xray-core
+Mozilla Public License 2.0. Source for the bundled unmodified executable:
+https://github.com/XTLS/Xray-core/tree/v26.3.27
+The executable archive's LICENSE is included as XRAY-LICENSE in the package.
+
+V2Fly domain-list-community, snapshot 20261112220449 (geosite.dat)
+https://github.com/v2fly/domain-list-community/releases/tag/20261112220449
+MIT license. A copy is included as GEOSITE-LICENSE.
+
+go-qrcode (da1b6568686e)
+https://github.com/skip2/go-qrcode
+MIT license. A copy is included as QRCODE-LICENSE.
+
+golang.org/x/image v0.48.0
+https://go.googlesource.com/image/
+Copyright The Go Authors. BSD-3-Clause license.
+The WebP decoder is included in the backend. License is included as GO-IMAGE-LICENSE.
+
+fb2cng v2.0.1 (fbc)
+https://github.com/rupor-github/fb2cng/tree/v2.0.1
+GNU GPL v3. A copy is included as FB2CNG-LICENSE.
+The PocketBook build uses GOOS=linux, GOARCH=arm, GOARM=7 and CGO_ENABLED=0.
+
+Go standard library/runtime 1.26.1
+https://go.dev/LICENSE
+BSD license. A copy is included as GO-LICENSE in the package.
+
+Certificate bundle
+Snapshot of Ubuntu's ca-certificates trust store, using Mozilla root certificates.
+https://packages.ubuntu.com/ca-certificates
+https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/
+Certificate material is redistributed with the package's runtime.
+
+PocketBook SDK 6.5
+https://github.com/pocketbook/SDK_6.3.0/tree/6.5
+Used only for link-time symbol resolution. libinkview.so is provided by the device
+and is not redistributed. Minimal ABI declarations reference that SDK.
+
+GCC 6.3.0 libgcc/startup support
+https://gcc.gnu.org/releases.html
+Some ARM runtime/startup support is linked from the pinned SDK's GCC toolchain.
+GNU GPL version 3 with GCC Runtime Library Exception 3.1:
+https://www.gnu.org/licenses/gcc-exception-3.1.html
+The exception permits distributing independent compiled programs in this form.
+
+Yandex Books Desktop search operation
+https://github.com/Gorbachevvv/yandex-books-desktop
+Copyright (c) 2026 Kirill
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+golang.org/x/net/html v0.63.0
+https://pkg.go.dev/golang.org/x/net/html
+BSD-3-Clause. A copy is included as GO-NET-LICENSE.
+Used to parse malformed Bookmate chapter HTML before serializing XHTML.
+
+AmneziaWG Go v3.1.20261116
+https://github.com/amnezia-vpn/amneziawg-go/tree/v3.1.20261116
+The PocketBook backend links the engine and gVisor userspace network stack.
+See the bundled AMNEZIAWG, GVISOR, GO-CRYPTO, GO-SYS, GO-TIME and BTREE license files.
+
+Microsoft Compound File reader for optional DOC text conversion
+https://github.com/richardlehane/mscfb v1.0.4
+https://github.com/richardlehane/msoleps v1.0.1
+Copyright Richard Lehane. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
