@@ -1,0 +1,76 @@
+from datetime import datetime, timedelta, timezone
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import update_proxy_feed as collector
+
+
+class ProxyFeedTests(unittest.TestCase):
+    def test_minimum_uses_recent_published_count(self):
+        now = datetime.now(timezone.utc)
+        previous = {"checked_at": now.isoformat(), "candidates": ["candidate"] * 64}
+        self.assertEqual(collector.minimum_candidates(previous, now), 39)
+        self.assertEqual(collector.minimum_candidates(previous, now + timedelta(hours=6)), 4)
+        self.assertEqual(collector.minimum_candidates({}, now), 4)
+
+    def test_low_count_tries_the_fallback(self):
+        first = BytesIO(b"93.184.216.1:8080\n93.184.216.1:8080\nbad\n")
+        fallback = BytesIO(b"\n".join(f"93.184.216.{i}:8080".encode() for i in range(1, 5)))
+        with patch.object(collector, "urlopen", side_effect=[first, fallback]) as open_url:
+            result = collector.fetch("litport", 4)
+        self.assertEqual(open_url.call_count, 2)
+        self.assertEqual(result.received, 4)
+        self.assertEqual(len(result.candidates), 4)
+
+    def test_partial_update_preserves_old_lists_and_reports_counts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "proxy-candidates.json"
+            summary = Path(directory) / "summary.md"
+            previous = {"checked_at": datetime.now(timezone.utc).isoformat(), "candidates": ["old"] * 64}
+            path.write_text(json.dumps({"version": 1, "feeds": {"monosans": previous, "litport": previous}}))
+            results = [
+                collector.SourceResult(10, ["weak"]),
+                collector.SourceResult(100, ["new"] * 70),
+                collector.SourceResult(0, []),
+            ]
+            with (
+                patch.object(collector, "OUT", path),
+                patch.object(collector, "fetch", side_effect=lambda name, _: results[list(collector.SOURCES).index(name)]),
+                patch.dict(collector.os.environ, GITHUB_STEP_SUMMARY=str(summary)),
+                patch("sys.stdout", new_callable=StringIO),
+            ):
+                collector.main()
+            published = json.loads(path.read_bytes())["feeds"]
+            self.assertEqual(published["monosans"], previous)
+            self.assertEqual(published["litport"]["candidates"], ["new"] * 64)
+            self.assertNotEqual(published["litport"]["checked_at"], previous["checked_at"])
+            self.assertNotIn("freeharbor", published)
+            report = summary.read_text(encoding="utf-8")
+            self.assertIn("| monosans | 10 | 1 | 39 | 64 |", report)
+            self.assertIn("| litport | 100 | 70 | 39 | 64 |", report)
+            self.assertIn("ниже порога", report)
+
+    def test_no_accepted_source_leaves_the_file_untouched(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "proxy-candidates.json"
+            summary = Path(directory) / "summary.md"
+            original = b'{"version": 1, "feeds": {}}'
+            path.write_bytes(original)
+            with (
+                patch.object(collector, "OUT", path),
+                patch.object(collector, "fetch", return_value=collector.SourceResult(1, ["weak"])),
+                patch.dict(collector.os.environ, GITHUB_STEP_SUMMARY=str(summary)),
+                patch("sys.stdout", new_callable=StringIO),
+                self.assertRaises(SystemExit),
+            ):
+                collector.main()
+            self.assertEqual(path.read_bytes(), original)
+            self.assertIn("Список отсутствует", summary.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
