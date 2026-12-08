@@ -1,0 +1,24 @@
+name: PocketLib proxy candidates
+on:
+  schedule:
+    - cron: '32 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/update_proxy_feed.py, .github/workflows/proxy-candidates.yml]
+permissions:
+  contents: write
+concurrency:
+  group: pocketlib-proxy-candidates
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Collect candidates
+        run: python3 scripts/update_proxy_feed.py
+      - name: Publish proxy candidates
+        run: bash scripts/publish-charts.sh proxy-candidates.json
