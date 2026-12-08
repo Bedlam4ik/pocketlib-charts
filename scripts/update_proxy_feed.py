@@ -1,11 +1,15 @@
 """Collect public proxy candidates for PocketLib."""
+from bisect import bisect_right
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import ipaddress
+from itertools import zip_longest
 import json
 import os
 from pathlib import Path
+from time import sleep
 from urllib.parse import urlsplit, parse_qs
 from urllib.request import urlopen
 
@@ -14,6 +18,8 @@ OUT = Path("proxy-candidates.json")
 PUBLISH_LIMIT = 64
 MIN_CANDIDATES = 4
 BASELINE_AGE = timedelta(hours=6)  # The reader ignores older parts of the feed.
+PREFERRED_COUNTRIES = ("NL", "DE", "FI", "SE")
+COUNTRY_ZONES = "https://www.ipdeny.com/ipblocks/data/aggregated/"
 SOURCES = {
     "monosans": ("https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/all.txt",),
     "litport": (
@@ -99,13 +105,70 @@ def minimum_candidates(part, now):
     return max(MIN_CANDIDATES, (previous_count * 3 + 4) // 5)
 
 
+def load_country_ranges():
+    ranges = {}
+    for index, country in enumerate(PREFERRED_COUNTRIES):
+        if index:
+            sleep(0.5)  # IPdeny asks clients to space zone downloads.
+        try:
+            with urlopen(f"{COUNTRY_ZONES}{country.lower()}-aggregated.zone", timeout=5) as response:
+                body = response.read(512 * 1024 + 1)
+            if len(body) > 512 * 1024:
+                continue
+            networks = [ipaddress.IPv4Network(line) for line in body.decode("ascii").split()]
+            if networks:
+                ranges[country] = [
+                    (int(network.network_address), int(network.broadcast_address))
+                    for network in ipaddress.collapse_addresses(networks)
+                ]
+        except (OSError, ValueError):
+            continue
+    return ranges
+
+
+def candidate_country(address, ranges):
+    try:
+        ip = int(ipaddress.IPv4Address(urlsplit(address).hostname))
+    except ValueError:
+        return ""
+    for country, blocks in ranges.items():
+        index = bisect_right(blocks, (ip, 2**32 - 1)) - 1
+        if index >= 0 and ip <= blocks[index][1]:
+            return country
+    return ""
+
+
+def select_candidates(entries, ranges):
+    if not ranges:
+        return entries[:PUBLISH_LIMIT], Counter()
+    groups = {country: [] for country in ranges}
+    reserve = deque()
+    for address in entries:
+        country = candidate_country(address, ranges)
+        if country:
+            groups[country].append((address, country))
+        else:
+            reserve.append(address)
+    preferred = deque(pair for group in zip_longest(*groups.values()) for pair in group if pair is not None)
+    counts = Counter()
+    selected = []
+    for index in range(min(PUBLISH_LIMIT, len(entries))):
+        if preferred and (index % 4 != 3 or not reserve):
+            address, country = preferred.popleft()
+            counts[country] += 1
+        else:
+            address = reserve.popleft()
+        selected.append(address)
+    return selected, counts
+
+
 def report(rows):
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with Path(summary).open("a", encoding="utf-8") as out:
             out.write("## Сбор прокси PocketLib\n\n")
-            out.write("| Источник | Получено | Валидных уникальных | Порог | В файле | Последнее обновление списка (UTC) | Результат |\n")
-            out.write("| --- | ---: | ---: | ---: | ---: | --- | --- |\n")
+            out.write("| Источник | Получено | Валидных уникальных | Порог | В файле | Приоритетные страны в обновлении | Последнее обновление списка (UTC) | Результат |\n")
+            out.write("| --- | ---: | ---: | ---: | ---: | --- | --- | --- |\n")
             for row in rows:
                 out.write("| " + " | ".join(map(str, row)) + " |\n")
     for row in rows:
@@ -118,14 +181,21 @@ def main():
     now = datetime.now(timezone.utc)
     stamp = now.isoformat(timespec="seconds")
     minimums = {name: minimum_candidates(feeds.get(name, {}), now) for name in SOURCES}
-    with ThreadPoolExecutor(max_workers=len(SOURCES)) as pool:
+    with ThreadPoolExecutor(max_workers=len(SOURCES) + 1) as pool:
+        country_lookup = pool.submit(load_country_ranges)
         results = list(pool.map(fetch, SOURCES, minimums.values()))
+        ranges = country_lookup.result()
+    print("IPdeny zones: " + (", ".join(ranges) or "unavailable; keeping source order"))
     updated = False
     rows = []
     for (name, minimum), result in zip(minimums.items(), results):
         previous = feeds.get(name, {})
+        countries = "—"
         if len(result.candidates) >= minimum:
-            feeds[name] = {"checked_at": stamp, "candidates": result.candidates[:PUBLISH_LIMIT]}
+            selected, counts = select_candidates(result.candidates, ranges)
+            feeds[name] = {"checked_at": stamp, "candidates": selected}
+            if ranges:
+                countries = ", ".join(f"{country} {counts[country]}" for country in ranges)
             updated = True
             status = "Обновлён"
         else:
@@ -133,7 +203,7 @@ def main():
             status = f"Сохранён прежний список ({reason})" if previous else f"Список отсутствует ({reason})"
         part = feeds.get(name, {})
         rows.append((name, result.received, len(result.candidates), minimum,
-                     len(part.get("candidates", [])), part.get("checked_at", "—"), status))
+                     len(part.get("candidates", [])), countries, part.get("checked_at", "—"), status))
     report(rows)
     if not updated:
         raise SystemExit("No source passed the quality check. Last published file retained.")

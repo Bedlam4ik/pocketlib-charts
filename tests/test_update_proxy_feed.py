@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from io import BytesIO, StringIO
+from ipaddress import IPv4Address
 import json
 from pathlib import Path
 import tempfile
@@ -26,6 +27,25 @@ class ProxyFeedTests(unittest.TestCase):
         self.assertEqual(result.received, 4)
         self.assertEqual(len(result.candidates), 4)
 
+    def test_geographic_priority_rotates_countries_and_keeps_reserve(self):
+        def bounds(first, last):
+            return (int(IPv4Address(first)), int(IPv4Address(last)))
+
+        ranges = {"NL": [bounds("192.0.2.1", "192.0.2.254")],
+                  "DE": [bounds("198.51.100.1", "198.51.100.254")]}
+        nl = [f"http://192.0.2.{i}:80" for i in range(1, 65)]
+        de = [f"http://198.51.100.{i}:80" for i in range(1, 9)]
+        reserve = ["vless://example.invalid:443"] + [f"http://203.0.113.{i}:80" for i in range(1, 64)]
+        entries = reserve + nl + de
+        chosen, counts = collector.select_candidates(entries, ranges)
+        self.assertEqual(chosen[:4], [nl[0], de[0], nl[1], reserve[0]])
+        self.assertEqual(chosen[3::4], reserve[:16])
+        self.assertEqual(counts, {"NL": 40, "DE": 8})
+        self.assertEqual(len(chosen), 64)
+        self.assertEqual(len(set(chosen)), 64)
+        self.assertEqual(collector.select_candidates(entries, {})[0], reserve)
+        self.assertEqual(collector.select_candidates(nl + de, ranges)[1].total(), 64)
+
     def test_partial_update_preserves_old_lists_and_reports_counts(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "proxy-candidates.json"
@@ -39,6 +59,7 @@ class ProxyFeedTests(unittest.TestCase):
             ]
             with (
                 patch.object(collector, "OUT", path),
+                patch.object(collector, "load_country_ranges", return_value={}),
                 patch.object(collector, "fetch", side_effect=lambda name, _: results[list(collector.SOURCES).index(name)]),
                 patch.dict(collector.os.environ, GITHUB_STEP_SUMMARY=str(summary)),
                 patch("sys.stdout", new_callable=StringIO),
@@ -62,6 +83,7 @@ class ProxyFeedTests(unittest.TestCase):
             path.write_bytes(original)
             with (
                 patch.object(collector, "OUT", path),
+                patch.object(collector, "load_country_ranges", return_value={}),
                 patch.object(collector, "fetch", return_value=collector.SourceResult(1, ["weak"])),
                 patch.dict(collector.os.environ, GITHUB_STEP_SUMMARY=str(summary)),
                 patch("sys.stdout", new_callable=StringIO),
