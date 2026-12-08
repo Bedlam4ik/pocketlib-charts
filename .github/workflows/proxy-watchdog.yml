@@ -1,0 +1,31 @@
+name: PocketLib proxy feed watchdog
+on:
+  schedule:
+    - cron: '52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: pocketlib-proxy-watchdog
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published lists
+        id: health
+        run: python3 scripts/proxy_watchdog.py
+      - name: Restart the collector if idle
+        if: steps.health.outputs.retry == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          active=$(gh run list --workflow proxy-candidates.yml --branch main --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$active" -ne 0 ]; then
+            echo "The collector is already running or queued."
+            exit 0
+          fi
+          gh workflow run proxy-candidates.yml --ref main

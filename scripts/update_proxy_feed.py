@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 from time import sleep
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import parse_qs, parse_qsl, unquote, urlsplit
 from urllib.request import urlopen
 
 
@@ -34,10 +34,12 @@ SOURCES = {
 class SourceResult:
     received: int
     candidates: list[str]
+    duplicates: int = 0
 
 
 def candidates(lines, name):
     found = {}
+    duplicates = 0
     for address in lines:
         address = address.strip()
         if not address or len(address) >= 4096:
@@ -68,10 +70,18 @@ def candidates(lines, name):
                 not ipaddress.IPv4Address(url.hostname).is_global
             ):
                 continue
-            found.setdefault(address, None)
+            key = (url.scheme, url.hostname, url.port)
+            if name == "freeharbor":
+                # Stable sorting keeps the original order of repeated values.
+                params = tuple(sorted(parse_qsl(url.query, keep_blank_values=True), key=lambda pair: pair[0]))
+                key += (unquote(url.username), params)
+            if key in found:
+                duplicates += 1
+            else:
+                found[key] = address if name == "freeharbor" else f"{url.scheme}://{url.hostname}:{url.port}"
         except ValueError:
             continue
-    return list(found)
+    return list(found.values()), duplicates
 
 
 def fetch(name, minimum):
@@ -83,7 +93,8 @@ def fetch(name, minimum):
             if len(body) > 2 * 1024 * 1024:
                 continue
             lines = [line for line in body.decode("utf-8-sig").splitlines() if line.strip()]
-            result = SourceResult(len(lines), candidates(lines, name))
+            entries, duplicates = candidates(lines, name)
+            result = SourceResult(len(lines), entries, duplicates)
             if len(result.candidates) >= minimum:
                 return result
             if (len(result.candidates), result.received) > (len(best.candidates), best.received):
@@ -167,8 +178,8 @@ def report(rows):
     if summary:
         with Path(summary).open("a", encoding="utf-8") as out:
             out.write("## Сбор прокси PocketLib\n\n")
-            out.write("| Источник | Получено | Валидных уникальных | Порог | В файле | Приоритетные страны в обновлении | Последнее обновление списка (UTC) | Результат |\n")
-            out.write("| --- | ---: | ---: | ---: | ---: | --- | --- | --- |\n")
+            out.write("| Источник | Получено | Валидных уникальных | Порог | В файле | Дубли | Приоритетные страны в обновлении | Последнее обновление списка (UTC) | Результат |\n")
+            out.write("| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |\n")
             for row in rows:
                 out.write("| " + " | ".join(map(str, row)) + " |\n")
     for row in rows:
@@ -203,7 +214,7 @@ def main():
             status = f"Сохранён прежний список ({reason})" if previous else f"Список отсутствует ({reason})"
         part = feeds.get(name, {})
         rows.append((name, result.received, len(result.candidates), minimum,
-                     len(part.get("candidates", [])), countries, part.get("checked_at", "—"), status))
+                     len(part.get("candidates", [])), result.duplicates, countries, part.get("checked_at", "—"), status))
     report(rows)
     if not updated:
         raise SystemExit("No source passed the quality check. Last published file retained.")

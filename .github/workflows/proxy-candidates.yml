@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/update_proxy_feed.py, tests/test_update_proxy_feed.py, .github/workflows/proxy-candidates.yml]
+    paths: [scripts/update_proxy_feed.py, scripts/proxy_watchdog.py, tests/test_update_proxy_feed.py, .github/workflows/proxy-candidates.yml]
 permissions:
   contents: write
 concurrency:

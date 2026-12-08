@@ -8,9 +8,31 @@ import unittest
 from unittest.mock import patch
 
 import update_proxy_feed as collector
+from proxy_watchdog import source_health
 
 
 class ProxyFeedTests(unittest.TestCase):
+    def test_watchdog_checks_each_publication_age(self):
+        now = datetime.now(timezone.utc)
+        for hours, expected in ((0, "fresh"), (2.99, "fresh"), (3, "retry"), (6, "expired"), (-1, "expired")):
+            with self.subTest(hours=hours):
+                self.assertEqual(source_health({"checked_at": (now - timedelta(hours=hours)).isoformat()}, now), expected)
+        self.assertEqual(source_health({}, now), "expired")
+
+    def test_canonical_proxy_identity_preserves_transport_parameters(self):
+        root = "vless://example-user@one.example:443?"
+        first = root + "security=tls&type=xhttp&path=%2Fbooks#First"
+        equivalent = root + "type=xhttp&path=/books&security=tls#Second"
+        different = root + "type=xhttp&path=/catalog&security=tls"
+        entries, duplicates = collector.candidates([first, equivalent, different], "freeharbor")
+        self.assertEqual(entries, [first.split("#")[0], different])
+        self.assertEqual(duplicates, 1)
+        entries, duplicates = collector.candidates(
+            ["http://93.184.216.1:080", "93.184.216.1:80", "socks5://93.184.216.1:80"], "litport"
+        )
+        self.assertEqual(entries, ["http://93.184.216.1:80", "socks5://93.184.216.1:80"])
+        self.assertEqual(duplicates, 1)
+
     def test_minimum_uses_recent_published_count(self):
         now = datetime.now(timezone.utc)
         previous = {"checked_at": now.isoformat(), "candidates": ["candidate"] * 64}
