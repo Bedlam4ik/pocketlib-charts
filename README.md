@@ -1,13 +1,4 @@
-# PocketLib
-
-PocketLib — приложение для PocketBook с поиском книг и манги, рекомендациями и локальной библиотекой. Сборка ARMv7 ориентирована на PocketBook InkPad 4 (PB743G).
-
-В этом репозитории публикуются подборки, списки прокси, код сборщика и подписанные обновления PocketLib.
-
-## Для читалки
-
-- **PocketLib уже установлен.** Откройте «Настройки» → «PocketLib и устройство» → «Проверить обновления». Пакеты и списки изменений доступны на [GitHub Releases](https://github.com/xBedlam/pocketlib-charts/releases).
-- **Первая установка.** Требуется отдельный USB-архив. Установочный архив пока не опубликован.
+WIP
 
 ## Использованные проекты
 
@@ -18,30 +9,3 @@ PocketLib — приложение для PocketBook с поиском книг 
 - **Monosans**, **FreeHarbor** и **Litport** публикуют списки кандидатов для резервного подключения. PocketLib проверяет доступность конкретного каталога через прокси на устройстве. [Monosans](https://github.com/monosans/proxy-list) · [FreeHarbor](https://github.com/Leechuihui/FreeHarbor) · [Litport](https://github.com/litportnet/free-proxy-list)
 
 Версии компонентов, условия лицензий и уведомления об авторских правах перечислены в [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
-
-## Для работы со сборщиком
-
-| Путь | Содержимое |
-| --- | --- |
-| `nyt.json`, `yandex-week.json`, `hardcover-month.json`, `hardcover-year.json` | Готовые подборки по адресам, которые используют установленные версии PocketLib |
-| `hardcover-mood.json.gz`, `mood-sync/` | Полный каталог, индекс синхронизации и обновления каталога по жанрам и настроению |
-| `mood-menu.json` | Настройки меню, из которых сборщик формирует меню в индексе синхронизации |
-| `data/` | Входные данные, архив метаданных изданий и прогресс сборщика |
-| `scripts/`, `tests/` | Сборщик, автоматические тесты и эталонные данные ручной проверки биографий |
-| `proxy-candidates.json` | Кандидаты для резервного подключения из Monosans, FreeHarbor и Litport |
-| `.github/workflows/ | Расписания, ручные запуски и публикация данных через GitHub Actions |
-
-Диагностические отчёты создаются в `reports/` и доступны в артефактах соответствующих запусков. Для продолжения обработки сборщик использует прогресс из `data/`.
-
-## Локальный запуск
-
-Запускайте команды из корня репозитория.
-
-```sh
-python3 -m pip install requests beautifulsoup4 Pillow text-unidecode
-PYTHONPATH=scripts python3 -m unittest discover -s tests
-```
-
-Ежедневный сборщик запускается командой `python3 scripts/update_other_charts.py`. Еженедельный запуск использует `scripts/fantlab_catalog.py`, `scripts/update.py` и `scripts/update_mood.py`. Подробные параметры и публикация описаны в [GitHub Actions](.github/workflows).
-
-Списки прокси собираются на 32-й минуте каждого часа через [GitHub Actions](.github/workflows/proxy-candidates.yml).
