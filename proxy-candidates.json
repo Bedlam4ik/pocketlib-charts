@@ -2,7 +2,7 @@
   "version": 1,
   "feeds": {
     "monosans": {
-      "checked_at": "2026-12-08T11:35:20+00:00",
+      "checked_at": "2026-12-08T11:36:52+00:00",
       "candidates": [
         "http://104.244.78.150:5555",
         "socks5://216.173.68.36:1080",
@@ -71,7 +71,7 @@
       ]
     },
     "litport": {
-      "checked_at": "2026-12-08T11:35:20+00:00",
+      "checked_at": "2026-12-08T11:36:52+00:00",
       "candidates": [
         "http://104.129.203.85:9480",
         "http://51.159.222.74:1080",
@@ -140,7 +140,7 @@
       ]
     },
     "freeharbor": {
-      "checked_at": "2026-12-08T11:35:20+00:00",
+      "checked_at": "2026-12-08T11:36:52+00:00",
       "candidates": [
         "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@38.128.66.32:52014?flow=xtls-rprx-vision&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp",
         "vless://a33f9fb8-51bb-46d0-8d3a-6b54fdc15943@207.244.243.12:443?flow=xtls-rprx-vision&fp=chrome&path=/&pbk=7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg&security=reality&sid=d5f348390b201e86&sni=www.cloudflare.com&type=tcp",
