@@ -16,7 +16,9 @@ class ProxyFeedTests(unittest.TestCase):
         now = datetime.now(timezone.utc)
         for hours, expected in ((0, "fresh"), (2.99, "fresh"), (3, "retry"), (6, "expired"), (-1, "expired")):
             with self.subTest(hours=hours):
-                self.assertEqual(source_health({"checked_at": (now - timedelta(hours=hours)).isoformat()}, now), expected)
+                part = {"checked_at": (now - timedelta(hours=hours)).isoformat(), "candidates": ["proxy"]}
+                self.assertEqual(source_health(part, now), expected)
+        self.assertEqual(source_health({"checked_at": now.isoformat(), "candidates": []}, now), "expired")
         self.assertEqual(source_health({}, now), "expired")
 
     def test_canonical_proxy_identity_preserves_transport_parameters(self):
@@ -67,6 +69,15 @@ class ProxyFeedTests(unittest.TestCase):
         self.assertEqual(len(set(chosen)), 64)
         self.assertEqual(collector.select_candidates(entries, {})[0], reserve)
         self.assertEqual(collector.select_candidates(nl + de, ranges)[1].total(), 64)
+        selected, _ = collector.select_candidates(reserve, {}, ["expired", reserve[2], reserve[1]])
+        self.assertEqual(selected[:3], [reserve[2], reserve[1], reserve[0]])
+        self.assertEqual(len(selected), 64)
+
+    def test_country_zones_use_secondary_source_on_timeout(self):
+        with (patch.object(collector, "PREFERRED_COUNTRIES", ("NL",)),
+              patch.object(collector, "urlopen", side_effect=[TimeoutError(), BytesIO(b"# header\n192.0.2.0/24\n")])):
+            zones = collector.load_country_ranges()
+        self.assertEqual(collector.candidate_country("http://192.0.2.44:80", zones), "NL")
 
     def test_partial_update_preserves_old_lists_and_reports_counts(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -74,9 +85,10 @@ class ProxyFeedTests(unittest.TestCase):
             summary = Path(directory) / "summary.md"
             previous = {"checked_at": datetime.now(timezone.utc).isoformat(), "candidates": ["old"] * 64}
             path.write_text(json.dumps({"version": 1, "feeds": {"monosans": previous, "litport": previous}}))
+            new = [f"new-{i}" for i in range(70)]
             results = [
                 collector.SourceResult(10, ["weak"]),
-                collector.SourceResult(100, ["new"] * 70),
+                collector.SourceResult(100, new),
                 collector.SourceResult(0, []),
             ]
             with (
@@ -89,7 +101,7 @@ class ProxyFeedTests(unittest.TestCase):
                 collector.main()
             published = json.loads(path.read_bytes())["feeds"]
             self.assertEqual(published["monosans"], previous)
-            self.assertEqual(published["litport"]["candidates"], ["new"] * 64)
+            self.assertEqual(published["litport"]["candidates"], new[:64])
             self.assertNotEqual(published["litport"]["checked_at"], previous["checked_at"])
             self.assertNotIn("freeharbor", published)
             report = summary.read_text(encoding="utf-8")

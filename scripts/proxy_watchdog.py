@@ -11,6 +11,8 @@ RETRY_AGE = timedelta(hours=3)
 
 
 def source_age(part, now):
+    if not isinstance(part, dict):
+        return None
     try:
         age = now - datetime.fromisoformat(part["checked_at"])
     except (KeyError, TypeError, ValueError):
@@ -20,7 +22,7 @@ def source_age(part, now):
 
 def source_health(part, now):
     age = source_age(part, now)
-    if age is None or age >= BASELINE_AGE:
+    if age is None or age >= BASELINE_AGE or not part.get("candidates"):
         return "expired"
     return "retry" if age >= RETRY_AGE else "fresh"
 
@@ -31,7 +33,9 @@ def main():
         published = json.loads(OUT.read_bytes())
     except (FileNotFoundError, ValueError):
         published = {}
-    feeds = published.get("feeds", {}) if published.get("version") == 1 else {}
+    feeds = published.get("feeds", {}) if isinstance(published, dict) and published.get("version") == 1 else {}
+    if not isinstance(feeds, dict):
+        feeds = {}
     rows = ["## Свежесть списков прокси", "", "| Источник | Возраст списка | Статус |",
             "| --- | ---: | --- |"]
     retry = False

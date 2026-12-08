@@ -20,6 +20,7 @@ MIN_CANDIDATES = 4
 BASELINE_AGE = timedelta(hours=6)  # The reader ignores older parts of the feed.
 PREFERRED_COUNTRIES = ("NL", "DE", "FI", "SE")
 COUNTRY_ZONES = "https://www.ipdeny.com/ipblocks/data/aggregated/"
+COUNTRY_FALLBACK = "https://raw.githubusercontent.com/ipverse/geo-ip-blocks/master/country/"
 SOURCES = {
     "monosans": ("https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/all.txt",),
     "litport": (
@@ -121,19 +122,23 @@ def load_country_ranges():
     for index, country in enumerate(PREFERRED_COUNTRIES):
         if index:
             sleep(0.5)  # IPdeny asks clients to space zone downloads.
-        try:
-            with urlopen(f"{COUNTRY_ZONES}{country.lower()}-aggregated.zone", timeout=5) as response:
-                body = response.read(512 * 1024 + 1)
-            if len(body) > 512 * 1024:
+        code = country.lower()
+        for source in (f"{COUNTRY_ZONES}{code}-aggregated.zone", f"{COUNTRY_FALLBACK}{code}/{code}-ipv4.txt"):
+            try:
+                with urlopen(source, timeout=5) as response:
+                    body = response.read(512 * 1024 + 1)
+                if len(body) > 512 * 1024:
+                    continue
+                lines = [line.strip() for line in body.decode("utf-8").splitlines()]
+                networks = [ipaddress.IPv4Network(line) for line in lines if line and not line.startswith("#")]
+                if networks:
+                    ranges[country] = [
+                        (int(network.network_address), int(network.broadcast_address))
+                        for network in ipaddress.collapse_addresses(networks)
+                    ]
+                    break
+            except (OSError, ValueError):
                 continue
-            networks = [ipaddress.IPv4Network(line) for line in body.decode("ascii").split()]
-            if networks:
-                ranges[country] = [
-                    (int(network.network_address), int(network.broadcast_address))
-                    for network in ipaddress.collapse_addresses(networks)
-                ]
-        except (OSError, ValueError):
-            continue
     return ranges
 
 
@@ -149,9 +154,13 @@ def candidate_country(address, ranges):
     return ""
 
 
-def select_candidates(entries, ranges):
+def select_candidates(entries, ranges, previous=()):
     if not ranges:
-        return entries[:PUBLISH_LIMIT], Counter()
+        available = dict.fromkeys(entries)
+        selected = [address for address in dict.fromkeys(previous) if address in available]
+        for address in selected:
+            available.pop(address)
+        return (selected + list(available))[:PUBLISH_LIMIT], Counter()
     groups = {country: [] for country in ranges}
     reserve = deque()
     for address in entries:
@@ -196,14 +205,14 @@ def main():
         country_lookup = pool.submit(load_country_ranges)
         results = list(pool.map(fetch, SOURCES, minimums.values()))
         ranges = country_lookup.result()
-    print("IPdeny zones: " + (", ".join(ranges) or "unavailable; keeping source order"))
+    print("Country zones: " + (", ".join(ranges) or "unavailable; preserving published order for still-listed candidates"))
     updated = False
     rows = []
     for (name, minimum), result in zip(minimums.items(), results):
         previous = feeds.get(name, {})
         countries = "—"
         if len(result.candidates) >= minimum:
-            selected, counts = select_candidates(result.candidates, ranges)
+            selected, counts = select_candidates(result.candidates, ranges, previous.get("candidates", []))
             feeds[name] = {"checked_at": stamp, "candidates": selected}
             if ranges:
                 countries = ", ".join(f"{country} {counts[country]}" for country in ranges)
