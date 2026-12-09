@@ -13,20 +13,20 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 206
+          "count": 240
         },
         {
           "label": "Не советую",
-          "count": 32
+          "count": 34
         },
         {
           "label": "Не оторваться",
-          "count": 20
+          "count": 22
         }
       ],
       "reactions": {
-        "recommend": 206,
-        "do_not_recommend": 32
+        "recommend": 240,
+        "do_not_recommend": 34
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -39,21 +39,21 @@
         "first_publication_year": "2026",
         "ratings": [
           {
-            "label": "3,69 ФантЛаб",
-            "vote_count": 52,
-            "stars": 369,
+            "label": "3,72 ФантЛаб",
+            "vote_count": 53,
+            "stars": 372,
             "source_url": ""
           },
           {
             "label": "4,34 LiveLib",
-            "vote_count": 1500,
+            "vote_count": 1542,
             "stars": 434,
             "source_url": "/work/1018302745-lovushka-dlya-glavnogo-diva-viktor-dashkevich"
           },
           {
-            "label": "4,05 Goodreads",
-            "vote_count": 91,
-            "stars": 405,
+            "label": "4,04 Goodreads",
+            "vote_count": 92,
+            "stars": 404,
             "source_url": "/book/show/259510328",
             "source_work_id": 305700036,
             "source_book_id": 259510328,
@@ -73,8 +73,8 @@
           {
             "source": "ФантЛаб",
             "language": "ru",
-            "author": "sertov",
-            "text": "Книга оставила неоднозначное впечатление ввиду своей явной затянутости. Первые сто страниц представляют собой фантастические измышления кухарки Маргариты, приглашенной для работы на кухне…",
+            "author": "Сноб",
+            "text": "Обидно, когда один из популярных и вполне себе достойных авторов скатывается в графоманию. Крайний роман уважаемого мною господина Дашкевича, к сожалению, во…",
             "spoiler": false,
             "safe_text": "",
             "prepared": true
@@ -99,26 +99,26 @@
           }
         ],
         "checked_at": {
-          "ФантЛаб": 1796761206,
-          "LiveLib": 1796761206
+          "ФантЛаб": 1796858665,
+          "LiveLib": 1796858665
         },
         "source_checks": {
           "ФантЛаб": {
             "key": "work:2423429",
             "path": "",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           },
           "LiveLib": {
             "key": "work:1018302745",
             "path": "/work/1018302745-lovushka-dlya-glavnogo-diva-viktor-dashkevich",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           },
           "Goodreads": {
             "key": "work:305700036",
             "path": "/book/show/259510328",
-            "rating_at": 1796761206
+            "rating_at": 1796858665
           }
         }
       }
@@ -133,19 +133,19 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 124
+          "count": 137
         },
         {
           "label": "Страшно",
-          "count": 20
+          "count": 24
         },
         {
           "label": "Не оторваться",
-          "count": 15
+          "count": 16
         }
       ],
       "reactions": {
-        "recommend": 124
+        "recommend": 137
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -158,9 +158,9 @@
         "first_publication_year": "2026",
         "ratings": [
           {
-            "label": "4,4 LiveLib",
-            "vote_count": 69,
-            "stars": 440,
+            "label": "4,37 LiveLib",
+            "vote_count": 70,
+            "stars": 437,
             "source_url": "/book/1018233982-zabroshennyj-lager-vlad-rajber"
           }
         ],
@@ -185,21 +185,21 @@
           }
         ],
         "checked_at": {
-          "ФантЛаб": 1796761206,
-          "LiveLib": 1796761206
+          "ФантЛаб": 1796858665,
+          "LiveLib": 1796858665
         },
         "source_checks": {
           "ФантЛаб": {
             "key": "work:2427771",
             "path": "",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           },
           "LiveLib": {
             "key": "book:1018233982",
             "path": "/book/1018233982-zabroshennyj-lager-vlad-rajber",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           }
         }
       }
@@ -214,11 +214,11 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 239
+          "count": 259
         },
         {
           "label": "Не советую",
-          "count": 22
+          "count": 23
         },
         {
           "label": "В отпуск",
@@ -226,15 +226,15 @@
         }
       ],
       "reactions": {
-        "recommend": 239,
-        "do_not_recommend": 22
+        "recommend": 259,
+        "do_not_recommend": 23
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,15 LiveLib",
-            "vote_count": 342,
+            "vote_count": 347,
             "stars": 415,
             "source_url": "/book/1018205659-lyudi-za-spinoj-tom-1-aleksandra-marinina"
           }
@@ -260,14 +260,14 @@
           }
         ],
         "checked_at": {
-          "LiveLib": 1796761206
+          "LiveLib": 1796858665
         },
         "source_checks": {
           "LiveLib": {
             "key": "book:1018205659",
             "path": "/book/1018205659-lyudi-za-spinoj-tom-1-aleksandra-marinina",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           }
         }
       }
@@ -282,20 +282,20 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 299
+          "count": 322
         },
         {
           "label": "Не советую",
-          "count": 24
+          "count": 26
         },
         {
-          "label": "В отпуск",
+          "label": "Скучно",
           "count": 2
         }
       ],
       "reactions": {
-        "recommend": 299,
-        "do_not_recommend": 24
+        "recommend": 322,
+        "do_not_recommend": 26
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -328,14 +328,14 @@
           }
         ],
         "checked_at": {
-          "LiveLib": 1796761206
+          "LiveLib": 1796858665
         },
         "source_checks": {
           "LiveLib": {
             "key": "book:1018205662",
             "path": "/book/1018205662-lyudi-za-spinoj-tom-2-aleksandra-marinina",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           }
         }
       }
@@ -350,11 +350,11 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 127
+          "count": 132
         },
         {
           "label": "Не советую",
-          "count": 4
+          "count": 5
         },
         {
           "label": "Не оторваться",
@@ -362,8 +362,8 @@
         }
       ],
       "reactions": {
-        "recommend": 127,
-        "do_not_recommend": 4
+        "recommend": 132,
+        "do_not_recommend": 5
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -378,7 +378,7 @@
         "ratings": [
           {
             "label": "3,74 LiveLib",
-            "vote_count": 121,
+            "vote_count": 124,
             "stars": 374,
             "source_url": "/work/1018364875-tihij-dom-v-kedrovom-tupike-annalu-uezerli"
           },
@@ -431,28 +431,28 @@
           }
         ],
         "checked_at": {
-          "ФантЛаб": 1796761206,
-          "LiveLib": 1796761206,
-          "Goodreads": 1796761206
+          "ФантЛаб": 1796858665,
+          "LiveLib": 1796858665,
+          "Goodreads": 1796858665
         },
         "source_checks": {
           "ФантЛаб": {
             "key": "work:2346631",
             "path": "",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           },
           "LiveLib": {
             "key": "work:1018364875",
             "path": "/work/1018364875-tihij-dom-v-kedrovom-tupike-annalu-uezerli",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           },
           "Goodreads": {
             "key": "work:66944520",
             "path": "/book/show/43155523-the-couple-on-cedar-close",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           }
         }
       }
@@ -472,6 +472,10 @@
         {
           "label": "Не советую",
           "count": 2
+        },
+        {
+          "label": "Ничего не понятно",
+          "count": 1
         }
       ],
       "reactions": {
@@ -490,26 +494,26 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 1440
+          "count": 1467
         },
         {
           "label": "Мило",
-          "count": 195
+          "count": 198
         },
         {
           "label": "Не оторваться",
-          "count": 91
+          "count": 93
         }
       ],
       "reactions": {
-        "recommend": 1440
+        "recommend": 1467
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,43 LiveLib",
-            "vote_count": 522,
+            "vote_count": 529,
             "stars": 443,
             "source_url": "/book/1018363756-osen-so-vkusom-kofe-kollektsiya-uyutnyh-istorij-sofya-roldugina"
           },
@@ -553,21 +557,21 @@
           }
         ],
         "checked_at": {
-          "LiveLib": 1796761206,
-          "Goodreads": 1796761206
+          "LiveLib": 1796858665,
+          "Goodreads": 1796858665
         },
         "source_checks": {
           "LiveLib": {
             "key": "book:1018363756",
             "path": "/book/1018363756-osen-so-vkusom-kofe-kollektsiya-uyutnyh-istorij-sofya-roldugina",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           },
           "Goodreads": {
             "key": "work:307085054",
             "path": "/book/show/260464608",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           }
         }
       }
@@ -582,7 +586,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 291
+          "count": 303
         },
         {
           "label": "Не оторваться",
@@ -594,7 +598,7 @@
         }
       ],
       "reactions": {
-        "recommend": 291
+        "recommend": 303
       },
       "description_source": "Яндекс Книги"
     },
@@ -608,7 +612,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 1058
+          "count": 1068
         },
         {
           "label": "Не оторваться",
@@ -620,14 +624,14 @@
         }
       ],
       "reactions": {
-        "recommend": 1058
+        "recommend": 1068
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,49 LiveLib",
-            "vote_count": 778,
+            "vote_count": 784,
             "stars": 449,
             "source_url": "/work/1008412510-sdelka-stiv-kavana"
           }
@@ -653,14 +657,14 @@
           }
         ],
         "checked_at": {
-          "LiveLib": 1796761206
+          "LiveLib": 1796858665
         },
         "source_checks": {
           "LiveLib": {
             "key": "work:1008412510",
             "path": "/work/1008412510-sdelka-stiv-kavana",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           }
         }
       }
@@ -675,7 +679,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 53
+          "count": 66
         },
         {
           "label": "Не советую",
@@ -687,7 +691,7 @@
         }
       ],
       "reactions": {
-        "recommend": 53,
+        "recommend": 66,
         "do_not_recommend": 4
       },
       "description_source": "Яндекс Книги",
@@ -700,17 +704,24 @@
         "genres": "",
         "description": "Жизнь всего человечества внезапно перевернулась с ног на голову. Подземелья, монстры и Система стали новой реальностью, а профессия охотника – самой востребованной в мире. Но оказаться охотником F-класса, слабейшего из возможных, – все равно что получить приговор.\r\n\r\nХан Юджин – тот самый неудачник из F-класса, который брался за любую работу, лишь бы свести концы с концами, пока его младший брат покорял вершины как охотник S-класса. Но одна неудачная вылазка в подземелье – и брат погиб. Когда казалось, что ничего уже не исправить, Система дала Юджину второй шанс – возможность вернуться в прошлое. Он лишь хотел спасти брата и избежать неприятностей, но после регрессии получил необычные навыки... Как оказалось, у Системы на него другие планы!",
         "first_publication_year": "2024",
-        "ratings": [],
+        "ratings": [
+          {
+            "label": "4 ФантЛаб",
+            "vote_count": 1,
+            "stars": 400,
+            "source_url": ""
+          }
+        ],
         "reviews": [],
         "checked_at": {
-          "ФантЛаб": 1796761206
+          "ФантЛаб": 1796858665
         },
         "source_checks": {
           "ФантЛаб": {
             "key": "work:2428749",
             "path": "",
-            "rating_at": 1796761206,
-            "reviews_at": 1796761206
+            "rating_at": 1796858665,
+            "reviews_at": 1796858665
           }
         }
       }
