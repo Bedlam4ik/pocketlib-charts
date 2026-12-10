@@ -158,10 +158,28 @@ class ChartFeedbackTest(unittest.TestCase):
         self.assertTrue(got.rating_checked)
         self.assertIsNone(got.rating)
 
-        with patch.object(feedback, "fetch", side_effect=[body, ""]) as fetch:
+        with patch.object(feedback, "fetch", side_effect=[body, "", ""]) as fetch:
             feedback.livelib_feedback([row["title"]], authors, trusted_isbns={"9785002509997"})
-        fetch.assert_called_with("https://beta.livelib.ru/book/12/reviews", partial=True,
+        fetch.assert_any_call("https://beta.livelib.ru/book/12/reviews", partial=True,
                                  expected_livelib=("book", "12"))
+
+    def test_livelib_checks_explicit_zero_on_the_same_card(self):
+        row = {"id": 12, "url": "/book/12", "title": "Example",
+               "authors": [{"full_name": "Example Author"}]}
+        search = json.dumps({"type": "art_editions", "instance": row})
+        for book_id, title, count, expected in [
+            (12, "Example", 0, []), (13, "Example", 0, None),
+            (12, "Other", 0, None), (12, "Example", 3, None),
+            (12, "Example", None, None), (12, "Example", False, None),
+        ]:
+            with self.subTest(book_id=book_id, title=title, count=count):
+                entry = {"id": book_id, "title": title, "stats": {"reviews_count": count}}
+                state = json.dumps({"payload": {"data": entry}})
+                page = f"<script>self.__next_f.push([1,{json.dumps(state)}])</script>"
+                with patch.object(feedback, "fetch", side_effect=[search, "", page]) as fetch:
+                    result = feedback.livelib_feedback(["Example"], {feedback.author_key("Example Author")})
+                self.assertEqual(result.reviews, expected)
+                fetch.assert_called_with("https://beta.livelib.ru/book/12", expected_livelib=("book", "12"))
 
     def test_livelib_combines_only_layers_of_one_work(self):
         authors = {feedback.author_key("Example Author")}

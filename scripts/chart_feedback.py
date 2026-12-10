@@ -555,6 +555,30 @@ def livelib_edition_isbns(path, title):
     return numbers
 
 
+def livelib_has_no_reviews(path, titles):
+    body = fetch("https://beta.livelib.ru" + path[0], expected_livelib=path.group(1, 2))
+    if not body:
+        return False
+    chunks = LL_CHUNK.findall(body)
+    if not chunks:
+        return False
+    state = "".join(json.loads(chunk) for chunk in chunks)
+    decoder = json.JSONDecoder()
+    counts = set()
+    for match in re.finditer(r'"payload"\s*:\s*\{\s*"data"\s*:\s*(?=\{)', state):
+        try:
+            row, _ = decoder.raw_decode(state, match.end())
+        except ValueError:
+            continue
+        if row.get("id") != int(path[2]) or title_key(row.get("title")) not in titles:
+            continue
+        stats = row.get("stats")
+        count = stats.get("reviews_count") if isinstance(stats, dict) else None
+        if type(count) is int and count >= 0:
+            counts.add(count)
+    return counts == {0}
+
+
 def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None, trusted_isbns=()):
     wanted = {title_key(title) for title in titles}
     matches = {}
@@ -655,6 +679,8 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
         body = fetch(url, partial=True, expected_livelib=path.group(1, 2))
         if body:
             result.reviews = html_reviews(body, "LiveLib") or None
+        elif livelib_has_no_reviews(path, wanted):
+            result.reviews = []
     return result
 
 
