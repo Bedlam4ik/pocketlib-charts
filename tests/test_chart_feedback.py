@@ -231,6 +231,30 @@ class ChartFeedbackTest(unittest.TestCase):
                 self.assertEqual(result.key if result else None, expected)
                 self.assertEqual(fetch.call_args.args[0], f"{feedback.LIVELIB}/search?q={isbn}")
 
+    def test_fantlab_edition_isbn_requires_exact_work_and_volume(self):
+        title = "Example. Volume 1"
+        book = {"title": title}
+        edition = {"name": title, "lang_code": "ru", "isbn": "9785353123248"}
+        work = {"work_name": title, "editions_blocks": {"1": {"list": [edition]}}}
+        self.assertEqual(feedback.fantlab_exact_edition_isbns(work, book), {"9785353123248"})
+        self.assertEqual(feedback.fantlab_exact_edition_isbns(dict(work, work_name="Example"), book), set())
+        self.assertEqual(feedback.fantlab_exact_edition_isbns(work, {"title": "Example. Volume 2"}), set())
+        self.assertEqual(feedback.fantlab_exact_edition_isbns(work, dict(book, edition_relation="contents")), set())
+
+    def test_livelib_author_variant_requires_isbn_on_edition_page(self):
+        title = "Example. Volume 1"
+        isbn = "9785353123248"
+        authors = {feedback.author_key("Original Name")}
+        row = {"url": "/book/15", "title": title, "authors": [{"full_name": "Localized Author"}]}
+        search = json.dumps({"type": "art_editions", "instance": row})
+        for verified, expected in (({isbn}, "book:15"), ({"9785002509997"}, None)):
+            with (self.subTest(verified=verified),
+                  patch.object(feedback, "fetch", side_effect=["unrelated", search]),
+                  patch.object(feedback, "livelib_edition_isbns", return_value=verified)):
+                result = feedback.livelib_feedback([title], authors, want_reviews=False, trusted_isbns={isbn},
+                                                   verified_edition_title=feedback.title_key(title))
+            self.assertEqual(result.key if result else None, expected)
+
     def test_yandex_preview_uses_matching_page_and_unique_isbn(self):
         book = "https://books.yandex.ru/books/collection-Ab12"
         template = ('<link rel="canonical" href="{}/read-online">'
@@ -335,6 +359,16 @@ class ChartFeedbackTest(unittest.TestCase):
                 self.assertEqual(row["text"], row["safe_text"])
                 self.assertIn(allowed, row["text"])
                 self.assertNotIn("SECRET", json.dumps(row))
+
+    def test_goodreads_reviews_keep_russian_and_english_previews(self):
+        body = '<div class="ReviewText__content">{}</div>'
+        texts = [
+            "这是一部非常有意思而且引人入胜的小说作品。",
+            "Мне понравился сюжет этой книги.",
+            "The plot was captivating throughout the novel.",
+        ]
+        reviews = feedback.html_reviews("".join(body.format(text) for text in texts), "Goodreads")
+        self.assertEqual([row["language"] for row in reviews], ["ru", "en"])
 
     def test_html_preview_drops_text_marked_by_ancestor_child_or_neighboring_button(self):
         for body in (

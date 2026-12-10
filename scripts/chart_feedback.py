@@ -513,8 +513,13 @@ def html_reviews(body, source):
         text = node.get_text(" ", strip=True)
         letters = [c for c in text if c.isalpha()]
         russian = sum("а" <= c.lower() <= "я" or c in "Ёё" for c in letters)
-        if not spoiler and (not letters or (russian * 2 >= len(letters)) != (language == "ru")):
-            continue
+        if not spoiler:
+            latin = sum("a" <= c.lower() <= "z" for c in letters)
+            if source == "Goodreads" and russian and russian * 2 >= len(letters):
+                language = "ru"
+            elif not letters or (russian * 2 >= len(letters)) != (language == "ru") or (
+                    source == "Goodreads" and latin * 2 < len(letters)):
+                continue
         item = review(source, language, text, spoiler=spoiler)
         if item and all(r["text"] != item["text"] for r in rows):
             rows.append(item)
@@ -579,7 +584,7 @@ def livelib_has_no_reviews(path, titles):
     return counts == {0}
 
 
-def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None, trusted_isbns=()):
+def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None, trusted_isbns=(), verified_edition_title=""):
     wanted = {title_key(title) for title in titles}
     matches = {}
     isbn_candidates = {}
@@ -623,11 +628,12 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
             if type(art_id) is not int or art_id <= 0:
                 art_id = None
             record = (path, row.get("stats"), False, art_id)
-            if path[1] == "book" and len(trusted_isbns) == 1 and (not names or names in authors):
+            if path[1] == "book" and len(trusted_isbns) == 1 and (
+                    not names or names in authors or title_key(row["title"]) == verified_edition_title):
                 numbers = isbns(row.get("isbn")) | isbns(row.get("isbns"))
-                if numbers == set(trusted_isbns):
+                if numbers == set(trusted_isbns) and (not names or names in authors):
                     record = (path, row.get("stats"), True, art_id)
-                elif not numbers:
+                elif not numbers or numbers == set(trusted_isbns):
                     isbn_candidates[key] = (record, title_key(row["title"]))
             if (by_isbn or names not in authors) and not record[2]:
                 report("identity", "ISBN_UNVERIFIED" if by_isbn else
@@ -790,6 +796,18 @@ def goodreads_feedback(titles, authors, *, want_rating=True, want_reviews=True, 
     return result
 
 
+def fantlab_exact_edition_isbns(work, book):
+    if not work or book.get("edition_relation") == "contents":
+        return set()
+    title = title_key(book.get("title"))
+    if not title or title != title_key(work.get("work_name")):
+        return set()
+    return {isbn for block in (work.get("editions_blocks") or {}).values()
+            for edition in block.get("list") or []
+            if edition.get("lang_code") == "ru" and title_key(edition.get("name")) == title
+            for isbn in isbns(edition.get("isbn"))}
+
+
 def known_metadata(work, book):
     year = work.get("work_year")
     result = {"fantlab_work_id": work["work_id"], "work_authors": work_author_names(work)[:24]}
@@ -935,8 +953,14 @@ def enrich_charts(books, previous=(), *, chart=""):
                     else:
                         lookup = livelib_feedback if source == "LiveLib" else goodreads_feedback
                         options = {"want_rating": want_rating, "want_reviews": want_reviews, "saved": current}
-                        if source == "LiveLib" and (trusted := isbns(book.get("russian_isbns"))):
-                            options["trusted_isbns"] = trusted
+                        if source == "LiveLib":
+                            trusted = isbns(book.get("russian_isbns"))
+                            if not trusted:
+                                trusted = fantlab_exact_edition_isbns(work, book)
+                                if len(trusted) == 1:
+                                    options["verified_edition_title"] = title_key(book.get("title"))
+                            if trusted:
+                                options["trusted_isbns"] = trusted
                         result = lookup(titles if source == "LiveLib" else titles[::-1], authors, **options)
                     if result is None:
                         report("feedback", "UNRESOLVED")
