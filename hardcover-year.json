@@ -11,8 +11,8 @@
         "Matt Dinniman"
       ],
       "published": "2020-09-10",
-      "rating": 4.3352229420731705,
-      "rating_count": 5248,
+      "rating": 4.335159077919604,
+      "rating_count": 5249,
       "isbns": [
         "9798217287161"
       ],
@@ -159,8 +159,8 @@
         "Andy Weir"
       ],
       "published": "2021-01-01",
-      "rating": 4.51281135157207,
-      "rating_count": 9796,
+      "rating": 4.512656935796673,
+      "rating_count": 9797,
       "isbns": [
         "9780593135204",
         "0593135202",
@@ -828,8 +828,8 @@
         "Matt Dinniman"
       ],
       "published": "2026-05-11",
-      "rating": 4.420343137254902,
-      "rating_count": 1224,
+      "rating": 4.419591836734694,
+      "rating_count": 1225,
       "isbns": [
         "9798217190065"
       ],
@@ -942,8 +942,8 @@
         "Matt Dinniman"
       ],
       "published": "2023-06-14",
-      "rating": 4.470871449205585,
-      "rating_count": 2077,
+      "rating": 4.470163618864293,
+      "rating_count": 2078,
       "isbns": [
         "9780593956014",
         "059395601X"
@@ -1478,8 +1478,8 @@
         "George Orwell"
       ],
       "published": "1949-06-08",
-      "rating": 4.25269219264134,
-      "rating_count": 10029,
+      "rating": 4.252840059790732,
+      "rating_count": 10035,
       "isbns": [
         "9780141036144",
         "0141036141",
@@ -2235,8 +2235,8 @@
         "Brandon Sanderson"
       ],
       "published": "2006-07-17",
-      "rating": 4.45821795080632,
-      "rating_count": 6139,
+      "rating": 4.457980456026059,
+      "rating_count": 6140,
       "isbns": [
         "9780765311788",
         "076531178X"
@@ -2392,8 +2392,8 @@
         "George Orwell"
       ],
       "published": "1945-08-17",
-      "rating": 4.102607342067713,
-      "rating_count": 7709,
+      "rating": 4.102308091286307,
+      "rating_count": 7712,
       "isbns": [
         "9780141036137",
         "0141036133",
@@ -3753,8 +3753,8 @@
         "Frank Herbert"
       ],
       "published": "1965-06-01",
-      "rating": 4.334597555836494,
-      "rating_count": 7119,
+      "rating": 4.334550561797752,
+      "rating_count": 7120,
       "isbns": [
         "9780441172719",
         "0441172717"
@@ -5028,8 +5028,8 @@
         "Martha Wells"
       ],
       "published": "2026-05-05",
-      "rating": 4.038116591928251,
-      "rating_count": 446,
+      "rating": 4.0369127516778525,
+      "rating_count": 447,
       "isbns": [
         "9781250827005",
         "1250827000",
@@ -6027,8 +6027,8 @@
         "Franz Kafka"
       ],
       "published": "1915-01-01",
-      "rating": 3.866354575656901,
-      "rating_count": 3311,
+      "rating": 3.8666968599033815,
+      "rating_count": 3312,
       "isbns": [
         "9780393347098",
         "0393347095",
@@ -6692,8 +6692,8 @@
         "Rebecca Yarros"
       ],
       "published": "2023-01-01",
-      "rating": 4.016342141863699,
-      "rating_count": 2876,
+      "rating": 4.016684045881126,
+      "rating_count": 2877,
       "isbns": [
         "9781649374172",
         "1649374178",
@@ -6852,8 +6852,8 @@
         "Ray Bradbury"
       ],
       "published": "1963-05-01",
-      "rating": 3.935253024365309,
-      "rating_count": 5869,
+      "rating": 3.934923339011925,
+      "rating_count": 5870,
       "isbns": [
         "9780007491568",
         "0007491565",
@@ -8603,8 +8603,8 @@
         "Douglas Adams"
       ],
       "published": "1979-10-12",
-      "rating": 4.289743209143536,
-      "rating_count": 6737,
+      "rating": 4.2897002077767885,
+      "rating_count": 6738,
       "isbns": [
         "9781529034523",
         "1529034523",
@@ -8731,8 +8731,8 @@
         "Emily Brontë"
       ],
       "published": "1847-11-24",
-      "rating": 3.6720475785896345,
-      "rating_count": 2354,
+      "rating": 3.672750424448217,
+      "rating_count": 2356,
       "isbns": [
         "9780393978896",
         "0393978893",
@@ -11843,8 +11843,8 @@
         "Paulo Coelho"
       ],
       "published": "1988-01-01",
-      "rating": 3.571839769728952,
-      "rating_count": 4169,
+      "rating": 3.571462829736211,
+      "rating_count": 4170,
       "isbns": [
         "9780060887964",
         "0060887966",
@@ -12005,8 +12005,8 @@
         "Agustina Bazterrica"
       ],
       "published": "2017-01-01",
-      "rating": 3.741809116809117,
-      "rating_count": 1404,
+      "rating": 3.7427046263345196,
+      "rating_count": 1405,
       "isbns": [
         "9781982150921",
         "1982150920",
@@ -12113,6 +12113,7 @@
         ],
         "checked_at": {
           "ФантЛаб": 1796899109,
+          "LiveLib": 1796899109,
           "Goodreads": 1796899109
         },
         "source_checks": {
@@ -12125,7 +12126,8 @@
           "LiveLib": {
             "key": "book:1018314739",
             "path": "/book/1018314739-tender-is-the-flesh-bazterrica-agustina",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_at": 1796913182
           },
           "Goodreads": {
             "key": "work:58496867",
