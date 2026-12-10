@@ -113,13 +113,15 @@ class ChartFeedbackTest(unittest.TestCase):
                 raise TimeoutError()
 
             with (self.subTest(fault=fault), patch.object(feedback, "_cooldowns", {}),
+                  patch.object(feedback.time, "time", return_value=1_000_000),
                   patch.object(feedback.time, "sleep", side_effect=sleep),
                   patch.object(feedback.time, "monotonic", side_effect=lambda: elapsed[0]),
                   patch.object(feedback, "urlopen", side_effect=unavailable) as request):
                 events = feedback.enrich_charts([book], [saved], chart="test")
                 self.assertEqual(book["feedback"]["ratings"], [confirmed])
                 self.assertEqual(book["feedback"]["reviews"], [preview])
-                self.assertEqual(book["feedback"]["source_checks"]["LiveLib"], check)
+                self.assertEqual(book["feedback"]["source_checks"]["LiveLib"],
+                                 dict(check, reviews_attempt_at=1_000_000))
                 statuses = {event["status"] for event in events if event["source"] == "LiveLib"}
                 self.assertIn(fault, statuses)
                 total = sum("livelib.ru" in call.args[0].full_url for call in request.call_args_list)
@@ -483,15 +485,46 @@ class ChartFeedbackTest(unittest.TestCase):
             self.assertEqual(book["feedback"]["ratings"], [entry])
             self.assertEqual(book["feedback"]["reviews"], [prior_review])
             lookup.return_value = feedback.Feedback("work:21", path, reviews=[])
-            feedback.enrich_charts([book], [dict(book)])
+            with patch.object(feedback.time, "time", return_value=100001 + feedback.REVIEWS_TTL):
+                feedback.enrich_charts([book], [dict(book)])
             checks = book["feedback"]["source_checks"]["Goodreads"]
-            self.assertEqual((checks["rating_at"], checks["reviews_at"]), (100000, 100001))
+            self.assertEqual((checks["rating_at"], checks["reviews_at"]), (100000, 100001 + feedback.REVIEWS_TTL))
             self.assertEqual(book["feedback"]["reviews"], [])
             older = dict(fresh, feedback={**fresh["feedback"], "source_checks": {"Goodreads": {"key": "work:21", "path": path}}})
             lookup.return_value = feedback.Feedback("work:22", path, rating=entry, rating_checked=True)
             feedback.enrich_charts([book], [older])
             self.assertEqual(book["feedback"]["reviews"], [])
             self.assertNotIn("reviews_at", book["feedback"]["source_checks"]["Goodreads"])
+
+    def test_review_attempts_are_weekly_even_without_a_review_or_match(self):
+        now = 1_000_000
+        week = 7 * 24 * 3600
+        path = "/book/show/11-title"
+        book = {"id": 1, "title": "A title", "author": "An author"}
+        entry = feedback.rating("Goodreads", "4.4", 30, path)
+        english = feedback.review("Goodreads", "en", "A review for an independently verified work.")
+        for result in (None, feedback.Feedback("work:21", path), feedback.Feedback("work:21", path, reviews=[]),
+                       feedback.Feedback("work:21", path, reviews=[english])):
+            with (self.subTest(result=result),
+                  patch.object(feedback.time, "time") as clock,
+                  patch.object(feedback, "fantlab_identity", return_value=None),
+                  patch.object(feedback, "livelib_feedback", return_value=None),
+                  patch.object(feedback, "goodreads_feedback", return_value=result) as lookup):
+                current = dict(book)
+                clock.return_value = now
+                feedback.enrich_charts([current])
+                self.assertTrue(lookup.call_args.kwargs["want_reviews"])
+                lookup.return_value = feedback.Feedback("work:21", path, rating=entry, rating_checked=True)
+                for delay in (24 * 3600, week - 1):
+                    clock.return_value = now + delay
+                    feedback.enrich_charts([current], [dict(current)])
+                    self.assertTrue(lookup.call_args.kwargs["want_rating"])
+                    self.assertFalse(lookup.call_args.kwargs["want_reviews"])
+                self.assertEqual(current["feedback"]["reviews"], [english] if result and result.reviews else [])
+                clock.return_value = now + week
+                feedback.enrich_charts([current], [dict(current)])
+                self.assertFalse(lookup.call_args.kwargs["want_rating"])
+                self.assertTrue(lookup.call_args.kwargs["want_reviews"])
 
 
 if __name__ == "__main__":

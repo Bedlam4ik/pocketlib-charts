@@ -36,7 +36,8 @@ LL_PATH = re.compile(r"/(work|book)/(\d{1,12})(-[\w-]+)?", re.ASCII)
 GR_PATH = re.compile(r"/book/show/\d{1,12}(?:[-.][^/?#]*)?", re.ASCII)
 GR_BOOK_PATH = re.compile(r"(?:/en)?/book/show/(\d{1,12})(?:[-.][^/?#]*)?", re.ASCII)
 MAX_GOODREADS_CANDIDATES = 6
-RATING_TTL = REVIEWS_TTL = 20 * 3600
+RATING_TTL = 20 * 3600
+REVIEWS_TTL = 7 * 24 * 3600
 
 
 @dataclass
@@ -869,7 +870,8 @@ def enrich_charts(books, previous=(), *, chart=""):
     def newest_check(book):
         saved = book.get("feedback") or {}
         return max((t for v in (saved.get("source_checks") or {}).values()
-                    for t in (v.get("rating_at", 0), v.get("reviews_at", 0))), default=0)
+                    for t in (v.get("rating_at", 0), v.get("reviews_at", 0),
+                              v.get("reviews_attempt_at", 0))), default=0)
 
     books, previous = list(books), list(previous)
     occurrences = Counter(identity(book) for book in books)
@@ -901,15 +903,19 @@ def enrich_charts(books, previous=(), *, chart=""):
                 reviews[source].append(preview)
         checks = {s: dict(v) for s, v in (saved.get("source_checks") or {}).items() if s in SOURCES}
         # Legacy Goodreads ratings were accepted without resolving the work ID.
-        if not (checks.get("Goodreads", {}).get("key") or "").startswith("work:"):
+        goodreads_check = checks.get("Goodreads", {})
+        goodreads_key = goodreads_check.get("key") or ""
+        if not goodreads_key.startswith("work:"):
             ratings.pop("Goodreads", None)
             reviews.pop("Goodreads", None)
-            checks.pop("Goodreads", None)
+            if goodreads_key:
+                checks.pop("Goodreads", None)
 
         def due_for(source):
             current = checks.get(source, {})
+            reviewed = max(current.get("reviews_at", 0), current.get("reviews_attempt_at", 0))
             return (now - current.get("rating_at", 0) >= RATING_TTL,
-                    now - current.get("reviews_at", 0) >= REVIEWS_TTL)
+                    not reviewed or now - reviewed >= REVIEWS_TTL)
 
         metadata_keys = ("first_publication_year", "edition_year", "genres", "description", "fantlab_work_id", "work_authors", "russian_edition")
         data = {k: saved[k] for k in metadata_keys if k in saved}
@@ -944,7 +950,9 @@ def enrich_charts(books, previous=(), *, chart=""):
                     if events is not None:
                         events.append({"source": source, "stage": "cache", "status": "CACHE_HIT"})
                     continue
-                current = checks.get(source, {})
+                current = checks.setdefault(source, {}) if want_reviews else checks.get(source, {})
+                if want_reviews:
+                    current["reviews_attempt_at"] = now
                 token = _trace.set((events, source) if events is not None else None)
                 try:
                     if source == "ФантЛаб":
@@ -979,12 +987,19 @@ def enrich_charts(books, previous=(), *, chart=""):
                     _trace.reset(token)
                 if result is None:
                     continue
+                if not result.key and not current.get("key"):
+                    continue
                 if result.key != current.get("key"):
                     ratings.pop(source, None)
                     reviews.pop(source, None)
                     checks.pop(source, None)
+                    attempt = current.get("reviews_attempt_at") if want_reviews or not current.get("key") else None
                     current = {}
+                    if attempt is not None:
+                        current["reviews_attempt_at"] = attempt
                 if not result.key:
+                    if want_reviews:
+                        checks[source] = current
                     continue
                 current.update(key=result.key, path=result.path)
                 if result.rating_checked:
