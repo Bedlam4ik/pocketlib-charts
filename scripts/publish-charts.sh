@@ -21,7 +21,7 @@ for attempt in 1 2 3; do
     if [ -n "${CHECK_CHART_INPUTS:-}" ] &&
        ! git diff --quiet "$base" FETCH_HEAD -- "${inputs[@]}" "$@"; then
       echo "Catalogue inputs or outputs changed on the target branch. Rebuild from the current branch before publishing." >&2
-      exit 1
+      exit 75
     fi
     if ! git rebase FETCH_HEAD; then
       git rebase --abort

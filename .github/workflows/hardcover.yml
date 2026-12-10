@@ -81,7 +81,7 @@ jobs:
       - name: Publish Hardcover data
         env:
           MOOD_RESULT: ${{ steps.mood.outcome }}
-          CHECK_CHART_INPUTS: weekly
+          HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
         run: |
           files=(hardcover-month.json hardcover-year.json)
           if [[ -f data/russian-editions.json.gz ]]; then files+=(data/russian-editions.json.gz); fi
@@ -89,7 +89,7 @@ jobs:
           if [[ "$MOOD_RESULT" == success ]]; then
             files+=(hardcover-mood.json.gz mood-sync data/.mood-last-refresh)
           fi
-          bash scripts/publish-charts.sh "${files[@]}"
+          bash scripts/publish-catalogue.sh weekly "${files[@]}"
       - uses: actions/cache/save@v4
         if: always() && steps.fantlab.outcome != 'skipped'
         with:

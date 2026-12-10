@@ -25,5 +25,5 @@ jobs:
         run: python3 scripts/update.py
       - name: Publish Hardcover charts
         env:
-          CHECK_CHART_INPUTS: hardcover
-        run: bash scripts/publish-charts.sh hardcover-month.json hardcover-year.json data/russian-editions.json.gz
+          HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
+        run: bash scripts/publish-catalogue.sh hardcover hardcover-month.json hardcover-year.json data/russian-editions.json.gz

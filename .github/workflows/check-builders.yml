@@ -28,6 +28,7 @@ jobs:
         run: |
           python3 -m compileall -q scripts tests
           bash -n scripts/publish-charts.sh
+          bash -n scripts/publish-catalogue.sh
           python3 -c "import backfill_snapshot, fantlab_catalog, publish_proxy_feed, proxy_watchdog, update, update_mood, update_other_charts"
       - name: Check paths used by the builders
         run: |
@@ -57,4 +58,6 @@ jobs:
               raise SystemExit("Invalid proxy feed")
           PY
       - name: Run unit tests without collecting catalogues
-        run: python3 -m unittest discover -s tests -p 'test_*.py'
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          bash tests/test_publish_catalogue.sh
