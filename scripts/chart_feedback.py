@@ -492,7 +492,7 @@ def adjacent_spoiler_control(node):
 
 def html_reviews(body, source):
     soup = body if isinstance(body, BeautifulSoup) else BeautifulSoup(body, "html.parser")
-    rows = []
+    rows, english = [], []
     for node in soup.find_all(["div", "section"]):
         if node.attrs is None:
             continue
@@ -521,11 +521,12 @@ def html_reviews(body, source):
                     source == "Goodreads" and latin * 2 < len(letters)):
                 continue
         item = review(source, language, text, spoiler=spoiler)
-        if item and all(r["text"] != item["text"] for r in rows):
-            rows.append(item)
+        preferred = rows if source != "Goodreads" or language == "ru" else english
+        if item and len(preferred) < 2 and all(r["text"] != item["text"] for r in preferred):
+            preferred.append(item)
         if len(rows) == 2:
             break
-    return rows
+    return (rows + english)[:2]
 
 
 def isbns(value):

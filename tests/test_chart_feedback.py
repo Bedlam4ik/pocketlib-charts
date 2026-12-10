@@ -369,6 +369,9 @@ class ChartFeedbackTest(unittest.TestCase):
         ]
         reviews = feedback.html_reviews("".join(body.format(text) for text in texts), "Goodreads")
         self.assertEqual([row["language"] for row in reviews], ["ru", "en"])
+        english_first = [texts[2], "This book has an unexpected ending.", *texts[:2]]
+        reviews = feedback.html_reviews("".join(body.format(text) for text in english_first), "Goodreads")
+        self.assertEqual([row["language"] for row in reviews], ["ru", "en"])
 
     def test_html_preview_drops_text_marked_by_ancestor_child_or_neighboring_button(self):
         for body in (
