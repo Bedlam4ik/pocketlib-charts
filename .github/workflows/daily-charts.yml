@@ -11,9 +11,6 @@ on:
         description: Check the published chart without cache or publishing
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths: [scripts/chart_feedback.py, scripts/update_other_charts.py, .github/workflows/daily-charts.yml]
   schedule:
     - cron: '11 8 * * *'
 permissions:

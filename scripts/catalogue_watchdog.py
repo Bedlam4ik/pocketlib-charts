@@ -46,6 +46,21 @@ def runs(repo, workflow, **filters):
     return rows
 
 
+def published_catalogues(repo, run_id, weekly):
+    required = ({"Publish FantLab progress before starting other sources", "Publish Hardcover data"}
+                if weekly else {"Publish Yandex data"})
+    raw = subprocess.check_output(
+        ["gh", "api", "--paginate", "--slurp", f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100"],
+        timeout=10,
+    )
+    pages = json.loads(raw)
+    if not isinstance(pages, list) or not pages or any(not isinstance(p["jobs"], list) for p in pages):
+        raise ValueError("Invalid workflow jobs")
+    succeeded = {step["name"] for page in pages for job in page["jobs"] for step in job["steps"]
+                 if step.get("conclusion") == "success"}
+    return required <= succeeded
+
+
 def check(repo, workflow, weekly, shared, now):
     slot = scheduled_slot(now, weekly)
     if now - slot < GRACE:
@@ -60,6 +75,11 @@ def check(repo, workflow, weekly, shared, now):
                 row.get("event") == "workflow_dispatch" and row.get("display_title") == marker):
             state = row.get("conclusion") or row["status"]
             return slot, f"slot already covered by run {row['id']} ({state})", False
+
+    for row in rows:
+        if (row.get("event") in {"push", "workflow_dispatch"} and row.get("conclusion") == "success"
+                and published_catalogues(repo, row["id"], weekly)):
+            return slot, f"catalogues already refreshed by run {row['id']}", False
 
     for candidate in (workflow, *shared):
         for status in ACTIVE_STATUSES:

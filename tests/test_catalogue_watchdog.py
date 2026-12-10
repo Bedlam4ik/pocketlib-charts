@@ -36,6 +36,27 @@ class CatalogueWatchdogTest(TestCase):
         with patch.object(watchdog, "runs", side_effect=lambda *a, **kw: rows if "created" in kw else []):
             self.assertTrue(watchdog.check("repo", "daily", False, (), utc(14, 10, 47))[2])
 
+    def test_successful_publication_counts_but_diagnostics_do_not(self):
+        for event, published in (("push", True), ("workflow_dispatch", True), ("workflow_dispatch", False)):
+            row = {"id": 22, "event": event, "display_title": "Daily", "conclusion": "success"}
+            with (self.subTest(event=event, published=published),
+                  patch.object(watchdog, "runs", side_effect=lambda *a, **kw: [row] if "created" in kw else []),
+                  patch.object(watchdog, "published_catalogues", return_value=published) as verify):
+                result = watchdog.check("repo", "daily", False, (), utc(14, 10, 47))
+                self.assertEqual(result[2], not published)
+                verify.assert_called_once_with("repo", 22, False)
+
+    def test_publication_requires_successful_steps(self):
+        import json
+        steps = [{"name": "Publish Yandex data", "conclusion": "skipped"},
+                 {"name": "Publish Hardcover data", "conclusion": "success"}]
+        jobs = [{"jobs": [{"steps": steps}]}]
+        with patch.object(watchdog.subprocess, "check_output", side_effect=lambda *a, **kw: json.dumps(jobs)):
+            self.assertFalse(watchdog.published_catalogues("repo", 1, False))
+            self.assertFalse(watchdog.published_catalogues("repo", 1, True))
+            steps[0]["conclusion"] = "success"
+            self.assertTrue(watchdog.published_catalogues("repo", 1, False))
+
     def test_weekly_defers_while_shared_collector_is_active(self):
         def runs(repo, workflow, **filters):
             return [{"id": 19}] if workflow == "hardcover-charts.yml" and filters.get("status") == "pending" else []
