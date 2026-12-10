@@ -37,8 +37,11 @@ class ProxyPublicationTest(unittest.TestCase):
             root = Path(folder)
             upstream, worker = root / "origin.git", root / "worker"
 
+            git_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
             def run(cwd, *args):
-                return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+                return subprocess.run(["git", *args], cwd=cwd, env=git_env,
+                                      check=True, capture_output=True, text=True).stdout.strip()
 
             run(root, "init", "--bare", str(upstream))
             run(root, "init", "-b", "main", "writer")
@@ -67,7 +70,8 @@ class ProxyPublicationTest(unittest.TestCase):
                     run(writer, "add", file, "parallel.txt")
                     run(writer, "commit", "-m", "Concurrent refresh")
                     run(writer, "push", "origin", "main")
-                return original("-C", str(worker), *args, env={**(env or os.environ), **identity}, data=data)
+                return original("-C", str(worker), *args, env={**git_env, **identity, **({"GIT_INDEX_FILE": env["GIT_INDEX_FILE"]} if env else {})},
+                                data=data)
 
             identity = {"GIT_AUTHOR_NAME": "Test", "GIT_COMMITTER_NAME": "Test",
                         "GIT_AUTHOR_EMAIL": "test@example.com", "GIT_COMMITTER_EMAIL": "test@example.com"}
@@ -77,10 +81,10 @@ class ProxyPublicationTest(unittest.TestCase):
                 publication.publish(local, "refs/heads/main")
                 publication.publish(local, "refs/heads/main")
             self.assertEqual(calls["push"], 2)
-            original("-C", str(worker), "fetch", "origin", "main")
-            self.assertEqual(json.loads(original("-C", str(worker), "show", f"FETCH_HEAD:{file}")),
+            run(worker, "fetch", "origin", "main")
+            self.assertEqual(json.loads(run(worker, "show", f"FETCH_HEAD:{file}")),
                              feed(monosans=part(12, "remote"), litport=part(10, "local")))
-            self.assertEqual(original("-C", str(worker), "show", "FETCH_HEAD:parallel.txt").decode().strip(), "other workflow")
+            self.assertEqual(run(worker, "show", "FETCH_HEAD:parallel.txt"), "other workflow")
 
 
 if __name__ == "__main__":

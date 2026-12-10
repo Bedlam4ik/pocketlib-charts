@@ -1,0 +1,60 @@
+name: Check catalogue builders
+on:
+  push:
+    branches: [main]
+    paths: &builder_paths
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/**'
+  pull_request:
+    paths: *builder_paths
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-builders-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test dependencies
+        run: python3 -m pip install requests beautifulsoup4 Pillow text-unidecode
+      - name: Check syntax and imports
+        run: |
+          python3 -m compileall -q scripts tests
+          bash -n scripts/publish-charts.sh
+          python3 -c "import backfill_snapshot, fantlab_catalog, publish_proxy_feed, proxy_watchdog, update, update_mood, update_other_charts"
+      - name: Check paths used by the builders
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from edition_archive import FILENAME, load_archive
+          from update_proxy_feed import OUT, load_feed
+
+          required = (
+              FILENAME,
+              "data/fantlab-curated.json",
+              "data/fantlab-native.json.gz",
+              "hardcover-month.json",
+              "hardcover-year.json",
+              "hardcover-mood.json.gz",
+              "mood-menu.json",
+              "mood-sync/index.json",
+              "yandex-week.json",
+              "nyt.json",
+              OUT,
+          )
+          missing = [str(path) for path in required if not Path(path).is_file()]
+          if missing:
+              raise SystemExit("Missing catalogue files: " + ", ".join(missing))
+          load_archive()
+          if load_feed(OUT)[1] != "valid":
+              raise SystemExit("Invalid proxy feed")
+          PY
+      - name: Run unit tests without collecting catalogues
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
