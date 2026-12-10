@@ -18,10 +18,12 @@ concurrency:
   cancel-in-progress: ${{ startsWith(github.event.head_commit.message, '[replace-refresh]') }}
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/cache/restore@v4
         with:
@@ -79,6 +81,7 @@ jobs:
       - name: Publish Hardcover data
         env:
           MOOD_RESULT: ${{ steps.mood.outcome }}
+          CHECK_CHART_INPUTS: weekly
         run: |
           files=(hardcover-month.json hardcover-year.json)
           if [[ -f data/russian-editions.json.gz ]]; then files+=(data/russian-editions.json.gz); fi

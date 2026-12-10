@@ -10,10 +10,12 @@ concurrency:
   group: hardcover-weekly
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Install chart dependencies
         run: python3 -m pip install requests beautifulsoup4 Pillow text-unidecode
@@ -22,4 +24,6 @@ jobs:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
         run: python3 scripts/update.py
       - name: Publish Hardcover charts
+        env:
+          CHECK_CHART_INPUTS: hardcover
         run: bash scripts/publish-charts.sh hardcover-month.json hardcover-year.json data/russian-editions.json.gz
