@@ -34,6 +34,11 @@ class ChartFeedbackTest(unittest.TestCase):
         self.assertTrue(got.rating_checked)
         self.assertIsNone(got.rating)
 
+        with patch.object(feedback, "fetch", side_effect=[body, ""]) as fetch:
+            feedback.livelib_feedback([row["title"]], authors, trusted_isbns={"9785002509997"})
+        fetch.assert_called_with("https://beta.livelib.ru/book/12/reviews", partial=True,
+                                 expected_livelib=("book", "12"))
+
     def test_livelib_multiple_verified_results_do_not_rank_by_votes(self):
         row = {"id": 12, "title": "Книга", "url": "/work/12", "authors": [{"full_name": "Иван Петров"}],
                "stats": {"rating": 8, "marks_count": 900}}

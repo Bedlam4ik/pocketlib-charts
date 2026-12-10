@@ -77,7 +77,7 @@ def fetch(url, *, partial=False, expected_book=None, expected_livelib=None):
             if expected_livelib is not None:
                 landing = urlsplit(response.geturl())
                 path = LL_PATH.fullmatch(re.sub(r"/reviews(?=-|/|$)", "", landing.path, count=1).rstrip("/"))
-                if landing.scheme != "https" or landing.hostname not in {"beta.livelib.ru", "www.livelib.ru", "livelib.ru"} or not path or path[1:3] != expected_livelib:
+                if landing.scheme != "https" or landing.hostname not in {"beta.livelib.ru", "www.livelib.ru", "livelib.ru"} or not path or path.group(1, 2) != expected_livelib:
                     status = "REDIRECT_ID_MISMATCH"
                     return ""
             limit = 2 << 20
@@ -499,7 +499,7 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
         result.rating_checked = result.rating is not None or stats.get("marks_count") == 0
     if want_reviews:
         url = f"https://beta.livelib.ru/{path[1]}/{path[2]}/reviews{path[3] or ''}"
-        body = fetch(url, partial=True, expected_livelib=path[1:3])
+        body = fetch(url, partial=True, expected_livelib=path.group(1, 2))
         if body:
             result.reviews = html_reviews(body, "LiveLib") or None
     return result
