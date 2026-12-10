@@ -1,10 +1,15 @@
 name: Weekly FantLab catalogue and Hardcover charts
+run-name: ${{ inputs.watchdog_slot && format('Catalogue watchdog {0}', inputs.watchdog_slot) || github.workflow }}
 on:
   push:
     branches: [main]
     paths: [scripts/fantlab_isbn.py, scripts/refresh_review.py]
   workflow_dispatch:
     inputs:
+      watchdog_slot:
+        description: Scheduled slot recovered by the catalogue watchdog (UTC)
+        type: string
+        default: ''
       retry_missing:
         description: Check unconfirmed editions before their next scheduled retry
         type: boolean

@@ -1,0 +1,42 @@
+name: Catalogue schedule watchdog
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report decisions without starting collectors
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/catalogue-watchdog.yml'
+      - 'scripts/catalogue_watchdog.py'
+      - 'tests/test_catalogue_watchdog.py'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: catalogue-schedule-watchdog
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check scheduled catalogue runs
+        env:
+          DISPATCH: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}
+        run: |
+          if [ "$DISPATCH" = true ]; then
+            python3 scripts/catalogue_watchdog.py --dispatch
+          else
+            python3 scripts/catalogue_watchdog.py
+          fi

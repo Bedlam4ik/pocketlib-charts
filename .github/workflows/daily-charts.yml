@@ -1,7 +1,12 @@
 name: Daily Yandex chart
+run-name: ${{ inputs.watchdog_slot && format('Catalogue watchdog {0}', inputs.watchdog_slot) || github.workflow }}
 on:
   workflow_dispatch:
     inputs:
+      watchdog_slot:
+        description: Scheduled slot recovered by the catalogue watchdog (UTC)
+        type: string
+        default: ''
       diagnostics_only:
         description: Check the published chart without cache or publishing
         type: boolean
