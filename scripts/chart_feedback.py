@@ -2,6 +2,9 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
+from contextvars import ContextVar
+from http.client import IncompleteRead
+from urllib.error import HTTPError, URLError
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, DecimalException, ROUND_HALF_UP
@@ -49,31 +52,72 @@ def goodreads_book_id(url):
     return int(match[1]) if match else None
 
 
+_trace = ContextVar("feedback_trace", default=None)
+
+
+def report(stage, status, **details):
+    trace = _trace.get()
+    if trace is not None:
+        events, source = trace
+        events.append({"source": source, "stage": stage, "status": status, **details})
+
+
 def fetch(url, *, partial=False, expected_book=None):
+    started = time.monotonic()
+    size, http_status = 0, None
+    status = "OK"
     try:
         request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PocketLib)",
                                        "Accept": "*/*"})
         with urlopen(request, timeout=6) as response:
+            http_status = response.status
             if expected_book is not None and goodreads_book_id(response.geturl()) != expected_book:
+                status = "REDIRECT_ID_MISMATCH"
                 return ""
+            limit = 2 << 20
             if not partial:
-                return response.read(2 << 20).decode("utf-8", errors="replace")
-            data = bytearray()
-            try:
-                while len(data) < 2 << 20 and (chunk := response.read1(64 << 10)):
-                    data.extend(chunk)
-            except OSError:
-                if not data:
-                    raise
+                data = response.read(limit + 1)
+                size = len(data)
+                if size > limit:
+                    status = "TRUNCATED"
+                    return ""
+            else:
+                data = bytearray()
+                try:
+                    while len(data) < limit and (chunk := response.read1(min(64 << 10, limit - len(data)))):
+                        data.extend(chunk)
+                except (OSError, IncompleteRead):
+                    status = "TRUNCATED"
+                    return ""
+                size = len(data)
+                if size == limit:
+                    status = "TRUNCATED"
+                    # A complete review may already be present in the prefix.
             return data.decode("utf-8", errors="replace")
+    except HTTPError as error:
+        http_status, status = error.code, f"HTTP_{error.code}"
+    except IncompleteRead:
+        status = "TRUNCATED"
+    except TimeoutError:
+        status = "TIMEOUT"
+    except URLError as error:
+        status = "TIMEOUT" if isinstance(error.reason, TimeoutError) else "NETWORK_ERROR"
     except OSError:
-        return ""
+        status = "NETWORK_ERROR"
+    finally:
+        report("transport", status, host=urlsplit(url).hostname, path=urlsplit(url).path,
+               http_status=http_status, bytes=size, elapsed_ms=round((time.monotonic()-started)*1000))
+    return ""
 
 
 def fetch_json(url):
+    body = fetch(url)
+    if not body:
+        return None
     try:
-        return json.loads(fetch(url))
+        return json.loads(body)
     except ValueError:
+        report("parse", "INVALID_JSON", path=urlsplit(url).path)
         return None
 
 
@@ -494,7 +538,7 @@ def identity(book):
     return tuple(title_key(t) for t in title_variants(book)), frozenset(names_for(book))
 
 
-def enrich_charts(books, previous=()):
+def enrich_charts(books, previous=(), *, chart=""):
     def newest_check(book):
         saved = book.get("feedback") or {}
         return max((t for v in (saved.get("source_checks") or {}).values()
@@ -508,9 +552,15 @@ def enrich_charts(books, previous=()):
     now = int(time.time())
 
     def build(book):
+        events = [] if chart else None
         key = identity(book)
         earlier = previous.get(key, {}) if occurrences[key] == 1 else {}
         saved = earlier.get("feedback") or {}
+        if saved and (title_key(book.get("title")) != title_key(earlier.get("title")) or
+                      names_for(book) != names_for(earlier)):
+            saved = {}
+            if events is not None:
+                events.append({"source": "", "stage": "cache", "status": "IDENTITY_CHANGED"})
         ratings = {}
         for row in saved.get("ratings", []):
             name = (row.get("label") or "").partition(" ")[2]
@@ -544,10 +594,14 @@ def enrich_charts(books, previous=()):
         if any(any(parts) for parts in due.values()) and titles and authors:
             work = None
             if not data.get("fantlab_work_id") or due["ФантЛаб"][0]:
+                token = _trace.set((events, "ФантЛаб") if events is not None else None)
                 try:
                     work = fantlab_identity(titles, authors)
                 except (ValueError, TypeError, KeyError, AttributeError):
+                    report("identity", "SCHEMA_CHANGED")
                     work = None
+                finally:
+                    _trace.reset(token)
             elif due["ФантЛаб"][1]:
                 work = {"work_id": data["fantlab_work_id"]}
             if work and "work_name" in work:
@@ -560,8 +614,11 @@ def enrich_charts(books, previous=()):
             for source in SOURCES:
                 want_rating, want_reviews = due[source]
                 if not (want_rating or want_reviews):
+                    if events is not None:
+                        events.append({"source": source, "stage": "cache", "status": "CACHE_HIT"})
                     continue
                 current = checks.get(source, {})
+                token = _trace.set((events, source) if events is not None else None)
                 try:
                     if source == "ФантЛаб":
                         if not work:
@@ -571,8 +628,20 @@ def enrich_charts(books, previous=()):
                         lookup = livelib_feedback if source == "LiveLib" else goodreads_feedback
                         result = lookup(titles if source == "LiveLib" else titles[::-1], authors,
                                         want_rating=want_rating, want_reviews=want_reviews, saved=current)
+                    if result is None:
+                        report("feedback", "UNRESOLVED")
+                    else:
+                        if want_rating:
+                            report("rating", "VERIFIED_RATING" if result.rating else
+                                   "VERIFIED_EMPTY" if result.rating_checked else "UNRESOLVED", key=result.key)
+                        if want_reviews:
+                            report("reviews", "VERIFIED_REVIEWS" if result.reviews else
+                                   "VERIFIED_EMPTY" if result.reviews == [] else "UNRESOLVED", key=result.key)
                 except (ValueError, TypeError, KeyError, AttributeError):
+                    report("parse", "SCHEMA_CHANGED")
                     continue
+                finally:
+                    _trace.reset(token)
                 if result is None:
                     continue
                 if result.key != current.get("key"):
@@ -602,5 +671,12 @@ def enrich_charts(books, previous=()):
         else:
             book.pop("feedback", None)
 
+        if events is not None:
+            if not titles or not authors:
+                events.append({"source": "", "stage": "identity", "status": "MISSING_METADATA"})
+            return [dict(event, chart=chart, book_url=book.get("url"), title=book.get("title"))
+                    for event in events]
+        return []
+
     with ThreadPoolExecutor(max_workers=4) as workers:
-        list(workers.map(build, books))
+        return [event for rows in workers.map(build, books) for event in rows]

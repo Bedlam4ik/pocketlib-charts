@@ -1,4 +1,5 @@
-"""Publish prepared NYT and Yandex book rankings."""
+"""Publish the prepared weekly Yandex book ranking."""
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -7,9 +8,9 @@ import re
 from urllib.parse import urljoin, urlparse
 
 from update import CATALOGUE_ERRORS, catalogue_html, plain_description, russian_text
+from chart_feedback import enrich_charts
 
 
-NYT = "https://bestseller.com.ru/tops/new-york-times-bestsellers/hardcover-fiction/current"
 YANDEX = "https://books.yandex.ru/section/all/popular-dn8StcVb"
 YANDEX_ALIAS = "https://books.yandex.ru/books/s-popular"
 VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
@@ -72,13 +73,6 @@ def source_link(base, raw, domain, prefix="/"):
     return ""
 
 
-def nyt_title(value):
-    match = re.fullmatch(r"(.+?) \((.+)\)", value)
-    if match and russian_text(match[1]) != russian_text(match[2]):
-        return (match[1], match[2]) if russian_text(match[1]) else (match[2], match[1])
-    return value, value
-
-
 def yandex_reactions(page):
     def emotion_class(node, part):
         return any(value.startswith("Emotion-module__") and value.endswith("__" + part)
@@ -106,53 +100,13 @@ def yandex_reactions(page):
     return reactions
 
 
-def book_metadata(url, source):
+def book_metadata(url):
     try:
         page = Page(catalogue_html(url))
     except CATALOGUE_ERRORS:
         return "", {}
-    if source == "nyt":
-        section = next((n for n in nodes(page.nodes) if n[1].get("id") == "descr"), None)
-        if section:
-            return node_text(next((n for n in nodes(section[2]) if has_class(n, "bs-prose")), None)), {}
-    else:
-        annotation = next((n for n in nodes(page.nodes) if n[1].get("data-test-id") == "EXPANDABLE_TEXT"), None)
-        return node_text(annotation), yandex_reactions(page)
-    return "", {}
-
-
-def nyt_chart():
-    page = Page(catalogue_html(NYT))
-    revision = ""
-    books = []
-    for node in nodes(page.nodes):
-        if not revision and has_class(node, "ttl"):
-            date = re.search(r"Выпуск\s+(\d{4}-\d{2}-\d{2})", node_text(node))
-            if date:
-                revision = date[1]
-        if node[0] != "article" or not has_class(node, "bs-rankrow"):
-            continue
-        fields = {value: next((n for n in nodes(node[2]) if has_class(n, "bs-rankrow__"+value)), None)
-                  for value in ("title", "author", "note", "cover")}
-        location = fields["title"] or fields["cover"]
-        if not location:
-            continue
-        link = location if location[0] == "a" else next((n for n in nodes(location[2]) if n[0] == "a"), None)
-        url = source_link(NYT, link[1].get("href") if link else "", "bestseller.com.ru", "/book/")
-        title, original = nyt_title(node_text(fields["title"]))
-        artwork = list(nodes(fields["cover"][2])) if fields["cover"] else []
-        # The picture element declares a larger rendition for the same cover.
-        picture = next((n[1].get("srcset") for n in artwork if n[0] == "source" and n[1].get("srcset")), None)
-        img = next((n[1] for n in artwork if n[0] == "img"), {})
-        cover = source_link(NYT, picture or img.get("data-src") or img.get("src"), "bestseller.com.ru")
-        if title and url:
-            books.append({"title": title, "original_title": original, "url": url, "cover_url": cover,
-                          "author": nyt_title(node_text(fields["author"]))[0], "description": node_text(fields["note"])})
-        if len(books) == 15:
-            break
-    if not revision or len(books) < 12:
-        raise ValueError("Bestseller did not return a complete NYT issue")
-    return books, revision
+    annotation = next((n for n in nodes(page.nodes) if n[1].get("data-test-id") == "EXPANDABLE_TEXT"), None)
+    return node_text(annotation), yandex_reactions(page)
 
 
 def yandex_chart():
@@ -212,7 +166,7 @@ def publish(source, loader):
         previous_complete = previous_description and not previous_description.endswith(("...", "…"))
         description, reactions = ("", {})
         if source == "yandex-week" or missing_description and not previous_complete:
-            description, reactions = book_metadata(book["url"], source)
+            description, reactions = book_metadata(book["url"])
         if source == "yandex-week":
             counts = [{"label": label, "count": count} for label, count in reactions.items()]
             book["reaction_counts"] = counts or saved.get("reaction_counts", [])
@@ -238,23 +192,28 @@ def publish(source, loader):
         list(workers.map(prepare, books))
     if len({book["url"] for book in books}) != len(books):
         raise ValueError(f"Duplicate books in the {source} chart")
-    from chart_feedback import enrich_charts
-    enrich_charts(books, previous.get("books", []))
+    collect_feedback(books, previous.get("books", []))
     feed = {"schema_version": 1, "source": source, "revision": revision, "books": books}
     filename.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Published {source}: {len(books)} books")
 
 
+def collect_feedback(books, previous=()):
+    events = enrich_charts(books, previous, chart="yandex-week")
+    Path("yandex-feedback-diagnostics.jsonl").write_text(
+        "".join(json.dumps(event, ensure_ascii=False) + "\n" for event in events), encoding="utf-8")
+    rated = sum(bool((book.get("feedback") or {}).get("ratings")) for book in books)
+    reviewed = sum(bool((book.get("feedback") or {}).get("reviews")) for book in books)
+    print(f"Yandex feedback: {rated}/{len(books)} with ratings, {reviewed}/{len(books)} with reviews")
+
+
 if __name__ == "__main__":
-    failures = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        jobs = {source: pool.submit(publish, source, loader) for source, loader in
-                (("nyt", nyt_chart), ("yandex-week", yandex_chart))}
-        for source, job in jobs.items():
-            try:
-                job.result()
-            except CATALOGUE_ERRORS as error:
-                failures.append(source)
-                print(f"{source}: {error}")
-    if failures:
-        raise SystemExit(f"Failed to refresh: {', '.join(failures)}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--diagnostics-only", action="store_true")
+    if parser.parse_args().diagnostics_only:
+        books = json.loads(Path("yandex-week.json").read_text(encoding="utf-8"))["books"]
+        for book in books:
+            book.pop("feedback", None)
+        collect_feedback(books)
+    else:
+        publish("yandex-week", yandex_chart)
