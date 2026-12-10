@@ -13,7 +13,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 252
+          "count": 253
         },
         {
           "label": "Не советую",
@@ -25,7 +25,7 @@
         }
       ],
       "reactions": {
-        "recommend": 252,
+        "recommend": 253,
         "do_not_recommend": 35
       },
       "description_source": "Яндекс Книги",
@@ -482,7 +482,66 @@
         "recommend": 8,
         "do_not_recommend": 3
       },
-      "description_source": "Яндекс Книги"
+      "description_source": "Яндекс Книги",
+      "feedback": {
+        "fantlab_work_id": 2499550,
+        "work_authors": [
+          "Мюриель Барбери",
+          "Muriel Barbery"
+        ],
+        "genres": "",
+        "description": "«Томас» — современный роман о родственниках и друзьях, которые после смерти близкого человека сталкиваются с невысказанными обидами и общим прошлым. После похорон нидерландского писателя Томаса Хелдера родственники и друзья собираются в родовом доме. За поминальным вечером они вспоминают не только его, но и других ушедших, возвращаются к событиям, о которых годами не говорили. Среди гостей — подруга детства покойного, давно исчезнувшая из жизни близких. Её возвращение делает встречу особенно непростой: рядом снова оказываются люди, с которыми осталось слишком много недосказанного.",
+        "first_publication_year": "2024",
+        "ratings": [
+          {
+            "label": "2,94 Goodreads",
+            "vote_count": 191,
+            "stars": 294,
+            "source_url": "/book/show/209914782-thomas-helder",
+            "source_work_id": 216127148,
+            "source_book_id": 209914782,
+            "scope": "work"
+          }
+        ],
+        "reviews": [
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "Thomas Helder is a stand-alone novel by French novelist and philosophy teacher, Muriel Barbery. It is translated by Alison Anderson. Knowing he…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          },
+          {
+            "source": "Goodreads",
+            "language": "en",
+            "author": "",
+            "text": "A few thought-provoking statements and images to envision, but creating a novel from one room and one evening requires more inventiveness. Muriel…",
+            "spoiler": false,
+            "safe_text": "",
+            "prepared": true
+          }
+        ],
+        "checked_at": {
+          "ФантЛаб": 1796899523,
+          "Goodreads": 1796899523
+        },
+        "source_checks": {
+          "ФантЛаб": {
+            "key": "work:2499550",
+            "path": "",
+            "rating_at": 1796899523,
+            "reviews_at": 1796899523
+          },
+          "Goodreads": {
+            "key": "work:216127148",
+            "path": "/book/show/209914782-thomas-helder",
+            "rating_at": 1796899523,
+            "reviews_at": 1796899523
+          }
+        }
+      }
     },
     {
       "title": "Осень со вкусом кофе. Коллекция уютных историй",
@@ -686,12 +745,13 @@
           "count": 5
         },
         {
-          "label": "Весело",
+          "label": "Не советую",
           "count": 4
         }
       ],
       "reactions": {
-        "recommend": 74
+        "recommend": 74,
+        "do_not_recommend": 4
       },
       "description_source": "Яндекс Книги",
       "feedback": {
