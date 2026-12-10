@@ -1,5 +1,9 @@
 import json
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from email.message import Message
+from threading import Event, Lock
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 import chart_feedback as feedback
@@ -7,6 +11,125 @@ from update_other_charts import preview_isbn
 
 
 class ChartFeedbackTest(unittest.TestCase):
+    def test_retry_after_seconds_and_http_date(self):
+        with patch.object(feedback.time, "time", return_value=0):
+            self.assertEqual(feedback.retry_after("1"), 1)
+            self.assertEqual(feedback.retry_after("Thu, 01 Jan 1970 00:00:09 GMT"), 9)
+            self.assertIsNone(feedback.retry_after("invalid"))
+
+    def test_retries_honor_cooldown_and_do_not_retry_forbidden(self):
+        elapsed = [100.0]
+        sleeps = []
+
+        def sleep(delay):
+            sleeps.append(delay)
+            elapsed[0] += delay
+
+        url = feedback.LIVELIB + "/search"
+        cases = [
+            (("", "HTTP_429", 1), ("{}", "OK", None), "{}", [1]),
+            (("", "HTTP_503", 1), ("{}", "OK", None), "{}", [1]),
+            (("", "HTTP_403", None), None, "", []),
+            (("", "TIMEOUT", None), ("{}", "OK", None), "{}", [0.25]),
+        ]
+        for initial, following, expected, delays in cases:
+            sleeps.clear()
+            responses = [initial, following] if following else [initial]
+            with (self.subTest(status=initial[1]), patch.object(feedback, "_cooldowns", {}),
+                  patch.object(feedback.time, "monotonic", side_effect=lambda: elapsed[0]),
+                  patch.object(feedback.time, "sleep", side_effect=sleep),
+                  patch.object(feedback.random, "uniform", return_value=0.25),
+                  patch.object(feedback, "fetch_once", side_effect=responses) as request):
+                self.assertEqual(feedback.fetch(url), expected)
+                self.assertEqual(request.call_count, len(responses))
+                self.assertEqual(sleeps, delays)
+
+    def test_source_slots_cover_www_and_beta_hosts(self):
+        occupied, release = Event(), Event()
+        started = Event()
+        active = 0
+        lock = Lock()
+        main = feedback.LIVELIB + "/search"
+        beta = "https://beta.livelib.ru/book/1"
+
+        def response(*args):
+            nonlocal active
+            with lock:
+                active += 1
+                if active == 2:
+                    occupied.set()
+                self.assertLessEqual(active, 2)
+            try:
+                self.assertTrue(release.wait(3))
+                return "{}", "OK", None
+            finally:
+                with lock:
+                    active -= 1
+
+        def queued():
+            started.set()
+            return feedback.fetch(beta)
+
+        with (patch.object(feedback, "_cooldowns", {}), patch.object(feedback, "fetch_once", side_effect=response) as request,
+              ThreadPoolExecutor(max_workers=3) as workers):
+            first = [workers.submit(feedback.fetch, url) for url in (main, beta)]
+            try:
+                self.assertTrue(occupied.wait(2))
+                third = workers.submit(queued)
+                self.assertTrue(started.wait(2))
+                self.assertEqual(request.call_count, 2)
+            finally:
+                release.set()
+            self.assertEqual([f.result() for f in (*first, third)], ["{}", "{}", "{}"])
+
+    def test_expired_book_budget_stops_network(self):
+        with patch.object(feedback, "urlopen") as request:
+            token = feedback._deadline.set(feedback.time.monotonic() - 1)
+            try:
+                self.assertEqual(feedback.fetch(feedback.GOODREADS), "")
+            finally:
+                feedback._deadline.reset(token)
+            request.assert_not_called()
+
+    def test_transient_errors_keep_verified_ratings_reviews_and_checks(self):
+        book = {"title": "Example Book", "author": "Example Author", "url": "https://example.com/book"}
+        confirmed = feedback.rating("LiveLib", "4.0", 15, "/book/11")
+        preview = feedback.review("LiveLib", "ru", "This review was verified by the previous run.")
+        check = {"key": "book:11", "path": "/book/11", "rating_at": 1, "reviews_at": 2}
+        saved = dict(book, feedback={"ratings": [confirmed], "reviews": [preview],
+                                     "source_checks": {"LiveLib": check}})
+        headers = Message()
+        headers["Retry-After"] = "120"
+
+        for fault in ("HTTP_429", "TIMEOUT"):
+            elapsed = [100.0]
+
+            def sleep(delay):
+                elapsed[0] += delay
+
+            def unavailable(request, **kwargs):
+                if fault == "HTTP_429" and "livelib.ru" in request.full_url:
+                    raise HTTPError(request.full_url, 429, "Too Many Requests", headers, None)
+                raise TimeoutError()
+
+            with (self.subTest(fault=fault), patch.object(feedback, "_cooldowns", {}),
+                  patch.object(feedback.time, "sleep", side_effect=sleep),
+                  patch.object(feedback.time, "monotonic", side_effect=lambda: elapsed[0]),
+                  patch.object(feedback, "urlopen", side_effect=unavailable) as request):
+                events = feedback.enrich_charts([book], [saved], chart="test")
+                self.assertEqual(book["feedback"]["ratings"], [confirmed])
+                self.assertEqual(book["feedback"]["reviews"], [preview])
+                self.assertEqual(book["feedback"]["source_checks"]["LiveLib"], check)
+                statuses = {event["status"] for event in events if event["source"] == "LiveLib"}
+                self.assertIn(fault, statuses)
+                total = sum("livelib.ru" in call.args[0].full_url for call in request.call_args_list)
+                if fault == "HTTP_429":
+                    self.assertIn("RETRY_DEFERRED", statuses)
+                    self.assertEqual(total, 1)
+                else:
+                    self.assertEqual(total, feedback.MAX_ATTEMPTS)
+
+
     def test_fantlab_verifies_alternate_title_and_name_variant(self):
         titles = ["Пример романа"]
         authors = {feedback.author_key("Мюриэль Барбери")}

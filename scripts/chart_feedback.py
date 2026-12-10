@@ -2,16 +2,20 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
+from contextlib import contextmanager
 from contextvars import ContextVar
 from http.client import IncompleteRead
 from urllib.error import HTTPError, URLError
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, DecimalException, ROUND_HALF_UP
+from email.utils import parsedate_to_datetime
 from html import unescape
 import json
+import random
 import re
 import time
+from threading import BoundedSemaphore, Lock
 from urllib.parse import quote_plus, urlsplit
 from urllib.request import Request, urlopen
 
@@ -62,46 +66,140 @@ def report(stage, status, **details):
         events.append({"source": source, "stage": stage, "status": status, **details})
 
 
-def fetch(url, *, partial=False, expected_book=None, expected_livelib=None):
+REQUEST_TIMEOUT = 6
+BOOK_REQUEST_BUDGET = 45
+MAX_ATTEMPTS = 3
+MAX_INLINE_WAIT = 2
+RETRYABLE = {"TIMEOUT", "NETWORK_ERROR", *(f"HTTP_{code}" for code in (429, 500, 502, 503, 504))}
+
+_deadline = ContextVar("feedback_request_deadline", default=None)
+_source_limits = {domain: BoundedSemaphore(2) for domain in
+                  ("fantlab.ru", "livelib.ru", "goodreads.com", "yandex.ru")}
+_cooldowns = {}
+_cooldown_lock = Lock()
+
+
+@contextmanager
+def book_request_budget(seconds=BOOK_REQUEST_BUDGET):
+    token = _deadline.set(time.monotonic() + seconds)
+    try:
+        yield
+    finally:
+        _deadline.reset(token)
+
+
+def retry_after(value):
+    if not value:
+        return None
+    value = value.strip()
+    try:
+        if re.fullmatch(r"[0-9]{1,12}", value):
+            return int(value)
+        stamp = parsedate_to_datetime(value)
+        return max(0, stamp.timestamp() - time.time()) if stamp.tzinfo else None
+    except (ValueError, OverflowError, OSError):
+        return None
+
+
+def fetch(url, *, partial=False, expected_book=None, expected_livelib=None, limit=2 << 20):
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    source = next((domain for domain in _source_limits if host == domain or host.endswith("." + domain)), host)
+    slot = _source_limits.get(source)
+    deadline = _deadline.get()
+    if deadline is None:
+        deadline = time.monotonic() + REQUEST_TIMEOUT * MAX_ATTEMPTS
+    not_before = 0
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        while True:
+            now = time.monotonic()
+            with _cooldown_lock:
+                wait = max(not_before, _cooldowns.get(source, 0)) - now
+            if now >= deadline:
+                report("transport", "BOOK_BUDGET_EXHAUSTED", host=host, path=parts.path)
+                return ""
+            if wait > MAX_INLINE_WAIT or now + wait >= deadline:
+                report("transport", "RETRY_DEFERRED", host=host, path=parts.path, retry_in=round(wait, 3))
+                return ""
+            if wait > 0:
+                time.sleep(wait)
+                continue
+            if slot is not None and not slot.acquire(timeout=deadline - now):
+                report("transport", "BOOK_BUDGET_EXHAUSTED", host=host, path=parts.path)
+                return ""
+            with _cooldown_lock:
+                cooling_down = _cooldowns.get(source, 0) > time.monotonic()
+            if not cooling_down:
+                break
+            if slot is not None:
+                slot.release()
+
+        try:
+            body, status, after = fetch_once(url, partial, expected_book, expected_livelib, limit, deadline, attempt)
+            wait = max(after or 0, random.uniform(0.2, 0.4) * 2 ** (attempt - 1))
+            if status == "HTTP_429" or (status in RETRYABLE and after is not None):
+                with _cooldown_lock:
+                    _cooldowns[source] = max(_cooldowns.get(source, 0), time.monotonic() + wait)
+        finally:
+            if slot is not None:
+                slot.release()
+        if body or status not in RETRYABLE:
+            return body
+        not_before = time.monotonic() + wait
+    return ""
+
+
+def fetch_once(url, partial, expected_book, expected_livelib, limit, deadline, attempt):
     started = time.monotonic()
+    deadline = min(deadline, started + REQUEST_TIMEOUT)
     size, http_status = 0, None
     status = "OK"
+    after = None
     try:
         request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PocketLib)",
                                        "Accept": "*/*"})
-        with urlopen(request, timeout=6) as response:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            status = "BOOK_BUDGET_EXHAUSTED"
+            return "", status, after
+        with urlopen(request, timeout=min(REQUEST_TIMEOUT, remaining)) as response:
             http_status = response.status
             if expected_book is not None and goodreads_book_id(response.geturl()) != expected_book:
                 status = "REDIRECT_ID_MISMATCH"
-                return ""
+                return "", status, after
             if expected_livelib is not None:
                 landing = urlsplit(response.geturl())
                 path = LL_PATH.fullmatch(re.sub(r"/reviews(?=-|/|$)", "", landing.path, count=1).rstrip("/"))
                 if landing.scheme != "https" or landing.hostname not in {"beta.livelib.ru", "www.livelib.ru", "livelib.ru"} or not path or path.group(1, 2) != expected_livelib:
                     status = "REDIRECT_ID_MISMATCH"
-                    return ""
-            limit = 2 << 20
-            if not partial:
-                data = response.read(limit + 1)
+                    return "", status, after
+            data = bytearray()
+            maximum = limit if partial else limit + 1
+            while len(data) < maximum:
+                if time.monotonic() >= deadline:
+                    status = "TIMEOUT"
+                    return "", status, after
+                chunk = response.read1(min(64 << 10, maximum - len(data)))
+                if not chunk:
+                    if getattr(response, "length", None):
+                        status = "TRUNCATED"
+                        return "", status, after
+                    break
+                data.extend(chunk)
                 size = len(data)
-                if size > limit:
-                    status = "TRUNCATED"
-                    return ""
-            else:
-                data = bytearray()
-                try:
-                    while len(data) < limit and (chunk := response.read1(min(64 << 10, limit - len(data)))):
-                        data.extend(chunk)
-                except (OSError, IncompleteRead):
-                    status = "TRUNCATED"
-                    return ""
-                size = len(data)
-                if size == limit:
-                    status = "TRUNCATED"
-                    # A complete review may already be present in the prefix.
-            return data.decode("utf-8", errors="replace")
+            if time.monotonic() >= deadline:
+                status = "TIMEOUT"
+                return "", status, after
+            if size > limit or partial and size == limit:
+                status = "TRUNCATED"
+                if not partial:
+                    return "", status, after
+                # A complete review may already be present in the prefix.
+            return data.decode("utf-8", errors="replace"), status, after
     except HTTPError as error:
         http_status, status = error.code, f"HTTP_{error.code}"
+        after = retry_after(error.headers.get("Retry-After")) if error.headers is not None else None
+        error.close()
     except IncompleteRead:
         status = "TRUNCATED"
     except TimeoutError:
@@ -112,8 +210,8 @@ def fetch(url, *, partial=False, expected_book=None, expected_livelib=None):
         status = "NETWORK_ERROR"
     finally:
         report("transport", status, host=urlsplit(url).hostname, path=urlsplit(url).path,
-               http_status=http_status, bytes=size, elapsed_ms=round((time.monotonic()-started)*1000))
-    return ""
+               http_status=http_status, bytes=size, attempt=attempt, retry_after=after, elapsed_ms=round((time.monotonic()-started)*1000))
+    return "", status, after
 
 
 def fetch_json(url):
@@ -856,5 +954,9 @@ def enrich_charts(books, previous=(), *, chart=""):
                     for event in events]
         return []
 
+    def build_with_budget(book):
+        with book_request_budget():
+            return build(book)
+
     with ThreadPoolExecutor(max_workers=4) as workers:
-        return [event for rows in workers.map(build, books) for event in rows]
+        return [event for rows in workers.map(build_with_budget, books) for event in rows]

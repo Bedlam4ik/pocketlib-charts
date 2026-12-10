@@ -7,14 +7,21 @@ import json
 import re
 from urllib.parse import urljoin, urlparse
 
-from update import CATALOGUE_ERRORS, catalogue_html, plain_description, russian_text
-from chart_feedback import enrich_charts, isbns, title_key
+from update import CATALOGUE_ERRORS, plain_description, russian_text
+from chart_feedback import book_request_budget, enrich_charts, fetch, isbns, title_key
 
 
 YANDEX = "https://books.yandex.ru/section/all/popular-dn8StcVb"
 YANDEX_ALIAS = "https://books.yandex.ru/books/s-popular"
 VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
 
+
+
+def catalogue_html(url):
+    body = fetch(url, limit=4 << 20)
+    if not body:
+        raise OSError("Yandex did not return a complete page")
+    return body
 
 class Page(HTMLParser):
     def __init__(self, raw):
@@ -211,7 +218,8 @@ def publish():
         missing_description = not text or text.endswith(("...", "…"))
         previous_description = saved.get("description", "")
         previous_complete = previous_description and not previous_description.endswith(("...", "…"))
-        description, reactions, editions = book_metadata(book["url"], book["title"])
+        with book_request_budget(15):
+            description, reactions, editions = book_metadata(book["url"], book["title"])
         if editions:
             book["russian_isbns"] = editions
         counts = [{"label": label, "count": count} for label, count in reactions.items()]
@@ -261,7 +269,8 @@ if __name__ == "__main__":
         def refresh_for_diagnostics(book):
             book.pop("feedback", None)
             book.pop("russian_isbns", None)
-            _, _, editions = book_metadata(book["url"], book["title"])
+            with book_request_budget(15):
+                _, _, editions = book_metadata(book["url"], book["title"])
             if editions:
                 book["russian_isbns"] = editions
 
