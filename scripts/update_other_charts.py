@@ -8,7 +8,7 @@ import re
 from urllib.parse import urljoin, urlparse
 
 from update import CATALOGUE_ERRORS, catalogue_html, plain_description, russian_text
-from chart_feedback import enrich_charts
+from chart_feedback import enrich_charts, isbns, title_key
 
 
 YANDEX = "https://books.yandex.ru/section/all/popular-dn8StcVb"
@@ -100,13 +100,27 @@ def yandex_reactions(page):
     return reactions
 
 
-def book_metadata(url):
+def book_metadata(url, title):
     try:
         page = Page(catalogue_html(url))
     except CATALOGUE_ERRORS:
-        return "", {}
+        return "", {}, []
     annotation = next((n for n in nodes(page.nodes) if n[1].get("data-test-id") == "EXPANDABLE_TEXT"), None)
-    return node_text(annotation), yandex_reactions(page)
+    editions = set()
+    for node in nodes(page.nodes):
+        if node[0] != "script" or node[1].get("type") != "application/ld+json":
+            continue
+        try:
+            value = json.loads("".join(part for part in node[2] if isinstance(part, str)))
+        except ValueError:
+            continue
+        candidates = value if isinstance(value, list) else [value]
+        for entry in candidates:
+            if (isinstance(entry, dict) and entry.get("@type") == "Book" and
+                    isinstance(entry.get("name"), str) and title_key(entry["name"]) == title_key(title)):
+                editions.update(isbns(entry.get("isbn")))
+    # Multiple distinct ISBNs can describe different editions.
+    return node_text(annotation), yandex_reactions(page), sorted(editions) if len(editions) == 1 else []
 
 
 def yandex_chart():
@@ -148,33 +162,33 @@ def yandex_chart():
     raise ValueError("Incomplete Yandex weekly chart: " + "; ".join(diagnostics))
 
 
-def publish(source, loader):
+def publish():
+    source = "yandex-week"
     filename = Path(f"{source}.json")
     previous = json.loads(filename.read_text(encoding="utf-8")) if filename.exists() else {}
-    books, revision = loader()
+    books, revision = yandex_chart()
     if revision and revision < previous.get("revision", ""):
         return
     old = {b["url"]: b for b in previous.get("books", [])}
 
     def prepare(book):
-        site = "Яндекс Книги" if source == "yandex-week" else "Bestseller"
+        site = "Яндекс Книги"
         description_source = site
         text = book["description"]
         saved = old.get(book["url"], {})
         missing_description = not text or text.endswith(("...", "…"))
         previous_description = saved.get("description", "")
         previous_complete = previous_description and not previous_description.endswith(("...", "…"))
-        description, reactions = ("", {})
-        if source == "yandex-week" or missing_description and not previous_complete:
-            description, reactions = book_metadata(book["url"])
-        if source == "yandex-week":
-            counts = [{"label": label, "count": count} for label, count in reactions.items()]
-            book["reaction_counts"] = counts or saved.get("reaction_counts", [])
-            if reactions:
-                fields = {"Советую": "recommend", "Не советую": "do_not_recommend"}
-                book["reactions"] = {fields[label]: count for label, count in reactions.items() if label in fields}
-            else:
-                book["reactions"] = saved.get("reactions", {})
+        description, reactions, editions = book_metadata(book["url"], book["title"])
+        if editions:
+            book["russian_isbns"] = editions
+        counts = [{"label": label, "count": count} for label, count in reactions.items()]
+        book["reaction_counts"] = counts or saved.get("reaction_counts", [])
+        if reactions:
+            fields = {"Советую": "recommend", "Не советую": "do_not_recommend"}
+            book["reactions"] = {fields[label]: count for label, count in reactions.items() if label in fields}
+        else:
+            book["reactions"] = saved.get("reactions", {})
         if missing_description:
             if previous_complete:
                 book["description"] = previous_description
@@ -216,4 +230,4 @@ if __name__ == "__main__":
             book.pop("feedback", None)
         collect_feedback(books)
     else:
-        publish("yandex-week", yandex_chart)
+        publish()

@@ -6,6 +6,42 @@ import chart_feedback as feedback
 
 
 class ChartFeedbackTest(unittest.TestCase):
+    def test_fantlab_verifies_alternate_title_and_name_variant(self):
+        titles = ["Пример романа"]
+        authors = {feedback.author_key("Мюриэль Барбери")}
+        hit = {"doc": 12, "rusname": "Другое название", "altname": "Пример романа; Ещё один вариант",
+               "all_autor_rusname": "Мюриель Барбери"}
+        author = {"type": "autor", "name": "Мюриель Барбери", "name_orig": "Muriel Barbery"}
+        work = {"work_id": 12, "work_name": "Другое название", "work_name_alts": titles,
+                "work_name_orig": "Original title", "authors": [author]}
+        with patch.object(feedback, "fetch_json", side_effect=[[hit], work]):
+            self.assertEqual(feedback.fantlab_identity(titles, authors), work)
+        with patch.object(feedback, "fetch_json", side_effect=[[hit], dict(work, work_name_alts=[])]):
+            self.assertIsNone(feedback.fantlab_identity(titles, authors))
+        with patch.object(feedback, "fetch_json", side_effect=[[hit, dict(hit, doc=33)], work, dict(work, work_id=33)]):
+            self.assertIsNone(feedback.fantlab_identity(titles, authors))
+
+    def test_livelib_verified_edition_and_explicit_zero(self):
+        row = {"id": 12, "title": "Антология", "url": "/book/12", "isbn": "978-5-00250-999-7",
+               "authors": [], "stats": {"marks_count": 0}}
+        body = json.dumps({"type": "art_editions", "instance": row}, ensure_ascii=False)
+        authors = {feedback.author_key("Иван Петров, Пётр Сидоров")}
+        with patch.object(feedback, "fetch", return_value=body):
+            self.assertIsNone(feedback.livelib_feedback(["Антология"], authors, want_reviews=False))
+            got = feedback.livelib_feedback(["Антология"], authors, want_reviews=False,
+                                           trusted_isbns={"9785002509997"})
+        self.assertEqual(got.key, "book:12")
+        self.assertTrue(got.rating_checked)
+        self.assertIsNone(got.rating)
+
+    def test_livelib_multiple_verified_results_do_not_rank_by_votes(self):
+        row = {"id": 12, "title": "Книга", "url": "/work/12", "authors": [{"full_name": "Иван Петров"}],
+               "stats": {"rating": 8, "marks_count": 900}}
+        other = dict(row, id=13, url="/work/13", stats={"rating": 9, "marks_count": 100})
+        body = json.dumps([{"type": "art_works", "instance": value} for value in (row, other)], ensure_ascii=False)
+        with patch.object(feedback, "fetch", return_value=body):
+            self.assertIsNone(feedback.livelib_feedback(["Книга"], {feedback.author_key("Иван Петров")}, want_reviews=False))
+
     def test_ambiguous_cycle_does_not_replace_novel(self):
         hit = {"name": "The Hunger Games", "rusname": "Голодные игры", "all_autor_name": "Suzanne Collins"}
         work = {"work_id": 214575, "work_name": "Голодные игры", "work_name_orig": "The Hunger Games",
@@ -169,8 +205,7 @@ class ChartFeedbackTest(unittest.TestCase):
             for ordering in (hits, hits[::-1]):
                 discovery.return_value = ordering
                 result = feedback.goodreads_feedback([title], {feedback.author_key(author)})
-                self.assertEqual(result.key, "")
-                self.assertIsNone(result.rating)
+                self.assertIsNone(result)
 
     def test_goodreads_accepts_canonical_book_only_when_linked_by_the_work(self):
         titles = {feedback.title_key("Голодные игры")}

@@ -26,7 +26,7 @@ SPOILER = re.compile(r"\\*\[\s*(/?)\s*spoiler\s*(?:=[^\]\r\n]*)?\]", re.I)
 SPOILER_START = re.compile(r"\\*\[\s*/?\s*spoiler\b", re.I)
 SPOILER_LABEL = "[Спойлер скрыт]"
 SPOILER_MARK = re.compile(r"spoiler|спойлер", re.I)
-LL_INSTANCE = re.compile(r'"type":"(art_works|art_editions)","instance":(\{"id":\d+,.*?"stats":\{[^{}]*\})')
+LL_INSTANCE = re.compile(r'"type"\s*:\s*"(art_works|art_editions)"\s*,\s*"instance"\s*:\s*(?=\{)')
 LL_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)')
 LL_PATH = re.compile(r"/(work|book)/(\d{1,12})(-[\w-]+)?", re.ASCII)
 GR_PATH = re.compile(r"/book/show/\d{1,12}(?:[-.][^/?#]*)?", re.ASCII)
@@ -62,7 +62,7 @@ def report(stage, status, **details):
         events.append({"source": source, "stage": stage, "status": status, **details})
 
 
-def fetch(url, *, partial=False, expected_book=None):
+def fetch(url, *, partial=False, expected_book=None, expected_livelib=None):
     started = time.monotonic()
     size, http_status = 0, None
     status = "OK"
@@ -74,6 +74,12 @@ def fetch(url, *, partial=False, expected_book=None):
             if expected_book is not None and goodreads_book_id(response.geturl()) != expected_book:
                 status = "REDIRECT_ID_MISMATCH"
                 return ""
+            if expected_livelib is not None:
+                landing = urlsplit(response.geturl())
+                path = LL_PATH.fullmatch(re.sub(r"/reviews(?=-|/|$)", "", landing.path, count=1).rstrip("/"))
+                if landing.scheme != "https" or landing.hostname not in {"beta.livelib.ru", "www.livelib.ru", "livelib.ru"} or not path or path[1:3] != expected_livelib:
+                    status = "REDIRECT_ID_MISMATCH"
+                    return ""
             limit = 2 << 20
             if not partial:
                 data = response.read(limit + 1)
@@ -138,32 +144,88 @@ def title_variants(book):
     return list(dict.fromkeys(s for s in [book.get("title"), book.get("original_title")] if s))
 
 
+def author_matches(candidate, expected, *, russian_variants=False):
+    if candidate in expected:
+        return True
+    if not russian_variants or len(candidate) != 2 or not all(
+            re.fullmatch(r"[а-я]{3,}", token) for token in candidate):
+        return False
+
+    # Transliterated names may use е/э after a soft sign or before a soft L following I.
+    # Require the other name component to match exactly.
+    def variant(token):
+        return re.sub(r"(?<=ь)э|(?<=и)э(?=ль)", "е", token)
+    normalized = sorted(map(variant, candidate))
+    return any(len(name) == 2 and set(candidate).intersection(name) and
+               sorted(map(variant, name)) == normalized for name in expected)
+
+
+def split_title_aliases(value):
+    if isinstance(value, list):
+        return [entry for entry in value if isinstance(entry, str)]
+    return re.split(r"\s*;\s*", value) if isinstance(value, str) else []
+
+
+def fantlab_titles(work):
+    return [name for name in (*split_title_aliases(work.get("work_name_alts")),
+                              work.get("work_name"), work.get("work_name_orig"),
+                              *split_title_aliases(work.get("work_name_alt"))) if name]
+
+
 def fantlab_identity(titles, authors):
     wanted = {title_key(title) for title in titles}
+    ids = set()
+    complete = True
     for query in titles:
         hits = fetch_json(f"{FANTLAB}/search-works?q={quote_plus(query)}&onlymatches=1")
         if not isinstance(hits, list):
+            complete = False
             continue
-        ids = {h.get("doc") for h in hits if h.get("name_eng") not in {"cycle", "review", "article"} and
-               wanted.intersection(title_key(h.get(k)) for k in ("name", "rusname", "altname")) and
-               authors.intersection(author_key(h.get(k)) for k in ("all_autor_name", "all_autor_rusname"))}
-        if len(ids) != 1:
-            if ids:
-                return None
-            continue
-        work_id = next(iter(ids))
-        if not isinstance(work_id, int) or work_id <= 0:
-            continue
+        for hit in hits:
+            if not isinstance(hit, dict) or hit.get("name_eng") in {"cycle", "review", "article"}:
+                continue
+            hit_titles = [hit.get("name"), hit.get("rusname"), *split_title_aliases(hit.get("altname"))]
+            if not wanted.intersection(title_key(name) for name in hit_titles):
+                continue
+            if not any(author_matches(author_key(hit.get(k)), authors, russian_variants=True)
+                       for k in ("all_autor_name", "all_autor_rusname")):
+                report("identity", "AUTHOR_MISMATCH", candidate_id=hit.get("doc"))
+                continue
+            identifier = hit.get("doc")
+            if type(identifier) is int and identifier > 0:
+                ids.add(identifier)
+        if len(ids) > 6:
+            report("identity", "CANDIDATE_LIMIT", candidates=len(ids))
+            return None
+    if not ids:
+        report("discovery", "NO_CANDIDATES" if complete else "INCOMPLETE_DISCOVERY")
+        return None
+    matches = {}
+    for work_id in sorted(ids):
         work = fetch_json(f"{FANTLAB}/work/{work_id}/extended")
         if not isinstance(work, dict) or work.get("work_id") != work_id:
+            complete = False
+            report("identity", "UNRESOLVED_CANDIDATE", candidate_id=work_id)
             continue
         form = title_key(work.get("work_type"))
-        if "цикл" in form or form in {"cycle", "серия", "роман эпопея"}:
-            return None
-        names = work_author_keys(work)
-        if names & authors and wanted & {title_key(work.get("work_name")), title_key(work.get("work_name_orig"))}:
-            return work
-    return None
+        if ("цикл" in form or form in {"cycle", "серия", "роман эпопея", "статья", "рецензия"} or
+                work.get("work_type_name") in {"cycle", "review", "article"}):
+            continue
+        if not wanted.intersection(title_key(name) for name in fantlab_titles(work)):
+            report("identity", "TITLE_MISMATCH", candidate_id=work_id)
+            continue
+        if not any(author_matches(name, authors, russian_variants=True) for name in work_author_keys(work)):
+            report("identity", "AUTHOR_MISMATCH", candidate_id=work_id)
+            continue
+        matches[work_id] = work
+    if len(matches) != 1 or not complete:
+        report("identity", "MULTIPLE_WORKS" if len(matches) > 1 else
+               "INCOMPLETE_DISCOVERY" if not complete else "NO_VERIFIED_CANDIDATE",
+               candidate_ids=sorted(ids))
+        return None
+    identifier, work = next(iter(matches.items()))
+    report("identity", "VERIFIED", work_id=identifier)
+    return work
 
 
 def work_author_names(work):
@@ -363,35 +425,84 @@ def html_reviews(body, source):
     return rows
 
 
-def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None):
-    def reviews(path):
-        url = f"https://beta.livelib.ru/{path[1]}/{path[2]}/reviews{path[3] or ''}"
-        return html_reviews(fetch(url, partial=True), "LiveLib") or None
+def isbns(value):
+    if isinstance(value, list):
+        return {n for entry in value for n in isbns(entry)}
+    numbers = set()
+    if isinstance(value, str):
+        for raw in re.split(r"[,;|]", value):
+            digits = re.sub(r"[-\s]", "", raw)
+            if re.fullmatch(r"97[89][0-9]{10}", digits) and sum(
+                    int(digit) * (1 if index % 2 == 0 else 3)
+                    for index, digit in enumerate(digits)) % 10 == 0:
+                numbers.add(digits)
+    return numbers
 
-    if not want_rating and saved and (path := LL_PATH.fullmatch(saved.get("path") or "")):
-        return Feedback(f"{path[1]}:{path[2]}", path[0], reviews=reviews(path))
+
+def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None, trusted_isbns=()):
+    wanted = {title_key(title) for title in titles}
+    matches = {}
+    decoder = json.JSONDecoder()
+    complete = True
     for title in titles:
         body = fetch(f"{LIVELIB}/search?q={quote_plus(title)}")
+        if not body:
+            complete = False
+            continue
         chunks = LL_CHUNK.findall(body)
         if chunks:
             body = "".join(json.loads(chunk) for chunk in chunks)
-        hits = []
-        for kind, payload in LL_INSTANCE.findall(body)[:40]:
+        rows = list(LL_INSTANCE.finditer(body))
+        if not rows:
+            report("discovery", "NO_CANDIDATES")
+        if len(rows) > 40:
+            report("discovery", "CANDIDATE_LIMIT", candidates=len(rows))
+        for match in rows[:40]:
             try:
-                row = json.loads(payload + "}")
+                row, _ = decoder.raw_decode(body, match.end())
             except ValueError:
+                complete = False
+                report("parse", "SCHEMA_CHANGED")
                 continue
-            names = " ".join(a.get("full_name") or "" for a in row.get("authors") or [])
-            if title_key(row.get("title")) != title_key(title) or author_key(names) not in authors:
+            if title_key(row.get("title")) not in wanted:
                 continue
             path = LL_PATH.fullmatch(row.get("url") or "")
-            stats = row.get("stats") or {}
-            if path and (entry := rating("LiveLib", stats.get("rating"), stats.get("marks_count"), path[0], scale=10)):
-                hits.append((kind == "art_works", entry["vote_count"], entry, path))
-        if hits:
-            _, _, entry, path = max(hits, key=lambda hit: hit[:2])
-            return Feedback(f"{path[1]}:{path[2]}", path[0], entry, True, reviews(path) if want_reviews else None)
-    return None
+            if not path or (match[1] == "art_works") != (path[1] == "work"):
+                continue
+            names = " ".join(a.get("full_name") or "" for a in row.get("authors") or [])
+            isbn_match = path[1] == "book" and bool(trusted_isbns and set(trusted_isbns) &
+                (isbns(row.get("isbn")) | isbns(row.get("isbns"))))
+            if author_key(names) not in authors and not isbn_match:
+                report("identity", "AUTHOR_MISMATCH", candidate_id=path[2])
+                continue
+            matches[(path[1], path[2])] = (path, row.get("stats"), isbn_match)
+
+    saved_key = (saved or {}).get("key")
+    chosen = [m for key, m in matches.items() if ":".join(key) == saved_key]
+    if not chosen:
+        chosen = [m for m in matches.values() if m[2]]
+    if not chosen and complete:
+        chosen = list(matches.values())
+    if len(chosen) != 1:
+        report("identity", "MULTIPLE_WORKS" if len(chosen) > 1 else
+               "INCOMPLETE_DISCOVERY" if not complete else "NO_VERIFIED_CANDIDATE",
+               candidate_ids=[":".join(key) for key in matches])
+        return None
+    path, stats, _ = chosen[0]
+    if saved_key and saved_key != f"{path[1]}:{path[2]}":
+        report("identity", "SAVED_ID_MISMATCH", candidate_id=path[2])
+        return None
+    report("identity", "VERIFIED", entity=path[1], candidate_id=path[2])
+    result = Feedback(f"{path[1]}:{path[2]}", path[0])
+    if want_rating and isinstance(stats, dict):
+        result.rating = rating("LiveLib", stats.get("rating"), stats.get("marks_count"), path[0], scale=10)
+        result.rating_checked = result.rating is not None or stats.get("marks_count") == 0
+    if want_reviews:
+        url = f"https://beta.livelib.ru/{path[1]}/{path[2]}/reviews{path[3] or ''}"
+        body = fetch(url, partial=True, expected_livelib=path[1:3])
+        if body:
+            result.reviews = html_reviews(body, "LiveLib") or None
+    return result
 
 
 def goodreads_page(path, titles, authors):
@@ -404,6 +515,8 @@ def goodreads_page(path, titles, authors):
     script = soup.find("script", id="__NEXT_DATA__")
     canonical_id = goodreads_book_id(canonical.get("href") or "") if canonical else None
     if not canonical_id or not script or not script.string:
+        if body:
+            report("parse", "SCHEMA_CHANGED", candidate_id=book_id)
         return None
     try:
         state = json.loads(script.string)["props"]["pageProps"]["apolloState"]
@@ -419,8 +532,13 @@ def goodreads_page(path, titles, authors):
         author_matches = author_key(", ".join(names)) in authors or (
             bool(names) and all(author_key(name) in authors for name in names)
         )
+        if title_key(book.get("title")) not in titles:
+            report("identity", "TITLE_MISMATCH", candidate_id=book_id)
+            return None
+        if not author_matches:
+            report("identity", "AUTHOR_MISMATCH", candidate_id=book_id)
+            return None
         if (book.get("__typename") != "Book" or book.get("legacyId") != book_id or
-                title_key(book.get("title")) not in titles or not author_matches or
                 work.get("__typename") != "Work" or type(work.get("legacyId")) is not int or work["legacyId"] <= 0):
             return None
         if canonical_id != book_id:
@@ -434,40 +552,51 @@ def goodreads_page(path, titles, authors):
 
 def goodreads_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None):
     wanted = {title_key(title) for title in titles}
-    if saved and (saved.get("key") or "").startswith("work:") and saved.get("path"):
-        path = saved["path"]
-        page = goodreads_page(path, wanted, authors)
-        if page is None:
-            return None
-        if f"work:{page[0]}" != saved["key"]:
-            return Feedback("")
-    else:
+    saved_key = (saved or {}).get("key") or ""
+    path = (saved or {}).get("path") if saved_key.startswith("work:") else None
+    page = goodreads_page(path, wanted, authors) if path else None
+    if page is not None and f"work:{page[0]}" != saved_key:
+        report("identity", "SAVED_ID_MISMATCH", candidate_id=goodreads_book_id(path))
+        return None
+    if page is None:
         candidates = {}
         for title in titles:
             data = fetch_json(f"{GOODREADS}/book/auto_complete?format=json&q={quote_plus(title)}")
             if not isinstance(data, list):
+                report("discovery", "INCOMPLETE_DISCOVERY")
                 return None
             for row in data:
                 if not isinstance(row, dict) or title_key(row.get("bookTitleBare")) not in wanted:
                     continue
                 if author_key((row.get("author") or {}).get("name")) not in authors:
+                    report("identity", "AUTHOR_MISMATCH", candidate_id=goodreads_book_id(row.get("bookUrl") or ""))
                     continue
                 url = row.get("bookUrl") or ""
                 book_id = goodreads_book_id(url)
                 if book_id:
                     candidates.setdefault(book_id, re.sub(r"^/en/", "/", urlsplit(url).path))
         if not candidates or len(candidates) > MAX_GOODREADS_CANDIDATES:
+            report("discovery", "CANDIDATE_LIMIT" if candidates else "NO_CANDIDATES", candidates=len(candidates))
             return None
         matches = {}
         for path in candidates.values():
             page = goodreads_page(path, wanted, authors)
             if page is None:
+                report("identity", "UNRESOLVED_CANDIDATE", candidate_id=goodreads_book_id(path))
+                if saved_key.startswith("work:"):
+                    continue
                 return None
+            if saved_key.startswith("work:") and f"work:{page[0]}" != saved_key:
+                continue
             matches.setdefault(page[0], (path, page))
             if len(matches) > 1:
-                return Feedback("")
+                report("identity", "MULTIPLE_WORKS", candidate_ids=sorted(matches))
+                return None
+        if not matches:
+            return None
         path, page = next(iter(matches.values()))
     work_id, stats, review_connection, soup = page
+    report("identity", "VERIFIED", work_id=work_id, book_id=goodreads_book_id(path))
     result = Feedback(f"work:{work_id}", path)
     if want_rating:
         result.rating = rating("Goodreads", stats.get("averageRating"), stats.get("ratingsCount"), path)
@@ -609,7 +738,7 @@ def enrich_charts(books, previous=(), *, chart=""):
                     ratings, reviews, checks = {}, {}, {}
                     due = dict.fromkeys(SOURCES, (True, True))
                 data = known_metadata(work, book)
-                titles = list(dict.fromkeys(t for t in (work.get("work_name"), work.get("work_name_orig"), *titles) if t))
+                titles = list(dict.fromkeys(t for t in (*titles, work.get("work_name"), work.get("work_name_orig")) if t))[:4]
             authors |= {author_key(n) for n in data.get("work_authors", [])} - {()}
             for source in SOURCES:
                 want_rating, want_reviews = due[source]
@@ -626,8 +755,10 @@ def enrich_charts(books, previous=(), *, chart=""):
                         result = fantlab_feedback(work, want_rating=want_rating, want_reviews=want_reviews)
                     else:
                         lookup = livelib_feedback if source == "LiveLib" else goodreads_feedback
-                        result = lookup(titles if source == "LiveLib" else titles[::-1], authors,
-                                        want_rating=want_rating, want_reviews=want_reviews, saved=current)
+                        options = {"want_rating": want_rating, "want_reviews": want_reviews, "saved": current}
+                        if source == "LiveLib" and (trusted := isbns(book.get("russian_isbns"))):
+                            options["trusted_isbns"] = trusted
+                        result = lookup(titles if source == "LiveLib" else titles[::-1], authors, **options)
                     if result is None:
                         report("feedback", "UNRESOLVED")
                     else:
