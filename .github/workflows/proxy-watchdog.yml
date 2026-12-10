@@ -1,7 +1,7 @@
 name: PocketLib proxy feed watchdog
 on:
   schedule:
-    - cron: '52 * * * *'
+    - cron: '2,22,42 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,18 +14,42 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Check published lists
+        with:
+          ref: main
+      - name: Check published lists on the latest main
         id: health
-        run: python3 scripts/proxy_watchdog.py
-      - name: Restart the collector if idle
+        run: |
+          set -eu
+          git fetch --depth=1 origin main
+          echo "Feed commit: $(git rev-parse FETCH_HEAD)"
+          if git cat-file -e FETCH_HEAD:proxy-candidates.json; then
+            git show FETCH_HEAD:proxy-candidates.json > proxy-candidates.json
+          else
+            rm -f proxy-candidates.json
+          fi
+          python3 scripts/proxy_watchdog.py
+      - name: Check active collector runs
+        id: active
         if: steps.health.outputs.retry == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/proxy_watchdog.py --collector-idle
+      - name: Restart the collector if idle and the feed still needs a refresh
+        if: steps.active.outputs.idle == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          active=$(gh run list --workflow proxy-candidates.yml --branch main --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
-          if [ "$active" -ne 0 ]; then
-            echo "The collector is already running or queued."
-            exit 0
+          git fetch --depth=1 origin main
+          echo "Rechecked feed commit: $(git rev-parse FETCH_HEAD)"
+          if git cat-file -e FETCH_HEAD:proxy-candidates.json; then
+            git show FETCH_HEAD:proxy-candidates.json > proxy-candidates.json
+          else
+            rm -f proxy-candidates.json
           fi
-          gh workflow run proxy-candidates.yml --ref main
+          decision=$(mktemp)
+          trap 'rm -f "$decision"' EXIT
+          GITHUB_OUTPUT="$decision" python3 scripts/proxy_watchdog.py
+          if grep -qx 'retry=true' "$decision"; then
+            gh workflow run proxy-candidates.yml --ref main
+          fi

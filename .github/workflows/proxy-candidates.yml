@@ -10,6 +10,7 @@ permissions:
   contents: write
 concurrency:
   group: pocketlib-proxy-candidates
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -17,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Test the proxy feed collector
         run: PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_update_proxy_feed.py
@@ -24,3 +26,10 @@ jobs:
         run: python3 scripts/update_proxy_feed.py
       - name: Publish proxy candidates
         run: bash scripts/publish-charts.sh proxy-candidates.json
+      - name: Check that the published feed is usable
+        run: |
+          set -eu
+          git fetch origin main
+          echo "Published feed commit: $(git rev-parse FETCH_HEAD)"
+          git show FETCH_HEAD:proxy-candidates.json > proxy-candidates.json
+          python3 scripts/proxy_watchdog.py --post-publish
