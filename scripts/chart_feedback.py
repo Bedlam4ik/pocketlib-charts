@@ -561,8 +561,13 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
     isbn_candidates = {}
     decoder = json.JSONDecoder()
     complete = True
-    for title in titles:
-        body = fetch(f"{LIVELIB}/search?q={quote_plus(title)}")
+    def queries():
+        yield from ((title, False) for title in titles)
+        if len(trusted_isbns) == 1 and not matches and not isbn_candidates:
+            yield next(iter(trusted_isbns)), True
+
+    for query, by_isbn in queries():
+        body = fetch(f"{LIVELIB}/search?q={quote_plus(query)}")
         if not body:
             complete = False
             continue
@@ -587,6 +592,8 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
             if not path or (match[1] == "art_works") != (path[1] == "work"):
                 continue
             names = author_key(" ".join(a.get("full_name") or "" for a in row.get("authors") or []))
+            if by_isbn and path[1] != "book":
+                continue
             key = path.group(1, 2)
             art_id = row.get("art_id")
             if type(art_id) is not int or art_id <= 0:
@@ -598,8 +605,9 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
                     record = (path, row.get("stats"), True, art_id)
                 elif not numbers:
                     isbn_candidates[key] = (record, title_key(row["title"]))
-            if names not in authors and not record[2]:
-                report("identity", "AUTHOR_MISMATCH" if names else "MISSING_AUTHORS", candidate_id=path[2])
+            if (by_isbn or names not in authors) and not record[2]:
+                report("identity", "ISBN_UNVERIFIED" if by_isbn else
+                       "AUTHOR_MISMATCH" if names else "MISSING_AUTHORS", candidate_id=path[2])
                 continue
             matches[key] = record
 

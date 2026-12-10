@@ -200,6 +200,19 @@ class ChartFeedbackTest(unittest.TestCase):
                 self.assertEqual(result.key if result else None, expected)
                 fetch.assert_called_with("https://beta.livelib.ru/book/12", expected_livelib=("book", "12"))
 
+    def test_livelib_searches_by_isbn_only_when_title_has_no_match(self):
+        title = "Short Title"
+        isbn = "9785389359437"
+        names = {feedback.author_key("Example Author")}
+        row = {"url": "/book/15", "title": title, "authors": [{"full_name": "Example Author"}]}
+        search = json.dumps({"type": "art_editions", "instance": row})
+        for actual, expected in (({isbn}, "book:15"), ({"9785002509997"}, None)):
+            with (self.subTest(actual=actual), patch.object(feedback, "fetch", side_effect=["unrelated", search]) as fetch,
+                  patch.object(feedback, "livelib_edition_isbns", return_value=actual)):
+                result = feedback.livelib_feedback([title], names, want_reviews=False, trusted_isbns={isbn})
+                self.assertEqual(result.key if result else None, expected)
+                self.assertEqual(fetch.call_args.args[0], f"{feedback.LIVELIB}/search?q={isbn}")
+
     def test_yandex_preview_uses_matching_page_and_unique_isbn(self):
         book = "https://books.yandex.ru/books/collection-Ab12"
         template = ('<link rel="canonical" href="{}/read-online">'
