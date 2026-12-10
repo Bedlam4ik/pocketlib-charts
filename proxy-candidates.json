@@ -2,7 +2,7 @@
   "version": 1,
   "feeds": {
     "monosans": {
-      "checked_at": "2026-12-10T12:57:30+00:00",
+      "checked_at": "2026-12-10T12:57:46+00:00",
       "candidates": [
         "socks5://5.255.109.35:1080",
         "http://204.168.225.55:8888",
@@ -71,7 +71,7 @@
       ]
     },
     "litport": {
-      "checked_at": "2026-12-10T12:57:30+00:00",
+      "checked_at": "2026-12-10T12:57:46+00:00",
       "candidates": [
         "http://5.255.97.22:1080",
         "http://82.180.146.251:10800",
@@ -140,7 +140,7 @@
       ]
     },
     "freeharbor": {
-      "checked_at": "2026-12-10T12:57:30+00:00",
+      "checked_at": "2026-12-10T12:57:46+00:00",
       "candidates": [
         "vless://390117f1-8962-4d27-a904-a6cbfbb4b81d@5.39.223.19:443?security=reality&encryption=none&pbk=BeEUQshz_u54FTx8_szLoiIgeC8oOB2faHrE9m4_SG0&headerType=&type=tcp&sni=dl.google.com&sid=2f&insecure=0&flow=xtls-rprx-vision",
         "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@163.245.42.56:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi",
