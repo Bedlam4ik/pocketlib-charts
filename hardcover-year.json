@@ -11,8 +11,8 @@
         "Matt Dinniman"
       ],
       "published": "2020-09-10",
-      "rating": 4.335159077919604,
-      "rating_count": 5249,
+      "rating": 4.3350942318675045,
+      "rating_count": 5253,
       "isbns": [
         "9798217287161"
       ],
@@ -159,8 +159,8 @@
         "Andy Weir"
       ],
       "published": "2021-01-01",
-      "rating": 4.512706674831598,
-      "rating_count": 9798,
+      "rating": 4.512287141837463,
+      "rating_count": 9807,
       "isbns": [
         "9780593135204",
         "0593135202",
@@ -320,8 +320,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-06",
-      "rating": 4.363660834454913,
-      "rating_count": 3715,
+      "rating": 4.36294006987369,
+      "rating_count": 3721,
       "isbns": [
         "9780593820278",
         "0593820274"
@@ -468,8 +468,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-03-19",
-      "rating": 4.277252324462969,
-      "rating_count": 3119,
+      "rating": 4.276665598975016,
+      "rating_count": 3122,
       "isbns": [],
       "cover_url": "https://assets.hardcover.app/book/446730/fb6d6f68-a5e5-4144-89a8-5b6b45e1cd7a.jpeg",
       "title": "Поваренная книга анархиста Подземелья",
@@ -582,7 +582,8 @@
           "LiveLib": {
             "key": "work:1009485004",
             "path": "/work/1009485004-povarennaya-kniga-anarhista-podzemelya-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:89168980",
@@ -602,8 +603,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-01",
-      "rating": 4.416915052160954,
-      "rating_count": 2684,
+      "rating": 4.4167597765363125,
+      "rating_count": 2685,
       "isbns": [
         "9780593955970",
         "0593955978"
@@ -701,7 +702,8 @@
           "LiveLib": {
             "key": "work:1009501309",
             "path": "/work/1009501309-vrata-dikih-bogov-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:90715810",
@@ -721,8 +723,8 @@
         "Matt Dinniman"
       ],
       "published": "2022-02-28",
-      "rating": 4.551268718801997,
-      "rating_count": 2404,
+      "rating": 4.550831600831601,
+      "rating_count": 2405,
       "isbns": [
         "9780593955994",
         "0593955994"
@@ -807,7 +809,8 @@
           "LiveLib": {
             "key": "work:1010118655",
             "path": "/work/1010118655-the-butchers-masquerade-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:94982490",
@@ -828,8 +831,8 @@
         "Matt Dinniman"
       ],
       "published": "2026-05-11",
-      "rating": 4.419591836734694,
-      "rating_count": 1225,
+      "rating": 4.420537897310513,
+      "rating_count": 1227,
       "isbns": [
         "9798217190065"
       ],
@@ -921,7 +924,8 @@
           "LiveLib": {
             "key": "book:1017969229",
             "path": "/book/1017969229-a-parade-of-horribles-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:240267578",
@@ -942,8 +946,8 @@
         "Matt Dinniman"
       ],
       "published": "2023-06-14",
-      "rating": 4.470163618864293,
-      "rating_count": 2078,
+      "rating": 4.46993746993747,
+      "rating_count": 2079,
       "isbns": [
         "9780593956014",
         "059395601X"
@@ -1026,7 +1030,8 @@
           "LiveLib": {
             "key": "book:1013554171",
             "path": "/book/1013554171-the-eye-of-the-bedlam-bride-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:147338115",
@@ -1047,8 +1052,8 @@
         "Matt Dinniman"
       ],
       "published": "2024-10-01",
-      "rating": 4.555494202098288,
-      "rating_count": 1811,
+      "rating": 4.5551876379690945,
+      "rating_count": 1812,
       "isbns": [
         "9798217190041"
       ],
@@ -1131,7 +1136,8 @@
           "LiveLib": {
             "key": "book:1014605200",
             "path": "/book/1014605200-this-inevitable-ruin-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:222430286",
@@ -1151,8 +1157,8 @@
         "Pierce Brown"
       ],
       "published": "2014-01-28",
-      "rating": 4.20357648009699,
-      "rating_count": 4949,
+      "rating": 4.2029483037156705,
+      "rating_count": 4952,
       "isbns": [
         "9780345539809",
         "034553980X",
@@ -1315,8 +1321,8 @@
         "Pierce Brown"
       ],
       "published": "2015-01-01",
-      "rating": 4.45750142612664,
-      "rating_count": 3506,
+      "rating": 4.457110287831291,
+      "rating_count": 3509,
       "isbns": [
         "9781399725569",
         "1399725564",
@@ -1478,8 +1484,8 @@
         "George Orwell"
       ],
       "published": "1949-06-08",
-      "rating": 4.2530129482071715,
-      "rating_count": 10040,
+      "rating": 4.25286183555644,
+      "rating_count": 10046,
       "isbns": [
         "9780141036144",
         "0141036141",
@@ -1546,6 +1552,12 @@
             "path": "/book/show/61439040-1984",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -1560,8 +1572,8 @@
         "Caro Claire Burke"
       ],
       "published": "2026-04-07",
-      "rating": 3.7743506493506493,
-      "rating_count": 924,
+      "rating": 3.774002157497303,
+      "rating_count": 927,
       "isbns": [
         "9780593804216",
         "059380421X",
@@ -1654,6 +1666,9 @@
             "path": "/book/show/238226942-yesteryear",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -1667,8 +1682,8 @@
         "Susanna Clarke"
       ],
       "published": "2019-04-08",
-      "rating": 4.2239989029072955,
-      "rating_count": 3646,
+      "rating": 4.224150219298245,
+      "rating_count": 3648,
       "isbns": [
         "9781635575637",
         "163557563X",
@@ -1925,6 +1940,9 @@
             "path": "/book/1016294197-there-is-no-antimemetics-division-qntm",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -1938,8 +1956,8 @@
         "J.K. Rowling"
       ],
       "published": "1997-06-26",
-      "rating": 4.2788054968287526,
-      "rating_count": 11352,
+      "rating": 4.278467089053151,
+      "rating_count": 11364,
       "isbns": [
         "9781408855652",
         "1408855658",
@@ -2062,6 +2080,9 @@
             "path": "/book/show/42844155-harry-potter-and-the-philosopher-s-stone",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -2075,8 +2096,8 @@
         "Pierce Brown"
       ],
       "published": "2016-09-27",
-      "rating": 4.445340796838986,
-      "rating_count": 3037,
+      "rating": 4.4450477130635075,
+      "rating_count": 3039,
       "isbns": [
         "9780345539847",
         "0345539842",
@@ -2235,8 +2256,8 @@
         "Brandon Sanderson"
       ],
       "published": "2006-07-17",
-      "rating": 4.457980456026059,
-      "rating_count": 6140,
+      "rating": 4.457777416205662,
+      "rating_count": 6146,
       "isbns": [
         "9780765311788",
         "076531178X"
@@ -2392,8 +2413,8 @@
         "George Orwell"
       ],
       "published": "1945-08-17",
-      "rating": 4.102346383199378,
-      "rating_count": 7714,
+      "rating": 4.102188835643052,
+      "rating_count": 7721,
       "isbns": [
         "9780141036137",
         "0141036133",
@@ -2418,6 +2439,22 @@
         "9785171126049",
         "5171126046"
       ],
+      "feedback": {
+        "ratings": [],
+        "reviews": [],
+        "checked_at": {},
+        "source_checks": {
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
+          }
+        }
+      },
       "rank": 19
     },
     {
@@ -2428,8 +2465,8 @@
         "Martha Wells"
       ],
       "published": "2017-01-01",
-      "rating": 4.071865766146053,
-      "rating_count": 4738,
+      "rating": 4.071548998946259,
+      "rating_count": 4745,
       "isbns": [
         "9781250214713",
         "1250214718",
@@ -2541,6 +2578,9 @@
             "path": "/work/1003279080-otkaz-vseh-sistem-marta-uells",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -2554,8 +2594,8 @@
         "J.K. Rowling"
       ],
       "published": "1998-07-02",
-      "rating": 4.183551401869159,
-      "rating_count": 8025,
+      "rating": 4.183617577492842,
+      "rating_count": 8033,
       "isbns": [
         "9780439064866",
         "0439064864",
@@ -2678,6 +2718,9 @@
             "path": "/book/show/1410691._",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -2691,8 +2734,8 @@
         "Suzanne Collins"
       ],
       "published": "2025-03-18",
-      "rating": 4.325971261309207,
-      "rating_count": 1879,
+      "rating": 4.325890483785221,
+      "rating_count": 1881,
       "isbns": [
         "9781546171461",
         "1546171460",
@@ -2854,8 +2897,8 @@
         "James Islington"
       ],
       "published": "2025-01-01",
-      "rating": 4.144827586206897,
-      "rating_count": 870,
+      "rating": 4.144661308840413,
+      "rating_count": 871,
       "isbns": [
         "9781911231431",
         "191123143X",
@@ -2992,7 +3035,7 @@
         "James Islington"
       ],
       "published": "2023-01-01",
-      "rating": 4.485576923076923,
+      "rating": 4.48582995951417,
       "rating_count": 1976,
       "isbns": [
         "9781668093290",
@@ -3096,6 +3139,9 @@
             "path": "/book/show/58416952-the-will-of-the-many",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -3109,8 +3155,8 @@
         "Rebecca Yarros"
       ],
       "published": "2023-05-02",
-      "rating": 4.029030054644808,
-      "rating_count": 4392,
+      "rating": 4.029465301478953,
+      "rating_count": 4395,
       "isbns": [
         "9781649374042",
         "1649374046",
@@ -3269,8 +3315,8 @@
         "Brandon Sanderson"
       ],
       "published": "2007-08-21",
-      "rating": 4.324361410175216,
-      "rating_count": 4737,
+      "rating": 4.323665893271461,
+      "rating_count": 4741,
       "isbns": [
         "9780765356130",
         "0765356139",
@@ -3429,8 +3475,8 @@
         "J.K. Rowling"
       ],
       "published": "1999-07-08",
-      "rating": 4.408163265306122,
-      "rating_count": 7938,
+      "rating": 4.407878177699471,
+      "rating_count": 7946,
       "isbns": [
         "9780439655484",
         "043965548X"
@@ -3594,8 +3640,8 @@
         "Brandon Sanderson"
       ],
       "published": "2008-01-01",
-      "rating": 4.5655940594059405,
-      "rating_count": 4444,
+      "rating": 4.565535071942446,
+      "rating_count": 4448,
       "isbns": [
         "9780765316899",
         "0765316897",
@@ -3753,8 +3799,8 @@
         "Frank Herbert"
       ],
       "published": "1965-06-01",
-      "rating": 4.334573795815195,
-      "rating_count": 7121,
+      "rating": 4.334431977559607,
+      "rating_count": 7130,
       "isbns": [
         "9780441172719",
         "0441172717"
@@ -3906,8 +3952,8 @@
         "Andy Weir"
       ],
       "published": "2011-09-27",
-      "rating": 4.448737335551187,
-      "rating_count": 6613,
+      "rating": 4.448044102099381,
+      "rating_count": 6621,
       "isbns": [
         "9780804139021",
         "0804139024",
@@ -4071,8 +4117,8 @@
         "Jacqueline Harpman"
       ],
       "published": "1995-01-01",
-      "rating": 4.1390227116311085,
-      "rating_count": 1453,
+      "rating": 4.139614855570839,
+      "rating_count": 1454,
       "isbns": [
         "9781945492600",
         "1945492600",
@@ -4164,6 +4210,9 @@
             "path": "/work/1017977620-ya-nikogda-ne-znavshaya-muzhchin-zhaklin-arpman",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -4177,8 +4226,8 @@
         "Suzanne Collins"
       ],
       "published": "2008-09-14",
-      "rating": 4.139062671495994,
-      "rating_count": 9111,
+      "rating": 4.139239118517707,
+      "rating_count": 9121,
       "isbns": [
         "9780439023481",
         "0439023483"
@@ -4336,8 +4385,8 @@
         "J.K. Rowling"
       ],
       "published": "2000-07-08",
-      "rating": 4.373748308525034,
-      "rating_count": 7390,
+      "rating": 4.373411732900784,
+      "rating_count": 7398,
       "isbns": [
         "9780439139595",
         "0439139597",
@@ -4458,6 +4507,9 @@
             "path": "/book/show/49837._",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -4472,8 +4524,8 @@
         "Freida McFadden"
       ],
       "published": "2022-04-26",
-      "rating": 3.8957669549385527,
-      "rating_count": 2197,
+      "rating": 3.8952272727272725,
+      "rating_count": 2200,
       "isbns": [
         "9781803144382",
         "1803144386",
@@ -4573,6 +4625,9 @@
             "path": "/book/show/60556912-the-housemaid",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -4586,8 +4641,8 @@
         "Sarah J. Maas"
       ],
       "published": "2015-05-05",
-      "rating": 3.677823198773633,
-      "rating_count": 3914,
+      "rating": 3.6775593566504976,
+      "rating_count": 3917,
       "isbns": [
         "9781619634442",
         "1619634449",
@@ -4747,8 +4802,8 @@
         "Albert Camus"
       ],
       "published": "1942-05-19",
-      "rating": 3.974195418962018,
-      "rating_count": 3449,
+      "rating": 3.9746450304259633,
+      "rating_count": 3451,
       "isbns": [
         "9780679720201",
         "0679720200",
@@ -4898,8 +4953,8 @@
         "Brandon Sanderson"
       ],
       "published": "2010-01-01",
-      "rating": 4.6350663716814156,
-      "rating_count": 4520,
+      "rating": 4.63414364640884,
+      "rating_count": 4525,
       "isbns": [
         "9780765326355",
         "0765326353",
@@ -5014,6 +5069,9 @@
             "path": "/book/show/7235533-the-way-of-kings",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -5028,8 +5086,8 @@
         "Martha Wells"
       ],
       "published": "2026-05-05",
-      "rating": 4.0369127516778525,
-      "rating_count": 447,
+      "rating": 4.036830357142857,
+      "rating_count": 448,
       "isbns": [
         "9781250827005",
         "1250827000",
@@ -5124,7 +5182,8 @@
           "LiveLib": {
             "key": "book:1017955927",
             "path": "/book/1017955927-platform-decay-marta-uells",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:252979352",
@@ -5144,8 +5203,8 @@
         "Blake Crouch"
       ],
       "published": "2016-07-26",
-      "rating": 4.067942318358292,
-      "rating_count": 3606,
+      "rating": 4.067885840953172,
+      "rating_count": 3609,
       "isbns": [
         "9781101904220",
         "1101904224",
@@ -5304,8 +5363,8 @@
         "Rachel Reid"
       ],
       "published": "2019-03-25",
-      "rating": 4.09918918918919,
-      "rating_count": 740,
+      "rating": 4.101617250673854,
+      "rating_count": 742,
       "isbns": [
         "9781335534637",
         "1335534636"
@@ -5366,6 +5425,12 @@
             "path": "/book/show/220966494-heated-rivalry",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -5379,8 +5444,8 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296001719690456,
-      "rating_count": 6978,
+      "rating": 4.2960074413279905,
+      "rating_count": 6988,
       "isbns": [
         "9780439358064",
         "043935806X",
@@ -5466,6 +5531,12 @@
             "path": "",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -5479,8 +5550,8 @@
         "J.R.R. Tolkien"
       ],
       "published": "1937-09-21",
-      "rating": 4.31401026668336,
-      "rating_count": 7987,
+      "rating": 4.3142428410654,
+      "rating_count": 7997,
       "isbns": [
         "9780618260300",
         "0618260307",
@@ -5601,6 +5672,9 @@
             "path": "/work/1000964568-hobbit-ili-tuda-i-obratno-dzhon-r-r-tolkin",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -5614,8 +5688,8 @@
         "Martha Wells"
       ],
       "published": "2018-01-01",
-      "rating": 4.175163398692811,
-      "rating_count": 3060,
+      "rating": 4.175318315377082,
+      "rating_count": 3063,
       "isbns": [
         "9781250186928",
         "1250186927"
@@ -5763,8 +5837,8 @@
         "Matt Dinniman"
       ],
       "published": "2026-02-10",
-      "rating": 3.9693251533742333,
-      "rating_count": 489,
+      "rating": 3.9693877551020407,
+      "rating_count": 490,
       "isbns": [
         "9780593820308",
         "0593820304",
@@ -5856,6 +5930,9 @@
             "path": "/book/show/233717212-operation-bounce-house",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -5869,8 +5946,8 @@
         "Dennis E. Taylor"
       ],
       "published": "2016-09-20",
-      "rating": 4.233743409490334,
-      "rating_count": 2276,
+      "rating": 4.233977172958736,
+      "rating_count": 2278,
       "isbns": [
         "9781680680584",
         "1680680587"
@@ -6027,8 +6104,8 @@
         "Franz Kafka"
       ],
       "published": "1915-01-01",
-      "rating": 3.8666968599033815,
-      "rating_count": 3312,
+      "rating": 3.866294844739222,
+      "rating_count": 3317,
       "isbns": [
         "9780393347098",
         "0393347095",
@@ -6189,8 +6266,8 @@
         "Steven L. Peck"
       ],
       "published": "2011-03-21",
-      "rating": 4.1154261057173676,
-      "rating_count": 927,
+      "rating": 4.112365591397849,
+      "rating_count": 930,
       "isbns": [
         "9780983748427",
         "098374842X",
@@ -6326,8 +6403,8 @@
         "J.K. Rowling"
       ],
       "published": "2005-07-16",
-      "rating": 4.387922135378263,
-      "rating_count": 6781,
+      "rating": 4.388021217032562,
+      "rating_count": 6787,
       "isbns": [
         "9780439784542",
         "0439784549",
@@ -6491,8 +6568,8 @@
         "Fyodor Dostoevsky"
       ],
       "published": "1848-01-01",
-      "rating": 3.8916930379746835,
-      "rating_count": 1264,
+      "rating": 3.89098814229249,
+      "rating_count": 1265,
       "isbns": [
         "9783730615898",
         "3730615890",
@@ -6517,6 +6594,22 @@
         "9785171065751",
         "5171065756"
       ],
+      "feedback": {
+        "ratings": [],
+        "reviews": [],
+        "checked_at": {},
+        "source_checks": {
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
+          }
+        }
+      },
       "rank": 49
     },
     {
@@ -6527,8 +6620,8 @@
         "J.K. Rowling"
       ],
       "published": "2007-07-21",
-      "rating": 4.43148899188876,
-      "rating_count": 6904,
+      "rating": 4.431630733613081,
+      "rating_count": 6911,
       "isbns": [
         "9780545010221",
         "0545010225",
@@ -6692,7 +6785,7 @@
         "Rebecca Yarros"
       ],
       "published": "2023-01-01",
-      "rating": 4.016684045881126,
+      "rating": 4.016510253736531,
       "rating_count": 2877,
       "isbns": [
         "9781649374172",
@@ -6852,8 +6945,8 @@
         "Ray Bradbury"
       ],
       "published": "1963-05-01",
-      "rating": 3.934923339011925,
-      "rating_count": 5870,
+      "rating": 3.9353851385818737,
+      "rating_count": 5881,
       "isbns": [
         "9780007491568",
         "0007491565",
@@ -6878,6 +6971,22 @@
         "9785699285143",
         "5699285148"
       ],
+      "feedback": {
+        "ratings": [],
+        "reviews": [],
+        "checked_at": {},
+        "source_checks": {
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
+          }
+        }
+      },
       "rank": 52
     },
     {
@@ -7049,8 +7158,8 @@
         "Suzanne Collins"
       ],
       "published": "2009-09-01",
-      "rating": 4.091909331568497,
-      "rating_count": 6044,
+      "rating": 4.091990090834021,
+      "rating_count": 6055,
       "isbns": [
         "9780439023498",
         "0439023491",
@@ -7210,8 +7319,8 @@
         "Martha Wells"
       ],
       "published": "2018-08-07",
-      "rating": 4.147583201267829,
-      "rating_count": 2524,
+      "rating": 4.147070467141726,
+      "rating_count": 2526,
       "isbns": [
         "9781250292384",
         "1250292387",
@@ -7362,8 +7471,8 @@
         "Cixin Liu"
       ],
       "published": "2006-05-01",
-      "rating": 4.006002265005662,
-      "rating_count": 4415,
+      "rating": 4.005883684091423,
+      "rating_count": 4419,
       "isbns": [
         "9780765382030",
         "0765382032",
@@ -7430,6 +7539,12 @@
             "path": "/book/show/20518872-the-three-body-problem",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -7443,8 +7558,8 @@
         "Brandon Sanderson"
       ],
       "published": "2014-03-04",
-      "rating": 4.70854747092237,
-      "rating_count": 3697,
+      "rating": 4.708322075114833,
+      "rating_count": 3701,
       "isbns": [
         "9780765326362",
         "0765326361",
@@ -7748,8 +7863,8 @@
         "Robert Jackson Bennett"
       ],
       "published": "2024-02-06",
-      "rating": 4.347074468085107,
-      "rating_count": 1128,
+      "rating": 4.34646017699115,
+      "rating_count": 1130,
       "isbns": [
         "9781399725354",
         "1399725351",
@@ -7849,6 +7964,9 @@
             "path": "/book/show/150247395-the-tainted-cup",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -7862,8 +7980,8 @@
         "Rebecca Yarros"
       ],
       "published": "2025-01-21",
-      "rating": 3.98460661345496,
-      "rating_count": 1754,
+      "rating": 3.984900284900285,
+      "rating_count": 1755,
       "isbns": [
         "9780349443768",
         "0349443769",
@@ -8023,8 +8141,8 @@
         "Sarah J. Maas"
       ],
       "published": "2016-05-03",
-      "rating": 4.338124572210814,
-      "rating_count": 2922,
+      "rating": 4.3378932968536255,
+      "rating_count": 2924,
       "isbns": [
         "9781635575583",
         "1635575583",
@@ -8174,8 +8292,8 @@
         "Frank Herbert"
       ],
       "published": "1969-01-01",
-      "rating": 3.8364081325301207,
-      "rating_count": 2656,
+      "rating": 3.836155003762227,
+      "rating_count": 2658,
       "isbns": [
         "9781690319856",
         "1690319852",
@@ -8289,6 +8407,9 @@
             "path": "/work/1001818171-messiya-dyuny-frenk-gerbert",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -8302,8 +8423,8 @@
         "J.R.R. Tolkien"
       ],
       "published": "1937-09-21",
-      "rating": 4.423543689320388,
-      "rating_count": 6180,
+      "rating": 4.423095584667637,
+      "rating_count": 6183,
       "isbns": [
         "0345253434195",
         "1411475119"
@@ -8429,6 +8550,9 @@
             "path": "/book/show/61215351-the-fellowship-of-the-ring",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -8442,8 +8566,8 @@
         "Alex Michaelides"
       ],
       "published": "2019-02-05",
-      "rating": 3.824324324324324,
-      "rating_count": 2923,
+      "rating": 3.824162679425837,
+      "rating_count": 2926,
       "isbns": [
         "9788858430774",
         "8858430778",
@@ -8603,8 +8727,8 @@
         "Douglas Adams"
       ],
       "published": "1979-10-12",
-      "rating": 4.2897002077767885,
-      "rating_count": 6738,
+      "rating": 4.289887307236062,
+      "rating_count": 6744,
       "isbns": [
         "9781529034523",
         "1529034523",
@@ -8718,6 +8842,9 @@
             "path": "/work/1000877734-avtostopom-po-galaktike-duglas-adams",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -8731,8 +8858,8 @@
         "Emily Brontë"
       ],
       "published": "1847-11-24",
-      "rating": 3.672750424448217,
-      "rating_count": 2356,
+      "rating": 3.6724649978786594,
+      "rating_count": 2357,
       "isbns": [
         "9780393978896",
         "0393978893",
@@ -8757,6 +8884,22 @@
         "9785170637065",
         "5170637063"
       ],
+      "feedback": {
+        "ratings": [],
+        "reviews": [],
+        "checked_at": {},
+        "source_checks": {
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
+          }
+        }
+      },
       "rank": 66
     },
     {
@@ -8914,8 +9057,8 @@
         "Adrian Tchaikovsky"
       ],
       "published": "2015-06-04",
-      "rating": 4.290728476821192,
-      "rating_count": 2265,
+      "rating": 4.291097399735566,
+      "rating_count": 2269,
       "isbns": [
         "9781447273318",
         "1447273311"
@@ -9072,8 +9215,8 @@
         "Matt Haig"
       ],
       "published": "2020-08-13",
-      "rating": 3.7901601239669422,
-      "rating_count": 3872,
+      "rating": 3.7901728140314677,
+      "rating_count": 3877,
       "isbns": [
         "9781786892720",
         "1786892723",
@@ -9359,8 +9502,8 @@
         "Brandon Sanderson"
       ],
       "published": "2017-01-01",
-      "rating": 4.564737370357979,
-      "rating_count": 2989,
+      "rating": 4.564505347593583,
+      "rating_count": 2992,
       "isbns": [
         "9780765326379",
         "076532637X",
@@ -9509,8 +9652,8 @@
         "Sarah J. Maas"
       ],
       "published": "2012-08-07",
-      "rating": 3.8767016725009724,
-      "rating_count": 2571,
+      "rating": 3.876020209871745,
+      "rating_count": 2573,
       "isbns": [
         "9781639730940",
         "163973094X"
@@ -9666,8 +9809,8 @@
         "Martha Wells"
       ],
       "published": "2018-10-02",
-      "rating": 4.280818869603916,
-      "rating_count": 2247,
+      "rating": 4.280666666666667,
+      "rating_count": 2250,
       "isbns": [
         "9781250191854",
         "1250191858",
@@ -9770,6 +9913,9 @@
             "path": "/work/1005465937-strategiya-othoda-marta-uells",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -9783,8 +9929,8 @@
         "Madeline Miller"
       ],
       "published": "2011-01-01",
-      "rating": 4.248497596153846,
-      "rating_count": 3328,
+      "rating": 4.248799519807923,
+      "rating_count": 3332,
       "isbns": [
         "9780062060617",
         "0062060619",
@@ -9898,6 +10044,9 @@
             "path": "/book/show/13623848-the-song-of-achilles",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -9911,8 +10060,8 @@
         "Suzanne Collins"
       ],
       "published": "2010-08-24",
-      "rating": 3.829049295774648,
-      "rating_count": 5680,
+      "rating": 3.829435554774046,
+      "rating_count": 5687,
       "isbns": [
         "9780439023511",
         "0439023513",
@@ -10064,8 +10213,8 @@
         "Rachel Reid"
       ],
       "published": "2018-10-22",
-      "rating": 3.666324435318275,
-      "rating_count": 487,
+      "rating": 3.6690573770491803,
+      "rating_count": 488,
       "isbns": [
         "9781335534620",
         "1335534628",
@@ -10128,6 +10277,12 @@
             "path": "/book/show/220965585-game-changer",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -10141,8 +10296,8 @@
         "Sarah J. Maas"
       ],
       "published": "2017-05-02",
-      "rating": 4.184125705076551,
-      "rating_count": 2482,
+      "rating": 4.1836488119210635,
+      "rating_count": 2483,
       "isbns": [
         "9781635575590",
         "1635575591",
@@ -10292,8 +10447,8 @@
         "Robin Hobb"
       ],
       "published": "1995-05-01",
-      "rating": 4.157926583299718,
-      "rating_count": 2479,
+      "rating": 4.15807490938381,
+      "rating_count": 2483,
       "isbns": [
         "9780007562251",
         "000756225X",
@@ -10454,8 +10609,8 @@
         "Rebecca Yarros"
       ],
       "published": "2026-09-29",
-      "rating": 4.2421383647798745,
-      "rating_count": 318,
+      "rating": 4.238244514106583,
+      "rating_count": 319,
       "isbns": [
         "9780349450612",
         "0349450617",
@@ -10581,8 +10736,8 @@
         "Brandon Sanderson"
       ],
       "published": "2024-12-06",
-      "rating": 4.2944887118193895,
-      "rating_count": 1506,
+      "rating": 4.2954244031830235,
+      "rating_count": 1508,
       "isbns": [
         "9781250319180",
         "1250319188",
@@ -10731,8 +10886,8 @@
         "Andy Weir"
       ],
       "published": "2017-11-14",
-      "rating": 3.6445086705202314,
-      "rating_count": 2768,
+      "rating": 3.6451263537906136,
+      "rating_count": 2770,
       "isbns": [
         "9780553448122",
         "0553448129",
@@ -10891,8 +11046,8 @@
         "Brandon Sanderson"
       ],
       "published": "2023-01-01",
-      "rating": 4.390401785714285,
-      "rating_count": 2240,
+      "rating": 4.390227576974565,
+      "rating_count": 2241,
       "isbns": [
         "9781250899651",
         "1250899656",
@@ -11051,8 +11206,8 @@
         "Taylor Jenkins Reid"
       ],
       "published": "2025-06-03",
-      "rating": 4.302872062663186,
-      "rating_count": 766,
+      "rating": 4.299479166666667,
+      "rating_count": 768,
       "isbns": [
         "9780593158715",
         "0593158717",
@@ -11072,6 +11227,22 @@
       "description_source": null,
       "description": null,
       "description_language": null,
+      "feedback": {
+        "ratings": [],
+        "reviews": [],
+        "checked_at": {},
+        "source_checks": {
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
+          }
+        }
+      },
       "rank": 83
     },
     {
@@ -11202,8 +11373,8 @@
         "Colleen Hoover"
       ],
       "published": "2018-01-01",
-      "rating": 3.775079197465681,
-      "rating_count": 1894,
+      "rating": 3.77467018469657,
+      "rating_count": 1895,
       "isbns": [
         "9789896687403",
         "9896687404",
@@ -11303,6 +11474,9 @@
             "path": "/work/1008179500-tajnyj-dnevnik-veriti-dopolnitelnaya-glava-kolin-guver",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -11357,6 +11531,12 @@
             "path": "",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -11370,8 +11550,8 @@
         "Sarah J. Maas"
       ],
       "published": "2018-05-01",
-      "rating": 3.469465648854962,
-      "rating_count": 1965,
+      "rating": 3.4692268565615465,
+      "rating_count": 1966,
       "isbns": [
         "9781635575620",
         "1635575621"
@@ -11462,6 +11642,9 @@
             "path": "/work/1002970136-korolevstvo-stuzhi-i-zvjozdnogo-sveta-sara-dzh-maas",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -11475,8 +11658,8 @@
         "James S. A. Corey"
       ],
       "published": "2011-06-15",
-      "rating": 4.304973821989528,
-      "rating_count": 3438,
+      "rating": 4.304998546934031,
+      "rating_count": 3441,
       "isbns": [
         "9780316333429",
         "0316333425",
@@ -11542,6 +11725,12 @@
             "path": "/book/show/8855321-leviathan-wakes",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -11555,8 +11744,8 @@
         "Mary Shelley"
       ],
       "published": "1818-01-01",
-      "rating": 3.89721163837894,
-      "rating_count": 2887,
+      "rating": 3.8971097265489787,
+      "rating_count": 2889,
       "isbns": [
         "9780141439471",
         "0141439475",
@@ -11672,6 +11861,9 @@
             "path": "/book/1017793798-frankenshtejn-ili-sovremennyj-prometej-interaktivnoe-izdanie-minalima-meri-shelli",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -11685,8 +11877,8 @@
         "Dennis E. Taylor"
       ],
       "published": "2017-04-18",
-      "rating": 4.283246414602347,
-      "rating_count": 1534,
+      "rating": 4.283528645833333,
+      "rating_count": 1536,
       "isbns": [
         "9781680680591",
         "1680680595"
@@ -11843,8 +12035,8 @@
         "Paulo Coelho"
       ],
       "published": "1988-01-01",
-      "rating": 3.571462829736211,
-      "rating_count": 4170,
+      "rating": 3.5714285714285716,
+      "rating_count": 4172,
       "isbns": [
         "9780060887964",
         "0060887966",
@@ -12005,7 +12197,7 @@
         "Agustina Bazterrica"
       ],
       "published": "2017-01-01",
-      "rating": 3.7427046263345196,
+      "rating": 3.7434163701067615,
       "rating_count": 1405,
       "isbns": [
         "9781982150921",
@@ -12147,8 +12339,8 @@
         "Martha Wells"
       ],
       "published": "2020-05-05",
-      "rating": 4.392681594756963,
-      "rating_count": 1831,
+      "rating": 4.3927986906710315,
+      "rating_count": 1833,
       "isbns": [
         "9781250229861",
         "1250229863",
@@ -12308,8 +12500,8 @@
         "Fyodor Dostoevsky"
       ],
       "published": "1866-01-01",
-      "rating": 4.287593160894344,
-      "rating_count": 2281,
+      "rating": 4.287215411558669,
+      "rating_count": 2284,
       "isbns": [
         "9785170906307",
         "5170906307",
@@ -12334,6 +12526,22 @@
         "9785171123932",
         "5171123934"
       ],
+      "feedback": {
+        "ratings": [],
+        "reviews": [],
+        "checked_at": {},
+        "source_checks": {
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
+          }
+        }
+      },
       "rank": 94
     },
     {
@@ -12344,8 +12552,8 @@
         "Sarah J. Maas"
       ],
       "published": "2013-08-15",
-      "rating": 4.153846153846154,
-      "rating_count": 1989,
+      "rating": 4.153420523138833,
+      "rating_count": 1988,
       "isbns": [
         "9781526635211",
         "1526635216",
@@ -12504,8 +12712,8 @@
         "Brandon Sanderson"
       ],
       "published": "2011-01-01",
-      "rating": 4.11822466614297,
-      "rating_count": 2546,
+      "rating": 4.118524332810047,
+      "rating_count": 2548,
       "isbns": [
         "9780765330420",
         "0765330423",
@@ -12663,8 +12871,8 @@
         "Sarah J. Maas"
       ],
       "published": "2021-02-16",
-      "rating": 4.184711643090315,
-      "rating_count": 1838,
+      "rating": 4.1835236541598695,
+      "rating_count": 1839,
       "isbns": [
         "9781526602312",
         "1526602318",
@@ -12815,8 +13023,8 @@
         "Rachel Reid"
       ],
       "published": "2022-04-26",
-      "rating": 4.4110576923076925,
-      "rating_count": 416,
+      "rating": 4.413875598086125,
+      "rating_count": 418,
       "isbns": [
         "9781335534644",
         "1335534644",
@@ -12877,6 +13085,12 @@
             "path": "/book/show/220966428-the-long-game",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -12890,8 +13104,8 @@
         "Brandon Sanderson"
       ],
       "published": "2020-01-01",
-      "rating": 4.519851657940663,
-      "rating_count": 2292,
+      "rating": 4.518945993031359,
+      "rating_count": 2296,
       "isbns": [
         "9780765326386",
         "0765326388",
@@ -12994,6 +13208,9 @@
             "path": "/work/1006273297-ritm-vojny-brendon-sanderson",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -13007,8 +13224,8 @@
         "Suzanne Collins"
       ],
       "published": "2020-05-19",
-      "rating": 3.8221442885771544,
-      "rating_count": 1996,
+      "rating": 3.821160580290145,
+      "rating_count": 1999,
       "isbns": [
         "9782266305754",
         "2266305751",

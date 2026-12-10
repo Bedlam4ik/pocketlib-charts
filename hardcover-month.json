@@ -11,8 +11,8 @@
         "Matt Dinniman"
       ],
       "published": "2020-09-10",
-      "rating": 4.335159077919604,
-      "rating_count": 5249,
+      "rating": 4.3350942318675045,
+      "rating_count": 5253,
       "isbns": [
         "9798217287161"
       ],
@@ -159,8 +159,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-06",
-      "rating": 4.363660834454913,
-      "rating_count": 3715,
+      "rating": 4.36294006987369,
+      "rating_count": 3721,
       "isbns": [
         "9780593820278",
         "0593820274"
@@ -307,8 +307,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-01-01",
-      "rating": 4.416915052160954,
-      "rating_count": 2684,
+      "rating": 4.4167597765363125,
+      "rating_count": 2685,
       "isbns": [
         "9780593955970",
         "0593955978"
@@ -406,7 +406,8 @@
           "LiveLib": {
             "key": "work:1009501309",
             "path": "/work/1009501309-vrata-dikih-bogov-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:90715810",
@@ -426,8 +427,8 @@
         "Matt Dinniman"
       ],
       "published": "2021-03-19",
-      "rating": 4.277252324462969,
-      "rating_count": 3119,
+      "rating": 4.276665598975016,
+      "rating_count": 3122,
       "isbns": [],
       "cover_url": "https://assets.hardcover.app/book/446730/fb6d6f68-a5e5-4144-89a8-5b6b45e1cd7a.jpeg",
       "title": "Поваренная книга анархиста Подземелья",
@@ -540,7 +541,8 @@
           "LiveLib": {
             "key": "work:1009485004",
             "path": "/work/1009485004-povarennaya-kniga-anarhista-podzemelya-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:89168980",
@@ -560,8 +562,8 @@
         "Suzanne Collins"
       ],
       "published": "2025-03-18",
-      "rating": 4.325971261309207,
-      "rating_count": 1879,
+      "rating": 4.325890483785221,
+      "rating_count": 1881,
       "isbns": [
         "9781546171461",
         "1546171460",
@@ -722,8 +724,8 @@
         "Matt Dinniman"
       ],
       "published": "2022-02-28",
-      "rating": 4.551268718801997,
-      "rating_count": 2404,
+      "rating": 4.550831600831601,
+      "rating_count": 2405,
       "isbns": [
         "9780593955994",
         "0593955994"
@@ -808,7 +810,8 @@
           "LiveLib": {
             "key": "work:1010118655",
             "path": "/work/1010118655-the-butchers-masquerade-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:94982490",
@@ -829,8 +832,8 @@
         "Matt Dinniman"
       ],
       "published": "2026-05-11",
-      "rating": 4.419591836734694,
-      "rating_count": 1225,
+      "rating": 4.420537897310513,
+      "rating_count": 1227,
       "isbns": [
         "9798217190065"
       ],
@@ -922,7 +925,8 @@
           "LiveLib": {
             "key": "book:1017969229",
             "path": "/book/1017969229-a-parade-of-horribles-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:240267578",
@@ -942,8 +946,8 @@
         "Andy Weir"
       ],
       "published": "2021-01-01",
-      "rating": 4.512706674831598,
-      "rating_count": 9798,
+      "rating": 4.512287141837463,
+      "rating_count": 9807,
       "isbns": [
         "9780593135204",
         "0593135202",
@@ -1104,8 +1108,8 @@
         "Matt Dinniman"
       ],
       "published": "2024-10-01",
-      "rating": 4.555494202098288,
-      "rating_count": 1811,
+      "rating": 4.5551876379690945,
+      "rating_count": 1812,
       "isbns": [
         "9798217190041"
       ],
@@ -1188,7 +1192,8 @@
           "LiveLib": {
             "key": "book:1014605200",
             "path": "/book/1014605200-this-inevitable-ruin-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:222430286",
@@ -1209,8 +1214,8 @@
         "Matt Dinniman"
       ],
       "published": "2023-06-14",
-      "rating": 4.470163618864293,
-      "rating_count": 2078,
+      "rating": 4.46993746993747,
+      "rating_count": 2079,
       "isbns": [
         "9780593956014",
         "059395601X"
@@ -1293,7 +1298,8 @@
           "LiveLib": {
             "key": "book:1013554171",
             "path": "/book/1013554171-the-eye-of-the-bedlam-bride-mett-dinniman",
-            "rating_at": 1796899109
+            "rating_at": 1796899109,
+            "reviews_attempt_at": 1796938790
           },
           "Goodreads": {
             "key": "work:147338115",
@@ -1313,8 +1319,8 @@
         "Pierce Brown"
       ],
       "published": "2014-01-28",
-      "rating": 4.20357648009699,
-      "rating_count": 4949,
+      "rating": 4.2029483037156705,
+      "rating_count": 4952,
       "isbns": [
         "9780345539809",
         "034553980X",
@@ -1477,8 +1483,8 @@
         "Suzanne Collins"
       ],
       "published": "2008-09-14",
-      "rating": 4.139062671495994,
-      "rating_count": 9111,
+      "rating": 4.139239118517707,
+      "rating_count": 9121,
       "isbns": [
         "9780439023481",
         "0439023483"
@@ -1636,8 +1642,8 @@
         "George Orwell"
       ],
       "published": "1949-06-08",
-      "rating": 4.2530129482071715,
-      "rating_count": 10040,
+      "rating": 4.25286183555644,
+      "rating_count": 10046,
       "isbns": [
         "9780141036144",
         "0141036141",
@@ -1704,6 +1710,12 @@
             "path": "/book/show/61439040-1984",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -1718,8 +1730,8 @@
         "Sarah J. Maas"
       ],
       "published": "2026-10-27",
-      "rating": 3.341517857142857,
-      "rating_count": 224,
+      "rating": 3.34,
+      "rating_count": 225,
       "isbns": [
         "9781639739134",
         "1639739130",
@@ -1766,6 +1778,12 @@
             "path": "",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -1779,8 +1797,8 @@
         "J.K. Rowling"
       ],
       "published": "1997-06-26",
-      "rating": 4.2788054968287526,
-      "rating_count": 11352,
+      "rating": 4.278467089053151,
+      "rating_count": 11364,
       "isbns": [
         "9781408855652",
         "1408855658",
@@ -1903,6 +1921,9 @@
             "path": "/book/show/42844155-harry-potter-and-the-philosopher-s-stone",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -1916,8 +1937,8 @@
         "Suzanne Collins"
       ],
       "published": "2009-09-01",
-      "rating": 4.091909331568497,
-      "rating_count": 6044,
+      "rating": 4.091990090834021,
+      "rating_count": 6055,
       "isbns": [
         "9780439023498",
         "0439023491",
@@ -2077,8 +2098,8 @@
         "Frank Herbert"
       ],
       "published": "1965-06-01",
-      "rating": 4.334573795815195,
-      "rating_count": 7121,
+      "rating": 4.334431977559607,
+      "rating_count": 7130,
       "isbns": [
         "9780441172719",
         "0441172717"
@@ -2230,8 +2251,8 @@
         "Susanna Clarke"
       ],
       "published": "2019-04-08",
-      "rating": 4.2239989029072955,
-      "rating_count": 3646,
+      "rating": 4.224150219298245,
+      "rating_count": 3648,
       "isbns": [
         "9781635575637",
         "163557563X",
@@ -2389,8 +2410,8 @@
         "George Orwell"
       ],
       "published": "1945-08-17",
-      "rating": 4.102346383199378,
-      "rating_count": 7714,
+      "rating": 4.102188835643052,
+      "rating_count": 7721,
       "isbns": [
         "9780141036137",
         "0141036133",
@@ -2415,6 +2436,22 @@
         "9785171126049",
         "5171126046"
       ],
+      "feedback": {
+        "ratings": [],
+        "reviews": [],
+        "checked_at": {},
+        "source_checks": {
+          "ФантЛаб": {
+            "reviews_attempt_at": 1796938790
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
+          }
+        }
+      },
       "rank": 19
     },
     {
@@ -2425,8 +2462,8 @@
         "Pierce Brown"
       ],
       "published": "2015-01-01",
-      "rating": 4.45750142612664,
-      "rating_count": 3506,
+      "rating": 4.457110287831291,
+      "rating_count": 3509,
       "isbns": [
         "9781399725569",
         "1399725564",
@@ -2588,8 +2625,8 @@
         "J.K. Rowling"
       ],
       "published": "1999-07-08",
-      "rating": 4.408163265306122,
-      "rating_count": 7938,
+      "rating": 4.407878177699471,
+      "rating_count": 7946,
       "isbns": [
         "9780439655484",
         "043965548X"
@@ -2753,8 +2790,8 @@
         "Pierce Brown"
       ],
       "published": "2016-09-27",
-      "rating": 4.445340796838986,
-      "rating_count": 3037,
+      "rating": 4.4450477130635075,
+      "rating_count": 3039,
       "isbns": [
         "9780345539847",
         "0345539842",
@@ -2913,8 +2950,8 @@
         "Brandon Sanderson"
       ],
       "published": "2006-07-17",
-      "rating": 4.457980456026059,
-      "rating_count": 6140,
+      "rating": 4.457777416205662,
+      "rating_count": 6146,
       "isbns": [
         "9780765311788",
         "076531178X"
@@ -3070,8 +3107,8 @@
         "Suzanne Collins"
       ],
       "published": "2010-08-24",
-      "rating": 3.829049295774648,
-      "rating_count": 5680,
+      "rating": 3.829435554774046,
+      "rating_count": 5687,
       "isbns": [
         "9780439023511",
         "0439023513",
@@ -3223,8 +3260,8 @@
         "J.K. Rowling"
       ],
       "published": "1998-07-02",
-      "rating": 4.183551401869159,
-      "rating_count": 8025,
+      "rating": 4.183617577492842,
+      "rating_count": 8033,
       "isbns": [
         "9780439064866",
         "0439064864",
@@ -3347,6 +3384,9 @@
             "path": "/book/show/1410691._",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -3459,6 +3499,9 @@
             "path": "/book/1016294197-there-is-no-antimemetics-division-qntm",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -3472,8 +3515,8 @@
         "J.K. Rowling"
       ],
       "published": "2000-07-08",
-      "rating": 4.373748308525034,
-      "rating_count": 7390,
+      "rating": 4.373411732900784,
+      "rating_count": 7398,
       "isbns": [
         "9780439139595",
         "0439139597",
@@ -3594,6 +3637,9 @@
             "path": "/book/show/49837._",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -3607,8 +3653,8 @@
         "Frank Herbert"
       ],
       "published": "1969-01-01",
-      "rating": 3.8364081325301207,
-      "rating_count": 2656,
+      "rating": 3.836155003762227,
+      "rating_count": 2658,
       "isbns": [
         "9781690319856",
         "1690319852",
@@ -3722,6 +3768,9 @@
             "path": "/work/1001818171-messiya-dyuny-frenk-gerbert",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -3735,8 +3784,8 @@
         "J.K. Rowling"
       ],
       "published": "2003-06-21",
-      "rating": 4.296001719690456,
-      "rating_count": 6978,
+      "rating": 4.2960074413279905,
+      "rating_count": 6988,
       "isbns": [
         "9780439358064",
         "043935806X",
@@ -3822,6 +3871,12 @@
             "path": "",
             "rating_at": 1796899109,
             "reviews_at": 1796899109
+          },
+          "LiveLib": {
+            "reviews_attempt_at": 1796938790
+          },
+          "Goodreads": {
+            "reviews_attempt_at": 1796938790
           }
         }
       },
@@ -3835,8 +3890,8 @@
         "Rebecca Yarros"
       ],
       "published": "2023-05-02",
-      "rating": 4.029030054644808,
-      "rating_count": 4392,
+      "rating": 4.029465301478953,
+      "rating_count": 4395,
       "isbns": [
         "9781649374042",
         "1649374046",
