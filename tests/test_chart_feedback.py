@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 import chart_feedback as feedback
+from update_other_charts import preview_isbn
 
 
 class ChartFeedbackTest(unittest.TestCase):
@@ -38,6 +39,56 @@ class ChartFeedbackTest(unittest.TestCase):
             feedback.livelib_feedback([row["title"]], authors, trusted_isbns={"9785002509997"})
         fetch.assert_called_with("https://beta.livelib.ru/book/12/reviews", partial=True,
                                  expected_livelib=("book", "12"))
+
+    def test_livelib_combines_only_layers_of_one_work(self):
+        authors = {feedback.author_key("Example Author")}
+        work = {"title": "Same Title", "url": "/work/11", "art_id": 21,
+                "authors": [{"full_name": "Example Author"}]}
+        edition = dict(work, url="/book/12")
+        for candidate, expected in [(edition, "work:11"), (dict(edition, art_id=22), None),
+                                    (dict(edition, art_id=None), None)]:
+            with self.subTest(candidate=candidate):
+                body = json.dumps([{"type": "art_works", "instance": work},
+                                   {"type": "art_editions", "instance": candidate}])
+                with patch.object(feedback, "fetch", return_value=body):
+                    result = feedback.livelib_feedback(["Same Title"], authors, want_reviews=False)
+                self.assertEqual(result.key if result else None, expected)
+
+    def test_livelib_checks_isbn_on_matching_edition_page(self):
+        authors = {feedback.author_key("Example Author, Second Author")}
+        row = {"url": "/book/12", "title": "Collection", "authors": None,
+               "stats": {"rating": 8, "marks_count": 50}}
+        work = dict(row, url="/work/13", authors=[{"full_name": "Example Author"}])
+        wrong_author = dict(row, url="/book/14", authors=[{"full_name": "Different Author"}],
+                            isbn="9785002509997")
+        rows = [{"type": "art_editions", "instance": row},
+                {"type": "art_works", "instance": work},
+                {"type": "art_editions", "instance": wrong_author}]
+        template = ('<h1>{}</h1><div><p class="A_DetailedInfoRowValue">ISBN: </p>'
+                    '<p>{}</p></div>')
+        cases = [(template.format("Collection", "978-5-00250-999-7"), "book:12"),
+                 (template.format("A Different Collection", "978-5-00250-999-7"), None),
+                 (template.format("Collection", "978-5-04-101261-8"), None),
+                 ("<h1>Collection</h1><p>978-5-00250-999-7</p>", None)]
+        for page, expected in cases:
+            with self.subTest(page=page), patch.object(feedback, "fetch", side_effect=[json.dumps(rows), page]) as fetch:
+                result = feedback.livelib_feedback(["Collection"], authors, want_reviews=False,
+                                                   trusted_isbns={"9785002509997"})
+                self.assertEqual(result.key if result else None, expected)
+                fetch.assert_called_with("https://beta.livelib.ru/book/12", expected_livelib=("book", "12"))
+
+    def test_yandex_preview_uses_matching_page_and_unique_isbn(self):
+        book = "https://books.yandex.ru/books/collection-Ab12"
+        template = ('<link rel="canonical" href="{}/read-online">'
+                    '<h1 data-test-id="CONTENT_TITLE"><span>{}</span></h1>{}')
+        isbn = '<span data-read-online-cfi="example">ISBN: 978-5-00250-999-7</span>'
+        cases = [(template.format(book, "Collection", isbn), ["9785002509997"]),
+                 (template.format(book, "Different title", isbn), []),
+                 (template.format(book + "X", "Collection", isbn), []),
+                 (template.format(book, "Collection", isbn + isbn.replace("5-00250-999-7", "5-04-101261-8")), [])]
+        for html, expected in cases:
+            with self.subTest(expected=expected), patch("update_other_charts.catalogue_html", return_value=html):
+                self.assertEqual(preview_isbn(book, "Collection"), expected)
 
     def test_livelib_multiple_verified_results_do_not_rank_by_votes(self):
         row = {"id": 12, "title": "Книга", "url": "/work/12", "authors": [{"full_name": "Иван Петров"}],

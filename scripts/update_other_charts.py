@@ -100,6 +100,36 @@ def yandex_reactions(page):
     return reactions
 
 
+def preview_isbn(book_url, title):
+    # The public excerpt exposes the publisher's printed ISBN in its front matter.
+    slug = urlparse(book_url).path.rsplit("/", 1)[-1]
+    identifier = slug.rsplit("-", 1)[-1]
+    if not re.fullmatch(r"[A-Za-z0-9]+", identifier):
+        return []
+    try:
+        preview = Page(catalogue_html(f"https://books.yandex.ru/books/{identifier}/read-online"))
+    except CATALOGUE_ERRORS:
+        return []
+    canonical = next((n[1].get("href", "") for n in nodes(preview.nodes)
+                      if n[0] == "link" and n[1].get("rel") == "canonical"), "")
+    final = urlparse(canonical)
+    if (final.scheme != "https" or final.netloc != "books.yandex.ru" or
+            final.path not in {f"/books/{slug}/read-online", f"/books/{identifier}/read-online"}):
+        return []
+    heading = next((n for n in nodes(preview.nodes)
+                    if n[0] == "h1" and n[1].get("data-test-id") == "CONTENT_TITLE"), None)
+    if not heading or not any(n[0] == "span" and title_key(node_text(n)) == title_key(title)
+                              for n in nodes(heading[2])):
+        return []
+    numbers = set()
+    for n in nodes(preview.nodes):
+        if n[0] == "span" and "data-read-online-cfi" in n[1]:
+            match = re.fullmatch(r"ISBN(?:-13)?\s*:?\s*([0-9 -]+)", node_text(n), re.I)
+            if match:
+                numbers.update(isbns(match[1]))
+    return sorted(numbers) if len(numbers) == 1 else []
+
+
 def book_metadata(url, title):
     try:
         page = Page(catalogue_html(url))
@@ -120,6 +150,8 @@ def book_metadata(url, title):
                     isinstance(entry.get("name"), str) and title_key(entry["name"]) == title_key(title)):
                 editions.update(isbns(entry.get("isbn")))
     # Multiple distinct ISBNs can describe different editions.
+    if not editions:
+        editions = preview_isbn(url, title)
     return node_text(annotation), yandex_reactions(page), sorted(editions) if len(editions) == 1 else []
 
 
@@ -226,8 +258,15 @@ if __name__ == "__main__":
     parser.add_argument("--diagnostics-only", action="store_true")
     if parser.parse_args().diagnostics_only:
         books = json.loads(Path("yandex-week.json").read_text(encoding="utf-8"))["books"]
-        for book in books:
+        def refresh_for_diagnostics(book):
             book.pop("feedback", None)
+            book.pop("russian_isbns", None)
+            _, _, editions = book_metadata(book["url"], book["title"])
+            if editions:
+                book["russian_isbns"] = editions
+
+        with ThreadPoolExecutor(max_workers=5) as workers:
+            list(workers.map(refresh_for_diagnostics, books))
         collect_feedback(books)
     else:
         publish()

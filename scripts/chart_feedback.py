@@ -439,9 +439,28 @@ def isbns(value):
     return numbers
 
 
+def livelib_edition_isbns(path, title):
+    body = fetch("https://beta.livelib.ru" + path[0], expected_livelib=path.group(1, 2))
+    if not body:
+        return None
+    page = BeautifulSoup(body, "html.parser")
+    heading = page.find("h1")
+    if not heading or title_key(heading.get_text(" ", strip=True)) != title:
+        return None
+    numbers = set()
+    for label in page.select('p[class*="_DetailedInfoRowValue"]'):
+        if not re.fullmatch(r"ISBN(?:-13)?\s*:?\s*", label.get_text(" ", strip=True), re.I):
+            continue
+        value = label.find_next_sibling("p")
+        if value:
+            numbers.update(isbns(value.get_text(" ", strip=True)))
+    return numbers
+
+
 def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, saved=None, trusted_isbns=()):
     wanted = {title_key(title) for title in titles}
     matches = {}
+    isbn_candidates = {}
     decoder = json.JSONDecoder()
     complete = True
     for title in titles:
@@ -469,13 +488,34 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
             path = LL_PATH.fullmatch(row.get("url") or "")
             if not path or (match[1] == "art_works") != (path[1] == "work"):
                 continue
-            names = " ".join(a.get("full_name") or "" for a in row.get("authors") or [])
-            isbn_match = path[1] == "book" and bool(trusted_isbns and set(trusted_isbns) &
-                (isbns(row.get("isbn")) | isbns(row.get("isbns"))))
-            if author_key(names) not in authors and not isbn_match:
-                report("identity", "AUTHOR_MISMATCH", candidate_id=path[2])
+            names = author_key(" ".join(a.get("full_name") or "" for a in row.get("authors") or []))
+            key = path.group(1, 2)
+            art_id = row.get("art_id")
+            if type(art_id) is not int or art_id <= 0:
+                art_id = None
+            record = (path, row.get("stats"), False, art_id)
+            if path[1] == "book" and len(trusted_isbns) == 1 and (not names or names in authors):
+                numbers = isbns(row.get("isbn")) | isbns(row.get("isbns"))
+                if numbers == set(trusted_isbns):
+                    record = (path, row.get("stats"), True, art_id)
+                elif not numbers:
+                    isbn_candidates[key] = (record, title_key(row["title"]))
+            if names not in authors and not record[2]:
+                report("identity", "AUTHOR_MISMATCH" if names else "MISSING_AUTHORS", candidate_id=path[2])
                 continue
-            matches[(path[1], path[2])] = (path, row.get("stats"), isbn_match)
+            matches[key] = record
+
+    if isbn_candidates and len(isbn_candidates) <= 3:
+        edition_matches = {}
+        for key, (record, title) in isbn_candidates.items():
+            path, stats, _, art_id = record
+            numbers = livelib_edition_isbns(path, title)
+            if numbers is None:
+                break
+            if numbers == set(trusted_isbns):
+                edition_matches[key] = (path, stats, True, art_id)
+        else:
+            matches.update(edition_matches)
 
     saved_key = (saved or {}).get("key")
     chosen = [m for key, m in matches.items() if ":".join(key) == saved_key]
@@ -483,12 +523,19 @@ def livelib_feedback(titles, authors, *, want_rating=True, want_reviews=True, sa
         chosen = [m for m in matches.values() if m[2]]
     if not chosen and complete:
         chosen = list(matches.values())
+        works = [match for match in chosen if match[0][1] == "work"]
+        if len(chosen) > 1 and len(works) == 1 and works[0][3] and all(
+                match[3] == works[0][3] for match in chosen):
+            chosen = works
+            report("identity", "SHARED_ART_ID", art_id=works[0][3])
     if len(chosen) != 1:
         report("identity", "MULTIPLE_WORKS" if len(chosen) > 1 else
                "INCOMPLETE_DISCOVERY" if not complete else "NO_VERIFIED_CANDIDATE",
                candidate_ids=[":".join(key) for key in matches])
         return None
-    path, stats, _ = chosen[0]
+    path, stats, verified_isbn, _ = chosen[0]
+    if verified_isbn:
+        report("identity", "VERIFIED_ISBN", candidate_id=path[2])
     if saved_key and saved_key != f"{path[1]}:{path[2]}":
         report("identity", "SAVED_ID_MISMATCH", candidate_id=path[2])
         return None
