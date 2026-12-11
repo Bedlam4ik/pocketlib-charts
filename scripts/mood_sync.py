@@ -1,5 +1,6 @@
 """Publish a compact manifest and deltas for the weekly mood catalogue."""
 import gzip
+from mood_lookup import publish_lookup
 import hashlib
 import json
 import re
@@ -63,8 +64,14 @@ def publish_mood(rows, directory=Path(".")):
     menu = prepare_menu(json.loads(menu_path.read_bytes()), rows) if menu_path.exists() else None
     if unchanged and index.exists():
         last = json.loads(index.read_bytes())
-        if menu is not None and last.get("menu") != menu:
-            last["menu"] = menu
+        target = blob_id(previous)
+        if last["full"] != target:
+            raise ValueError("Catalogue and manifest revisions differ")
+        lookup = publish_lookup(index.parent / "lookup.gz", rows, target, blob_id)
+        if last.get("lookup") != lookup or (menu is not None and last.get("menu") != menu):
+            last["lookup"] = lookup
+            if menu is not None:
+                last["menu"] = menu
             index.write_bytes(encode(last))
         return
     full = previous if unchanged else gzip.compress(encode({"version": 1, "books": rows}), mtime=0)
@@ -92,6 +99,7 @@ def publish_mood(rows, directory=Path(".")):
         else:
             patches = []
     index.parent.mkdir(exist_ok=True)
+    lookup = publish_lookup(index.parent / "lookup.gz", rows, target, blob_id)
     if patch is not None:
         # Earlier patch blobs remain reachable through the repository history.
         (index.parent / "latest.gz").write_bytes(patch)
@@ -99,4 +107,4 @@ def publish_mood(rows, directory=Path(".")):
         temp = path.with_suffix(".tmp")
         temp.write_bytes(full)
         temp.replace(path)
-    index.write_bytes(encode({"full": target, "size": len(full), "patches": patches, **({"menu": menu} if menu is not None else {})}))
+    index.write_bytes(encode({"full": target, "lookup": lookup, "size": len(full), "patches": patches, **({"menu": menu} if menu is not None else {})}))

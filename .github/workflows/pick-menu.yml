@@ -19,4 +19,4 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Validate menu against the published catalogue
-        run: bash scripts/publish-catalogue.sh menu mood-sync/index.json
+        run: bash scripts/publish-catalogue.sh menu mood-sync/index.json mood-sync/lookup.gz
