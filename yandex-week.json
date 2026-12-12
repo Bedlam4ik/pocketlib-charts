@@ -13,20 +13,20 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 281
+          "count": 309
         },
         {
           "label": "Не советую",
-          "count": 36
+          "count": 38
         },
         {
           "label": "Не оторваться",
-          "count": 25
+          "count": 26
         }
       ],
       "reactions": {
-        "recommend": 281,
-        "do_not_recommend": 36
+        "recommend": 309,
+        "do_not_recommend": 38
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -46,7 +46,7 @@
           },
           {
             "label": "4,34 LiveLib",
-            "vote_count": 1581,
+            "vote_count": 1611,
             "stars": 434,
             "source_url": "/work/1018302745-lovushka-dlya-glavnogo-diva-viktor-dashkevich"
           },
@@ -125,19 +125,19 @@
           "ФантЛаб": {
             "key": "work:2423429",
             "path": "",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "LiveLib": {
             "key": "work:1018302745",
             "path": "/work/1018302745-lovushka-dlya-glavnogo-diva-viktor-dashkevich",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "Goodreads": {
             "key": "work:305700036",
             "path": "/book/show/259510328",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_attempt_at": 1796952567,
             "reviews_at": 1796952567
           }
@@ -154,7 +154,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 146
+          "count": 158
         },
         {
           "label": "Страшно",
@@ -166,7 +166,7 @@
         }
       ],
       "reactions": {
-        "recommend": 146,
+        "recommend": 158,
         "do_not_recommend": 17
       },
       "description_source": "Яндекс Книги",
@@ -180,9 +180,9 @@
         "first_publication_year": "2026",
         "ratings": [
           {
-            "label": "4,34 LiveLib",
-            "vote_count": 73,
-            "stars": 434,
+            "label": "4,33 LiveLib",
+            "vote_count": 74,
+            "stars": 433,
             "source_url": "/book/1018233982-zabroshennyj-lager-vlad-rajber"
           }
         ],
@@ -214,13 +214,13 @@
           "ФантЛаб": {
             "key": "work:2427771",
             "path": "",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "LiveLib": {
             "key": "book:1018233982",
             "path": "/book/1018233982-zabroshennyj-lager-vlad-rajber",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "Goodreads": {
@@ -239,11 +239,11 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 273
+          "count": 290
         },
         {
           "label": "Не советую",
-          "count": 25
+          "count": 27
         },
         {
           "label": "В отпуск",
@@ -251,15 +251,15 @@
         }
       ],
       "reactions": {
-        "recommend": 273,
-        "do_not_recommend": 25
+        "recommend": 290,
+        "do_not_recommend": 27
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,15 LiveLib",
-            "vote_count": 347,
+            "vote_count": 349,
             "stars": 415,
             "source_url": "/book/1018205659-lyudi-za-spinoj-tom-1-aleksandra-marinina"
           }
@@ -291,7 +291,7 @@
           "LiveLib": {
             "key": "book:1018205659",
             "path": "/book/1018205659-lyudi-za-spinoj-tom-1-aleksandra-marinina",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "ФантЛаб": {
@@ -313,11 +313,11 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 346
+          "count": 362
         },
         {
           "label": "Не советую",
-          "count": 29
+          "count": 30
         },
         {
           "label": "Скучно",
@@ -325,15 +325,15 @@
         }
       ],
       "reactions": {
-        "recommend": 346,
-        "do_not_recommend": 29
+        "recommend": 362,
+        "do_not_recommend": 30
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,13 LiveLib",
-            "vote_count": 350,
+            "vote_count": 352,
             "stars": 413,
             "source_url": "/book/1018205662-lyudi-za-spinoj-tom-2-aleksandra-marinina"
           }
@@ -365,7 +365,7 @@
           "LiveLib": {
             "key": "book:1018205662",
             "path": "/book/1018205662-lyudi-za-spinoj-tom-2-aleksandra-marinina",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "ФантЛаб": {
@@ -387,7 +387,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 138
+          "count": 141
         },
         {
           "label": "Не советую",
@@ -399,7 +399,7 @@
         }
       ],
       "reactions": {
-        "recommend": 138,
+        "recommend": 141,
         "do_not_recommend": 5
       },
       "description_source": "Яндекс Книги",
@@ -414,14 +414,14 @@
         "first_publication_year": "2019",
         "ratings": [
           {
-            "label": "3,74 LiveLib",
-            "vote_count": 127,
-            "stars": 374,
+            "label": "3,75 LiveLib",
+            "vote_count": 132,
+            "stars": 375,
             "source_url": "/work/1018364875-tihij-dom-v-kedrovom-tupike-annalu-uezerli"
           },
           {
             "label": "3,94 Goodreads",
-            "vote_count": 14865,
+            "vote_count": 14864,
             "stars": 394,
             "source_url": "/book/show/43155523-the-couple-on-cedar-close",
             "source_work_id": 66944520,
@@ -476,19 +476,19 @@
           "ФантЛаб": {
             "key": "work:2346631",
             "path": "",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "LiveLib": {
             "key": "work:1018364875",
             "path": "/work/1018364875-tihij-dom-v-kedrovom-tupike-annalu-uezerli",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "Goodreads": {
             "key": "work:66944520",
             "path": "/book/show/43155523-the-couple-on-cedar-close",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           }
         }
@@ -524,25 +524,25 @@
       },
       "description_source": "Яндекс Книги",
       "feedback": {
-        "first_publication_year": "2024",
-        "genres": "",
-        "description": "«Томас» — современный роман о родственниках и друзьях, которые после смерти близкого человека сталкиваются с невысказанными обидами и общим прошлым. После похорон нидерландского писателя Томаса Хелдера родственники и друзья собираются в родовом доме. За поминальным вечером они вспоминают не только его, но и других ушедших, возвращаются к событиям, о которых годами не говорили. Среди гостей — подруга детства покойного, давно исчезнувшая из жизни близких. Её возвращение делает встречу особенно непростой: рядом снова оказываются люди, с которыми осталось слишком много недосказанного.",
         "fantlab_work_id": 2499550,
         "work_authors": [
           "Мюриель Барбери",
           "Muriel Barbery"
         ],
+        "genres": "",
+        "description": "«Томас» — современный роман о родственниках и друзьях, которые после смерти близкого человека сталкиваются с невысказанными обидами и общим прошлым. После похорон нидерландского писателя Томаса Хелдера родственники и друзья собираются в родовом доме. За поминальным вечером они вспоминают не только его, но и других ушедших, возвращаются к событиям, о которых годами не говорили. Среди гостей — подруга детства покойного, давно исчезнувшая из жизни близких. Её возвращение делает встречу особенно непростой: рядом снова оказываются люди, с которыми осталось слишком много недосказанного.",
+        "first_publication_year": "2024",
         "ratings": [
           {
-            "label": "3,46 LiveLib",
-            "vote_count": 25,
-            "stars": 346,
+            "label": "3,52 LiveLib",
+            "vote_count": 26,
+            "stars": 352,
             "source_url": "/book/1018751407-tomas-myuriel-barberi"
           },
           {
-            "label": "2,94 Goodreads",
-            "vote_count": 191,
-            "stars": 294,
+            "label": "2,95 Goodreads",
+            "vote_count": 192,
+            "stars": 295,
             "source_url": "/book/show/209914782-thomas-helder",
             "source_work_id": 216127148,
             "source_book_id": 209914782,
@@ -572,25 +572,25 @@
         "checked_at": {
           "ФантЛаб": 1796899523,
           "Goodreads": 1796899523,
-          "LiveLib": 1796911234
+          "LiveLib": 1796952567
         },
         "source_checks": {
           "ФантЛаб": {
             "key": "work:2499550",
             "path": "",
-            "rating_at": 1796899523,
+            "rating_at": 1797036689,
             "reviews_at": 1796899523
           },
           "Goodreads": {
             "key": "work:216127148",
             "path": "/book/show/209914782-thomas-helder",
-            "rating_at": 1796899523,
+            "rating_at": 1797036689,
             "reviews_at": 1796899523
           },
           "LiveLib": {
             "key": "book:1018751407",
             "path": "/book/1018751407-tomas-myuriel-barberi",
-            "rating_at": 1796911234,
+            "rating_at": 1797036689,
             "reviews_attempt_at": 1796952567,
             "reviews_at": 1796952567
           }
@@ -607,11 +607,11 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 1477
+          "count": 1495
         },
         {
           "label": "Мило",
-          "count": 199
+          "count": 200
         },
         {
           "label": "Не оторваться",
@@ -619,14 +619,14 @@
         }
       ],
       "reactions": {
-        "recommend": 1477
+        "recommend": 1495
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,43 LiveLib",
-            "vote_count": 532,
+            "vote_count": 540,
             "stars": 443,
             "source_url": "/book/1018363756-osen-so-vkusom-kofe-kollektsiya-uyutnyh-istorij-sofya-roldugina"
           },
@@ -677,13 +677,13 @@
           "LiveLib": {
             "key": "book:1018363756",
             "path": "/book/1018363756-osen-so-vkusom-kofe-kollektsiya-uyutnyh-istorij-sofya-roldugina",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "Goodreads": {
             "key": "work:307085054",
             "path": "/book/show/260464608",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "ФантЛаб": {
@@ -705,7 +705,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 314
+          "count": 325
         },
         {
           "label": "Не оторваться",
@@ -717,14 +717,14 @@
         }
       ],
       "reactions": {
-        "recommend": 314
+        "recommend": 325
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,23 LiveLib",
-            "vote_count": 278,
+            "vote_count": 281,
             "stars": 423,
             "source_url": "/book/1017982546-hton-za-okolitsej"
           }
@@ -756,7 +756,7 @@
           "LiveLib": {
             "key": "book:1017982546",
             "path": "/book/1017982546-hton-za-okolitsej",
-            "rating_at": 1796901271,
+            "rating_at": 1797036689,
             "reviews_at": 1796901271
           },
           "ФантЛаб": {
@@ -778,7 +778,7 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 1076
+          "count": 1087
         },
         {
           "label": "Не оторваться",
@@ -790,14 +790,14 @@
         }
       ],
       "reactions": {
-        "recommend": 1076
+        "recommend": 1087
       },
       "description_source": "Яндекс Книги",
       "feedback": {
         "ratings": [
           {
             "label": "4,49 LiveLib",
-            "vote_count": 790,
+            "vote_count": 796,
             "stars": 449,
             "source_url": "/work/1008412510-sdelka-stiv-kavana"
           }
@@ -829,7 +829,7 @@
           "LiveLib": {
             "key": "work:1008412510",
             "path": "/work/1008412510-sdelka-stiv-kavana",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "ФантЛаб": {
@@ -851,19 +851,19 @@
       "reaction_counts": [
         {
           "label": "Советую",
-          "count": 78
+          "count": 86
+        },
+        {
+          "label": "Весело",
+          "count": 6
         },
         {
           "label": "Не оторваться",
           "count": 6
-        },
-        {
-          "label": "Весело",
-          "count": 5
         }
       ],
       "reactions": {
-        "recommend": 78
+        "recommend": 86
       },
       "description_source": "Яндекс Книги",
       "feedback": {
@@ -883,9 +883,9 @@
             "source_url": ""
           },
           {
-            "label": "4,37 LiveLib",
-            "vote_count": 30,
-            "stars": 437,
+            "label": "4,43 LiveLib",
+            "vote_count": 34,
+            "stars": 443,
             "source_url": "/book/1018425769-sklassy-kotoryh-ya-vospital-tom-1-kyn-so"
           },
           {
@@ -927,20 +927,20 @@
           "ФантЛаб": {
             "key": "work:2428749",
             "path": "",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796858665
           },
           "Goodreads": {
             "key": "work:93902793",
             "path": "/book/show/268692702-s--1",
-            "rating_at": 1796899118,
+            "rating_at": 1797036689,
             "reviews_at": 1796899118
           },
           "LiveLib": {
             "reviews_attempt_at": 1796952567,
             "key": "book:1018425769",
             "path": "/book/1018425769-sklassy-kotoryh-ya-vospital-tom-1-kyn-so",
-            "rating_at": 1796952567,
+            "rating_at": 1797036689,
             "reviews_at": 1796952567
           }
         }
